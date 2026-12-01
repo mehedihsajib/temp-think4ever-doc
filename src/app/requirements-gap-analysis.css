@@ -1,0 +1,39 @@
+/* ---------- Subtitle under the page title ---------- */
+.rga-page .rga-tagline {
+  display: block;
+  margin-top: -0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Result labels in the tables ---------- */
+.rga-page .rga-badge {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  --rga-c: #64748b;
+  color: var(--rga-c);
+  background: color-mix(in srgb, var(--rga-c) 14%, transparent);
+}
+.rga-page .rga-badge--green  { --rga-c: #15803d; }
+.rga-page .rga-badge--orange { --rga-c: #c2410c; }
+.rga-page .rga-badge--blue   { --rga-c: #1d4ed8; }
+.rga-page .rga-badge--red    { --rga-c: #b91c1c; }
+.rga-page .rga-badge--grey   { --rga-c: #475569; }
+.rga-page .rga-badge--purple { --rga-c: #7e22ce; }
+
+.dark .rga-page .rga-badge--green  { --rga-c: #4ade80; }
+.dark .rga-page .rga-badge--orange { --rga-c: #fb923c; }
+.dark .rga-page .rga-badge--blue   { --rga-c: #60a5fa; }
+.dark .rga-page .rga-badge--red    { --rga-c: #f87171; }
+.dark .rga-page .rga-badge--grey   { --rga-c: #94a3b8; }
+.dark .rga-page .rga-badge--purple { --rga-c: #c084fc; }
+
+/* Keep the label column from wrapping the labels. */
+.rga-page table td:first-child { white-space: nowrap; }

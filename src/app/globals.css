@@ -4,6 +4,7 @@
 @import "./lock-design.css";
 @import "./gap-analysis.css";
 @import "./version-control-branches.css";
+@import "./requirements-gap-analysis.css";
 
 /* Typography Plugin */
 @plugin "@tailwindcss/typography";
