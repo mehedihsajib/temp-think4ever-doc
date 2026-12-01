@@ -5,6 +5,12 @@ import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import remarkGfm from "remark-gfm";
+import {
+  docsSidebarNav,
+  devSidebarNav,
+  portalSidebarNav,
+  type SidebarItem,
+} from "@/config/navigation";
 
 interface DocsPageProps {
   params: Promise<{
@@ -257,6 +263,77 @@ export default async function DocsPage({ params }: DocsPageProps) {
   );
 }
 
+function findSidebarTitle(items: SidebarItem[], href: string): string | null {
+  for (const item of items) {
+    if (item.href === href) return item.title;
+    if (item.items) {
+      const found = findSidebarTitle(item.items, href);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+function readPageSource(slug: string[]): string | null {
+  for (const base of ["", "designer"]) {
+    const file = path.join(process.cwd(), "src/content", base, `${slug.join("/")}.mdx`);
+    if (fs.existsSync(file)) return fs.readFileSync(file, "utf-8");
+  }
+  return null;
+}
+
+function cleanText(text: string): string {
+  return text
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&rsquo;|&lsquo;/g, "’")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&[a-z]+;/g, " ")
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Meta description: the page's own first paragraph (unchanged wording),
+// cut at a word boundary to ~160 characters for search results.
+function pageDescriptionFor(source: string): string | null {
+  const body = source.replace(/^---[\s\S]*?---\s*/, "");
+  const candidates: string[] = [];
+  for (const raw of body.split(/\n\s*\n/)) {
+    const b = raw.trim();
+    if (!b || /^(#|<|!\[|[-*+] |\d+\. |\||```|>|import |export |\{)/.test(b)) continue;
+    candidates.push(b);
+  }
+  // Pages that open with a custom hero keep their intro in a <p> element.
+  for (const m of body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) candidates.push(m[1]);
+
+  for (const c of candidates) {
+    let text = cleanText(c);
+    if (text.length < 40) continue;
+    if (text.length > 160) {
+      text = text.slice(0, 157);
+      text = text.slice(0, text.lastIndexOf(" ")).replace(/[,;:.\s]+$/, "") + "…";
+    }
+    return text;
+  }
+  return null;
+}
+
+function pageTitleFor(slug: string[]): string | null {
+  const href = `/${slug.join("/")}`;
+  for (const nav of [docsSidebarNav, devSidebarNav, portalSidebarNav]) {
+    for (const group of nav) {
+      const found = findSidebarTitle(group.items, href);
+      if (found) return found;
+    }
+  }
+  const h1 = readPageSource(slug)?.match(/^#\s+(.+)$/m);
+  if (h1) return h1[1].replace(/[*_`]/g, "").trim();
+  return null;
+}
+
 export async function generateMetadata({
   params,
 }: DocsPageProps): Promise<Metadata> {
@@ -273,13 +350,25 @@ export async function generateMetadata({
     }
   }
 
+  // Per-page title: the page's sidebar name, else its first "# " heading.
+  const pageName = pageTitleFor(slug);
+  const section =
+    slug[0] === "dev" ? " Developer" : slug[0] === "portal" ? " Portal" : "";
+  if (pageName) title = `${pageName} | Think4Ever${section} Documentation`;
+
   const ogImage = "https://think4ever.com/docs/images/og-image.jpg";
-  const pageUrl = `https://think4ever.com/docs/${slug.join("/")}`;
-  const description = "Official documentation for Think4Ever Platform.";
+  const pageUrl = `https://think4ever.com/docs/${slug.join("/")}/`;
+  const pageSource = readPageSource(slug);
+  const description =
+    (pageSource && pageDescriptionFor(pageSource)) ||
+    (pageName
+      ? `${pageName}. Official documentation for Think4Ever Platform.`
+      : "Official documentation for Think4Ever Platform.");
 
   return {
     title,
     description,
+    alternates: { canonical: pageUrl },
     openGraph: {
       title,
       description,
