@@ -20,9 +20,10 @@ export function OnThisPage({ initialHeadings = [] }: OnThisPageProps) {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Scan only top-level H2 headings - no nested submenus
+    // Scan top-level H2 headings. H3s are listed (indented) only inside a
+    // block a page opts in with className="toc-nested"; other pages are unchanged.
     const headingElements = Array.from(
-      document.querySelectorAll("main h2, article h2, .prose h2")
+      document.querySelectorAll("main h2, article h2, .prose h2, .prose .toc-nested h3")
     );
 
     if (headingElements.length > 0) {
@@ -35,7 +36,7 @@ export function OnThisPage({ initialHeadings = [] }: OnThisPageProps) {
           return {
             id,
             title: el.textContent?.replace(/#$/, "").trim() || "",
-            level: 2,
+            level: el.tagName === "H3" ? 3 : 2,
           };
         })
         .filter((item) => item.id && item.title);
@@ -77,6 +78,16 @@ export function OnThisPage({ initialHeadings = [] }: OnThisPageProps) {
       element.scrollIntoView({ behavior: "smooth" });
       history.pushState(null, "", `#${id}`);
       setActiveId(id);
+      // Lazy images above the heading can load during the smooth scroll and
+      // push it down. Once things settle, snap to it if it ended up elsewhere.
+      const settle = (delay: number) =>
+        window.setTimeout(() => {
+          const top = element.getBoundingClientRect().top;
+          const target = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+          if (Math.abs(top - target) > 24) element.scrollIntoView({ behavior: "auto" });
+        }, delay);
+      settle(900);
+      settle(1800);
     }
   };
 
@@ -97,6 +108,8 @@ export function OnThisPage({ initialHeadings = [] }: OnThisPageProps) {
                   type="button"
                   onClick={() => scrollToHeading(heading.id)}
                   className={`block w-full text-left py-1 px-2 rounded-md text-[12px] leading-snug transition-colors cursor-pointer ${
+                    heading.level === 3 ? "pl-5" : ""
+                  } ${
                     isActive
                       ? "text-blue-600 dark:text-blue-400 font-medium bg-blue-50/70 dark:bg-blue-950/30"
                       : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-200 hover:bg-slate-100/60 dark:hover:bg-white/[0.04]"
