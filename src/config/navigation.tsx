@@ -19,6 +19,7 @@ import {
   SlidersHorizontal,
   Key,
   GitBranch,
+  GitMerge,
   Share2,
   MoreHorizontal,
   Lock,
@@ -218,7 +219,7 @@ export const headerNav: NavItem[] = [
   {
     title: "Docs",
     columns: 2,
-    firstColumnCount: 6,
+    firstColumnCount: 7,
     items: [
       {
         title: "Customer Onboarding",
@@ -310,6 +311,13 @@ export const headerNav: NavItem[] = [
         href: "/dev/vs_code_integration",
         icon: Code,
         color: "text-blue-500",
+      },
+      {
+        title: "Version Control: Branches",
+        description: "14 - Work with branches of your repository.",
+        href: "/version_control_branches",
+        icon: GitMerge,
+        color: "text-indigo-500",
       },
     ],
   },
@@ -505,6 +513,11 @@ export const docsSidebarNav: SidebarGroup[] = [
         title: "Version Control",
         href: "/version_control",
         icon: GitBranch,
+      },
+      {
+        title: "Version Control: Branches",
+        href: "/version_control_branches",
+        icon: GitMerge,
       },
       {
         title: "View & Share",

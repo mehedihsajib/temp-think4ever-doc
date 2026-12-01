@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Version Control: Branches page (src/content/version_control_branches.mdx)
+   — page-scoped styles. Every selector is prefixed with .vcb-page so
+   nothing leaks to other pages.
+   ========================================================================== */
+
+.vcb-page {
+  --vcb-ink: #0f172a;
+  --vcb-muted: #64748b;
+  --vcb-blue: #1d63e0;
+  --vcb-blue-soft: #eff6ff;
+  --vcb-blue-border: #93c5fd;
+  --vcb-border: #e2e8f0;
+  --vcb-card: #f8fafc;
+}
+
+.dark .vcb-page {
+  --vcb-ink: #f4f4f5;
+  --vcb-muted: #8e929e;
+  --vcb-blue: #60a5fa;
+  --vcb-blue-soft: rgba(59, 130, 246, 0.1);
+  --vcb-blue-border: rgba(96, 165, 250, 0.45);
+  --vcb-border: rgba(255, 255, 255, 0.08);
+  --vcb-card: rgba(255, 255, 255, 0.025);
+}
+
+/* ---------- DEV → UAT → PROD diagram ---------- */
+.vcb-page .vcb-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: stretch;
+  margin: 1.5rem 0 0.5rem;
+}
+@media (min-width: 640px) {
+  .vcb-page .vcb-flow {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+.vcb-page .vcb-flow-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  border: 1px solid var(--vcb-border);
+  border-radius: 0.875rem;
+  background: var(--vcb-card);
+  padding: 1rem 1.125rem;
+}
+.vcb-page .vcb-flow-box--active {
+  border-color: var(--vcb-blue-border);
+  background: var(--vcb-blue-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vcb-blue) 10%, transparent);
+}
+.vcb-page .vcb-flow-name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--vcb-ink);
+}
+.vcb-page .vcb-flow-text {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--vcb-muted);
+}
+.vcb-page .vcb-flow-badge {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--vcb-blue) 14%, transparent);
+  color: var(--vcb-blue);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.vcb-page .vcb-flow-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  color: var(--vcb-blue);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 0.25rem 0;
+}
+.vcb-page .vcb-flow-arrow-icon { font-size: 1.25rem; line-height: 1; }
+@media (max-width: 639px) {
+  .vcb-page .vcb-flow-arrow-icon { transform: rotate(90deg); }
+}
+
+.vcb-page .vcb-caption {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--vcb-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Two screenshots side by side ---------- */
+.vcb-page .vcb-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 1rem;
+  align-items: start;
+  margin: 0.5rem 0 1rem;
+}
+@media (min-width: 768px) {
+  .vcb-page .vcb-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

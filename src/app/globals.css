@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "./lock-design.css";
 @import "./gap-analysis.css";
+@import "./version-control-branches.css";
 
 /* Typography Plugin */
 @plugin "@tailwindcss/typography";
