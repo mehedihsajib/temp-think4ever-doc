@@ -270,6 +270,14 @@
   transform: translateX(-50%) translateY(0);
 }
 
+/* Header links that live under "More" below 1700px (same breakpoint as the
+   marketing site header). Plain CSS so it never depends on class scanning. */
+.t4e-nav-wide-only { display: none; }
+@media (min-width: 1700px) {
+  .t4e-nav-wide-only { display: block; }
+  .t4e-nav-more { display: none; }
+}
+
 /* Light Theme Code Syntax Highlighting */
 .token.comment,
 .token.prolog,

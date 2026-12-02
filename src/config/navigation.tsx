@@ -135,6 +135,11 @@ export type NavItem = {
    * and the mobile menu order.
    */
   firstColumnCount?: number;
+  /**
+   * Top-level links only: shown in the bar from 1700px up, and under the
+   * "More" dropdown below that (same as the marketing site header).
+   */
+  inMore?: boolean;
   items?: NavItem[];
 };
 
@@ -183,15 +188,17 @@ export const headerNav: NavItem[] = [
   },
   {
     title: "Marketplace",
-    href: "https://think4ever.com/marketplace",
+    href: "https://think4ever.com/marketplaces",
   },
   {
     title: "Integrations",
     href: "https://think4ever.com/integrations",
+    inMore: true,
   },
   {
     title: "Apps",
     href: "https://think4ever.com/apps",
+    inMore: true,
   },
   {
     title: "Resources",
@@ -203,10 +210,22 @@ export const headerNav: NavItem[] = [
         icon: Puzzle,
       },
       {
+        title: "Customer stories",
+        description: "How EY, YogiFi, Insignian Homes and a security analyst design before they build with Think4Ever.",
+        href: "https://think4ever.com/customers",
+        icon: Users,
+      },
+      {
         title: "Blog",
         description: "Read the latest news and articles.",
         href: "https://think4ever.com/blog",
         icon: Globe,
+      },
+      {
+        title: "What's new",
+        description: "Every new feature, month by month.",
+        href: "https://think4ever.com/whats-new/",
+        icon: Rocket,
       },
       {
         title: "FAQ",
@@ -243,8 +262,8 @@ export const headerNav: NavItem[] = [
         color: "text-emerald-500",
       },
       {
-        title: "Reverse Engineering",
-        description: "4 - Analyze your existing codebase.",
+        title: "Reverse Engineering an existing Project",
+        description: "4 - Import your existing codebase.",
         href: "/analyze_code",
         icon: Settings,
         color: "text-slate-500",
@@ -376,6 +395,12 @@ export const headerNav: NavItem[] = [
   {
     title: "Customers",
     href: "https://think4ever.com/customers",
+    inMore: true,
+  },
+  {
+    title: "Showcase",
+    href: "https://think4ever.com/showcase",
+    inMore: true,
   },
 ];
 

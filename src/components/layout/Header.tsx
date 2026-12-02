@@ -137,7 +137,10 @@ export function Header() {
               const isCentered = isTwoCol || item.title === "Resources";
 
               return (
-                <div key={idx} className="relative group">
+                <div
+                  key={idx}
+                  className={`relative group ${item.inMore ? "t4e-nav-wide-only" : ""}`}
+                >
                   {item.items ? (
                     <>
                       <button
@@ -219,6 +222,35 @@ export function Header() {
                 </div>
               );
             })}
+
+            {/* More dropdown (below 1700px): the links marked inMore, as on the marketing site */}
+            <div className="relative group t4e-nav-more">
+              <button
+                type="button"
+                className="flex items-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                aria-haspopup="true"
+              >
+                More
+                <ChevronDown className="h-4 w-4 text-white/70 group-hover:text-white transition-transform duration-200 group-hover:rotate-180" />
+              </button>
+              <div
+                className="absolute top-full right-0 mt-1.5 z-50 w-[200px] rounded-2xl bg-white dark:bg-[#121316] p-2 shadow-2xl border border-slate-200/90 dark:border-white/[0.1] flex flex-col before:absolute before:-top-3 before:left-0 before:right-0 before:h-3 before:content-[''] t4e-dropdown-menu"
+                role="menu"
+              >
+                {headerNav
+                  .filter((item) => item.inMore && item.href)
+                  .map((item) => (
+                    <Link
+                      key={item.title}
+                      href={item.href!}
+                      className="rounded-xl px-3 py-2 text-sm font-semibold text-[#0B1B3A] dark:text-neutral-100 hover:bg-[#2563eb]/10 dark:hover:bg-white/[0.06] hover:text-[#1D63E0] dark:hover:text-blue-400 transition-colors"
+                      role="menuitem"
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
+              </div>
+            </div>
           </nav>
 
           {/* Desktop CTA Actions */}
