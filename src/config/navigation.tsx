@@ -54,6 +54,7 @@ import {
   BarChart3,
   Headphones,
   FolderOpen,
+  ScanEye,
 } from "lucide-react";
 
 // MCP Custom Brand SVG Icons
@@ -733,6 +734,11 @@ export const docsSidebarNav: SidebarGroup[] = [
         title: "Code Quality",
         href: "/mcp_code_quality",
         icon: ShieldCheck,
+      },
+      {
+        title: "Screen Look Check",
+        href: "/screen_look_check",
+        icon: ScanEye,
       },
     ],
   },

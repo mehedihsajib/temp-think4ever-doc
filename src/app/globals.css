@@ -5,6 +5,7 @@
 @import "./gap-analysis.css";
 @import "./version-control-branches.css";
 @import "./requirements-gap-analysis.css";
+@import "./screen-look-check.css";
 
 /* Typography Plugin */
 @plugin "@tailwindcss/typography";

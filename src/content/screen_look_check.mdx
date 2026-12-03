@@ -1,0 +1,251 @@
+<div className="slc-page">
+
+# Screen Look Check
+
+<span className="slc-lead">See every built screen next to the screen that was designed for it, find what looks different, and send the fixes to the developer agent in a few clicks.</span>
+
+## Overview
+
+Screen Look Check puts the picture of each designed screen next to the same screen in the running application. It scores how closely they match, lists every difference as a problem, and lets you choose which problems the developer agent should fix.
+
+<div className="slc-cards">
+  <div className="slc-card"><span className="slc-card-title">Design vs built, side by side</span><span className="slc-card-text">Each screen shows the design as the target and the built application next to it, with a short summary of what differs.</span></div>
+  <div className="slc-card"><span className="slc-card-title"><span className="slc-dot slc-dot--orange"></span>A score for every screen</span><span className="slc-card-text">Every screen gets a percentage match and a problem count, so the furthest screens are easy to spot.</span></div>
+  <div className="slc-card"><span className="slc-card-title"><span className="slc-dot slc-dot--green"></span>Fixes you control</span><span className="slc-card-text">Tick the problems you want fixed. Nothing changes in your app until you confirm the plan.</span></div>
+</div>
+
+## Before you start
+
+<span className="slc-sub">Check these first so the run goes smoothly.</span>
+
+<div className="slc-table slc-table--strong">
+
+| YOU NEED | DETAILS |
+| --- | --- |
+| Designed screens | The check compares the picture of each designed screen with the built application (34 screens in the example). |
+| A built application | The application is started for the check when it is not running. |
+| A test account (optional) | Only needed when the application asks to sign in. It is used for this check and is not saved. |
+| Credits | Starting the check uses credits. Sending problems to the developer agent also uses credits. |
+
+</div>
+
+## Step-by-step guide
+
+<span className="slc-sub">Follow these nine steps from opening the tool to confirming the fix.</span>
+
+<div className="slc-steps toc-nested">
+
+<div className="slc-step">
+<span className="slc-step-num">1</span>
+<div className="slc-step-body">
+
+### Open Screen Look Check
+
+In your project, open the MCP & Tools menu in the top bar. Under QUALITY, choose Screen Look Check.
+
+<DocImage src="/images/screen-look-check/01-open-screen-look-check.png" alt="MCP & Tools › Quality › Screen Look Check" />
+
+<span className="slc-caption">Figure 1 · MCP & Tools › Quality › Screen Look Check</span>
+
+</div>
+</div>
+
+<div className="slc-step">
+<span className="slc-step-num">2</span>
+<div className="slc-step-body">
+
+### Choose the screens and start the check
+
+The tool opens with a Not checked yet score and a list of every designed screen. In the Check the screens panel:
+
+- Under Which screens, pick All designed screens or Choose screens.
+- If the application asks to sign in, enter a Test account (e-mail or user name and password). This is optional.
+- Click Start the check.
+
+<DocImage src="/images/screen-look-check/02-start-screen.png" alt="Start screen before any screen is compared" />
+
+<span className="slc-caption">Figure 2 · Start screen before any screen is compared</span>
+
+<Callout type="warning" title="Credits">
+Starting the check uses credits. The application is started for the check when it is not running.
+</Callout>
+
+</div>
+</div>
+
+<div className="slc-step">
+<span className="slc-step-num">3</span>
+<div className="slc-step-body">
+
+### Watch the check run
+
+The panel shows progress such as Comparing the screens — 4 of 34 done, with live counts for Match, Differ and Problems. Finished screens appear on the left with their score, and you can open results while the rest continue. Use Stop to cancel.
+
+<DocImage src="/images/screen-look-check/03-check-in-progress.png" alt="Check in progress, with design and built screen side by side" />
+
+<span className="slc-caption">Figure 3 · Check in progress, with design and built screen side by side</span>
+
+</div>
+</div>
+
+<div className="slc-step">
+<span className="slc-step-num">4</span>
+<div className="slc-step-body">
+
+### Review the results
+
+When the check finishes, the top card shows the average match of all compared screens (38% in this example) and the totals for Match, Differ and Problems. Use the tabs to narrow the list: With problems, Match the design, Not compared and All screens.
+
+Open any screen to see:
+
+- Design — the target on the left and the Built application (with its route) on the right.
+- A short summary of the differences, and when and how it was compared.
+- Each problem with a severity badge (such as High), what the Design shows, what is Built, the Change needed, and the file to edit.
+
+<DocImage src="/images/screen-look-check/04-results.png" alt="Results: average match, screen scores and problem details" />
+
+<span className="slc-caption">Figure 4 · Results: average match, screen scores and problem details</span>
+
+<Callout type="tip" title="Tip">
+Use Check again on one screen to re-check just that screen after a change.
+</Callout>
+
+</div>
+</div>
+
+<div className="slc-step">
+<span className="slc-step-num">5</span>
+<div className="slc-step-body">
+
+### Select the problems to fix
+
+Every problem has a tick box. Use Untick all to start empty, then tick only what you want fixed. The bar at the bottom shows how many problems and screens are selected. Then click Fix the selected problems.
+
+A confirmation explains what will happen: the selected problems go to the developer agent in DEV mode, together with the picture of each designed screen and the built one. It starts right away and uses credits. When there are many screens, one request carries 6 screens (the ones furthest from the design go first), and the rest can be sent after that.
+
+<DocImage src="/images/screen-look-check/05-confirm-fix.png" alt="Confirm sending problems to the developer agent" />
+
+<span className="slc-caption">Figure 5 · Confirm sending problems to the developer agent</span>
+
+Click Open DEV mode to continue.
+
+</div>
+</div>
+
+<div className="slc-step">
+<span className="slc-step-num">6</span>
+<div className="slc-step-body">
+
+### Follow the developer agent in DEV mode
+
+DEV mode opens with the request already written. The agent reads the listed files first and is told to change only how the screens look, keeping behaviour, data and routes as they are. You can follow its actions in the chat as it works, while the project files appear in the Explorer on the right.
+
+<DocImage src="/images/screen-look-check/06-developer-agent.png" alt="Developer agent working on the request" />
+
+<span className="slc-caption">Figure 6 · Developer agent working on the request</span>
+
+</div>
+</div>
+
+<div className="slc-step">
+<span className="slc-step-num">7</span>
+<div className="slc-step-body">
+
+### Confirm the planned changes
+
+The agent first shows a plan: each file it will UPDATE or CREATE, with a short description. Nothing changes until you confirm. Click Confirm & Apply to go ahead, or Reject to stop.
+
+<DocImage src="/images/screen-look-check/07-planned-changes.png" alt="Planned changes to review" maxWidth="480px" />
+
+<span className="slc-caption">Figure 7 · Planned changes to review</span>
+
+<Callout type="info" title="Good to know">
+The plan can include extras the screens need to be reviewed, such as a demo guest login. The existing guest and staff route guard stays unchanged.
+</Callout>
+
+</div>
+</div>
+
+<div className="slc-step">
+<span className="slc-step-num">8</span>
+<div className="slc-step-body">
+
+### Watch the changes being applied
+
+After you confirm, the agent creates and edits the files and checks the data it needs. If something goes wrong, the issue is reported back and the agent works on it.
+
+<DocImage src="/images/screen-look-check/08-agent-creating-stylesheet.png" alt="The agent creating a stylesheet" maxWidth="480px" />
+
+<span className="slc-caption">Figure 8 · The agent creating a stylesheet</span>
+
+<DocImage src="/images/screen-look-check/09-agent-verifying-login.png" alt="The agent verifying the demo guest login in the database" />
+
+<span className="slc-caption">Figure 9 · The agent verifying the demo guest login in the database</span>
+
+</div>
+</div>
+
+<div className="slc-step">
+<span className="slc-step-num">9</span>
+<div className="slc-step-body">
+
+### Check the screens again
+
+When the agent is done, it lists which file changed for which problem so the next check can confirm it. Go back to Screen Look Check and click Check the screens (or Check again on one screen) to see the new score. Repeat until the screens are as close to the design as you want.
+
+</div>
+</div>
+
+</div>
+
+## Understanding your results
+
+<span className="slc-sub">What each label in the tool means.</span>
+
+<div className="slc-table slc-table--strong">
+
+| LABEL | MEANING |
+| --- | --- |
+| <span className="slc-dot slc-dot--green"></span>Match | A screen that matches the design. The score colour is green when close. |
+| <span className="slc-dot slc-dot--orange"></span>Differ | A screen that differs from the design. The colour moves from amber to red as the match drops. |
+| Problems | The individual differences found, across all screens or on one screen. |
+| % match | How closely a built screen matches its design. The top card shows the average of all compared screens. |
+| Not checked / Not compared | A screen the check has not reached yet, or did not compare. |
+| High (severity) | A badge on each problem showing how serious the difference is. Lower levels such as Low appear for smaller differences. |
+| Design / Built / Change | What the design shows, what the application shows, and the change that closes the gap. |
+
+</div>
+
+## Tips & best practices
+
+- Start with all screens. One full check shows which screens are furthest from the design.
+- Fix in rounds. The agent takes up to 6 screens per request, starting with the furthest, so check again after each round.
+- Untick what you do not want. Only the ticked problems are sent to the developer agent.
+- Sample content is only an example. The agent is told not to hard-code design sample data (names, numbers, rows) into the app.
+- Review the plan before applying. The plan names every file that will change, so check shared files such as the sidebar.
+
+## FAQ & troubleshooting
+
+<div className="slc-faq">
+  <div className="slc-faq-item"><span className="slc-faq-q">Do I need a test account?</span><span className="slc-faq-a">Only when the application asks to sign in. It is used for this check and is not saved.</span></div>
+  <div className="slc-faq-item"><span className="slc-faq-q">Does it use credits?</span><span className="slc-faq-a">Yes. Starting the check uses credits, and sending problems to the developer agent also uses credits.</span></div>
+  <div className="slc-faq-item"><span className="slc-faq-q">A screen shows the wrong page in the “Built” picture.</span><span className="slc-faq-a">The summary says what was captured. For example, a route can redirect to another page, which is reported as a problem you can send to the agent.</span></div>
+  <div className="slc-faq-item"><span className="slc-faq-q">Will my app change without asking?</span><span className="slc-faq-a">No. The agent shows a plan and nothing changes until you click Confirm & Apply.</span></div>
+  <div className="slc-faq-item"><span className="slc-faq-q">Only some screens were sent for fixing.</span><span className="slc-faq-a">One request carries 6 screens. After it finishes, send the remaining screens from the tool.</span></div>
+</div>
+
+## Quick reference
+
+<div className="slc-table">
+
+| I WANT TO… | DO THIS |
+| --- | --- |
+| Open the tool | MCP & Tools › Quality › Screen Look Check |
+| Run the check | Choose screens › add test account if needed › Start the check |
+| Stop a check | Stop (top right) |
+| Fix differences | Tick problems › Fix the selected problems › Open DEV mode › Confirm & Apply |
+| Confirm the result | Check the screens, or Check again on one screen |
+
+</div>
+
+</div>
