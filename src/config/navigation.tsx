@@ -387,6 +387,12 @@ export const headerNav: NavItem[] = [
         href: "https://think4ever.com/tutorials/design-artifacts-guide/",
         icon: BookOpen,
       },
+      {
+        title: "Move Your Rocket App to Think4Ever",
+        description: "Bring your Rocket code and publish it before Dec 31",
+        href: "https://think4ever.com/tutorials/move-your-rocket-app-to-think4ever/",
+        icon: Code,
+      },
     ],
   },
   {
