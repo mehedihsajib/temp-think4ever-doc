@@ -595,11 +595,6 @@ export const docsSidebarNav: SidebarGroup[] = [
         href: "/business_rules",
         icon: Scale,
       },
-      {
-        title: "Gap Analysis",
-        href: "/gap_analysis",
-        icon: SearchCheck,
-      },
     ],
   },
   {
@@ -725,20 +720,30 @@ export const docsSidebarNav: SidebarGroup[] = [
         href: "/mcp_test_and_tools",
         icon: Wrench,
       },
+    ],
+  },
+  {
+    title: "Quality",
+    items: [
       {
         title: "Code Quality",
         href: "/mcp_code_quality",
         icon: ShieldCheck,
       },
       {
-        title: "Screen Look Check",
-        href: "/screen_look_check",
-        icon: ScanEye,
+        title: "Gap Analysis",
+        href: "/gap_analysis",
+        icon: SearchCheck,
       },
       {
         title: "Requirements Gap Analysis",
         href: "/requirements_gap_analysis",
         icon: FileSearch,
+      },
+      {
+        title: "Screen Look Check",
+        href: "/screen_look_check",
+        icon: ScanEye,
       },
     ],
   },
