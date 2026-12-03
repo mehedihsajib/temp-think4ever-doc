@@ -1,39 +1,156 @@
-/* ---------- Subtitle under the page title ---------- */
-.rga-page .rga-tagline {
+.rga-page {
+  --rga-orange: #ff7a1a; 
+  --rga-green: #16a34a;
+}
+
+/* ---------- Header ---------- */
+.rga-page .rga-lead {
   display: block;
-  margin-top: -0.75rem;
+  margin-top: -0.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.rga-page .rga-sub {
+  display: block;
+  margin-top: -0.375rem;
   margin-bottom: 1.25rem;
-  font-size: 1.125rem;
-  line-height: 1.5;
+  font-size: 1rem;
   color: var(--muted-foreground);
 }
 
-/* ---------- Result labels in the tables ---------- */
-.rga-page .rga-badge {
-  display: inline-block;
-  padding: 0.125rem 0.625rem;
-  border-radius: 9999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.5;
-  white-space: nowrap;
-  --rga-c: #64748b;
-  color: var(--rga-c);
-  background: color-mix(in srgb, var(--rga-c) 14%, transparent);
+/* ---------- Overview cards ---------- */
+.rga-page .rga-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0 0.5rem;
 }
-.rga-page .rga-badge--green  { --rga-c: #15803d; }
-.rga-page .rga-badge--orange { --rga-c: #c2410c; }
-.rga-page .rga-badge--blue   { --rga-c: #1d4ed8; }
-.rga-page .rga-badge--red    { --rga-c: #b91c1c; }
-.rga-page .rga-badge--grey   { --rga-c: #475569; }
-.rga-page .rga-badge--purple { --rga-c: #7e22ce; }
+@media (min-width: 900px) {
+  .rga-page .rga-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.rga-page .rga-card {
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--card);
+  padding: 1.125rem 1.25rem 1.25rem;
+}
+.rga-page .rga-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--foreground);
+}
+.rga-page .rga-card-text {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
 
-.dark .rga-page .rga-badge--green  { --rga-c: #4ade80; }
-.dark .rga-page .rga-badge--orange { --rga-c: #fb923c; }
-.dark .rga-page .rga-badge--blue   { --rga-c: #60a5fa; }
-.dark .rga-page .rga-badge--red    { --rga-c: #f87171; }
-.dark .rga-page .rga-badge--grey   { --rga-c: #94a3b8; }
-.dark .rga-page .rga-badge--purple { --rga-c: #c084fc; }
+/* Coloured status dots (cards and the results table) */
+.rga-page .rga-dot {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  margin-right: 0.5rem;
+  vertical-align: 0.05em;
+}
+.rga-page .rga-card-title .rga-dot { margin-right: 0; }
+.rga-page .rga-dot--orange { background: var(--rga-orange); }
+.rga-page .rga-dot--green { background: var(--rga-green); }
+.rga-page .rga-dot--red { background: var(--destructive); }
+.rga-page .rga-dot--blue { background: var(--primary); }
+.rga-page .rga-dot--grey { background: var(--muted-foreground); }
 
-/* Keep the label column from wrapping the labels. */
-.rga-page table td:first-child { white-space: nowrap; }
+/* ---------- Tables ---------- */
+.rga-page .rga-table table { margin-top: 0.5rem; }
+.rga-page .rga-table thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+.rga-page .rga-table th:first-child,
+.rga-page .rga-table td:first-child { width: 30%; }
+.rga-page .rga-table--strong td:first-child {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* ---------- Steps ---------- */
+.rga-page .rga-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border);
+}
+.rga-page .rga-step:last-child { padding-bottom: 0.5rem; }
+.rga-page .rga-step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.rga-page .rga-step-body { min-width: 0; flex: 1; }
+/* Same layer as the global .prose h3 rule so this (more specific) one wins. */
+@layer components {
+  .prose .rga-page .rga-step-body h3 {
+    margin-top: 0.3rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+}
+.rga-page .rga-step-body .group { margin-top: 1rem; }
+.rga-page .rga-caption {
+  display: block;
+  margin-top: 0.375rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+@media (max-width: 639px) {
+  .rga-page .rga-step { gap: 0.75rem; }
+  .rga-page .rga-step-num { width: 1.875rem; height: 1.875rem; font-size: 0.875rem; }
+}
+
+/* ---------- FAQ ---------- */
+.rga-page .rga-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.rga-page .rga-faq-item {
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--card);
+  padding: 1rem 1.25rem;
+}
+.rga-page .rga-faq-q {
+  display: block;
+  font-weight: 700;
+  color: var(--foreground);
+  line-height: 1.6;
+}
+.rga-page .rga-faq-a {
+  display: block;
+  margin-top: 0.25rem;
+  line-height: 1.65;
+}

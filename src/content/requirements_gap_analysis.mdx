@@ -2,145 +2,250 @@
 
 # Requirements Gap Analysis
 
-<span className="rga-tagline">Do the requirements and the blueprint say the same?</span>
+<span className="rga-lead">Find out whether your requirement documents and your Think4ever blueprint say the same thing, see what is missing, and turn every gap into a task, in minutes.</span>
 
-Requirements Gap Analysis compares the requirements of a product with its blueprint and shows two things: **Missing**, what the requirements ask for and the blueprint does not have, and **Added**, what the blueprint has and no requirement asks for.
+## Overview
 
-<DocImage src="/images/requirements-gap-analysis/01-overview.png" alt="Requirements Gap Analysis window with the result of an analysis" />
+Requirements Gap Analysis compares the requirements your stakeholders wrote (Word, PDF, pictures, text) against the blueprint Think4ever built for your product. Every requirement is looked up in the blueprint, and every blueprint item is checked for a requirement that asks for it. Missing features also get checked in the generated code.
 
-## 1. How to open it
+<div className="rga-cards">
+  <div className="rga-card"><span className="rga-card-title">The requirements, one by one</span><span className="rga-card-text">Sources are read into separate statements. Each one shows the exact sentence it was taken from.</span></div>
+  <div className="rga-card"><span className="rga-card-title"><span className="rga-dot rga-dot--red"></span>What is missing</span><span className="rga-card-text">A requirement the blueprint does not have, has only partly, or covers in a different way than the document says.</span></div>
+  <div className="rga-card"><span className="rga-card-title"><span className="rga-dot rga-dot--blue"></span>What nobody asked for</span><span className="rga-card-text">A blueprint item that no requirement asks for, and nothing that was asked for needs.</span></div>
+</div>
 
-In the top menu open **MCP & Tools** and choose **Requirements Gap Analysis** under Quality. The requirements are on the left, the analysis on the right.
+## Before you start
 
-## 2. How to add the requirements
+<span className="rga-sub">Have these ready so the first run goes smoothly.</span>
 
-There are three ways. They can be mixed.
+<div className="rga-table rga-table--strong">
 
-1. **Upload documents**: Word files (.docx), PDF files (up to 100 pages), pictures (PNG, JPG) and text files, up to 12 MB each.
-2. **Paste text**: give the text a name, paste it, press Add.
-3. **Use the Requirements tab**: takes the text of the project's Requirements tab.
-
-<DocImage src="/images/requirements-gap-analysis/02-requirements-tab-source.png" alt="Requirements sources on the left: an uploaded document, pasted text and the Requirements tab" />
-
-On every source, the eye opens its text, the arrow downloads the original file, and the bin removes it.
-
-<DocImage src="/images/requirements-gap-analysis/03-source-text.png" alt="The text of an uploaded Word document" />
-
-### PDF files and pictures
-
-A PDF or a picture is read as soon as it is added; a scan or a photo of a page works too. This uses credits. Wait until it is read, then start the analysis.
-
-<DocImage src="/images/requirements-gap-analysis/04-documents-being-read.png" alt="Documents that are still being read" />
-
-The eye shows the text that was read.
-
-<DocImage src="/images/requirements-gap-analysis/05-text-that-was-read.png" alt="The text read from a PDF file" />
-
-A document that could not be read says why and has a **Try again** button.
-
-<DocImage src="/images/requirements-gap-analysis/06-document-not-read.png" alt="A document that could not be read, with the Try again button" />
-
-## 3. How to start
-
-1. Press **Start the analysis** at the bottom left. The window can be closed or minimized while it runs.
-
-<DocImage src="/images/requirements-gap-analysis/07-analysis-running.png" alt="The analysis is running" />
-
-2. To check the requirements first, tick **Let me look through the list of requirements** before you start. When the list is ready, correct a line with the pencil or take it out, then press **Compare with the blueprint**.
-
-<DocImage src="/images/requirements-gap-analysis/08-look-through-requirements.png" alt="The list of requirements read from the sources, before the comparison" />
-
-## 4. How to read the result: what is missing
-
-The circle shows how much of the requirements is in the blueprint. The window opens on **Missing from the blueprint**.
-
-<DocImage src="/images/requirements-gap-analysis/09-missing-from-the-blueprint.png" alt="Missing from the blueprint list" />
-
-**All requirements** lists every requirement with one of these results:
-
-| Result | Meaning |
+| YOU NEED | DETAILS |
 | --- | --- |
-| <span className="rga-badge rga-badge--green">In the blueprint</span> | All of it is there. |
-| <span className="rga-badge rga-badge--orange">Partly</span> | Some of it is there. The missing part is written out. |
-| <span className="rga-badge rga-badge--blue">Different</span> | The blueprint does it another way than the requirement says. |
-| <span className="rga-badge rga-badge--red">Missing</span> | Nothing in the blueprint does it. |
-| <span className="rga-badge rga-badge--grey">Not for the blueprint</span> | A requirement about speed, hosting or the like. It is not counted as missing. |
+| A project with a blueprint | The analysis compares your requirements with the project’s blueprint (concept, screens, data and code). |
+| At least one readable source | Word (.docx), PDF, pictures or text files, up to 12 MB each. You can also paste text or reuse your Requirements tab. |
+| Credits (for PDFs and pictures) | A PDF or picture is read by the AI reviewer by itself, which uses credits. Word, text, pasted text and the Requirements tab do not need this step. |
 
-A click on a number at the top shows only those requirements.
+</div>
 
-<DocImage src="/images/requirements-gap-analysis/10-filter-by-number.png" alt="Only the missing requirements, after a click on the number at the top" />
+## Step-by-step guide
 
-Open a requirement to see the sentence of the document, what is missing or different, and the blueprint items that carry it.
+<span className="rga-sub">Follow these eight steps from opening the tool to tracking the work.</span>
 
-<DocImage src="/images/requirements-gap-analysis/11-requirement-details.png" alt="An opened requirement with the sentence of the document and what is different" />
+<div className="rga-steps toc-nested">
 
-**Open in the document** shows the sentence in the text of the source.
+<div className="rga-step">
+<span className="rga-step-num">1</span>
+<div className="rga-step-body">
 
-<DocImage src="/images/requirements-gap-analysis/12-open-in-the-document.png" alt="The sentence of the requirement marked in the text of the source" />
+### Open Requirements Gap Analysis
 
-## 5. How to read the result: what was added
+In your project, open the MCP & Tools menu in the top bar. Under QUALITY, choose Requirements Gap Analysis.
 
-The **Added** box shows how many blueprint items no requirement asks for.
+<DocImage src="/images/requirements-gap-analysis/01-open-requirements-gap-analysis.png" alt="MCP & Tools › Quality › Requirements Gap Analysis" />
 
-<DocImage src="/images/requirements-gap-analysis/13-added-box.png" alt="The Added box" />
+<span className="rga-caption">Figure 1 · MCP & Tools › Quality › Requirements Gap Analysis</span>
 
-Choose **Not in the requirements**, or press **See the list** in the Added box, for the list. A click on a layer shows only the items of that layer.
+</div>
+</div>
 
-<DocImage src="/images/requirements-gap-analysis/14-not-in-the-requirements.png" alt="Not in the requirements list, by layer" />
+<div className="rga-step">
+<span className="rga-step-num">2</span>
+<div className="rga-step-body">
 
-For each added item: write it into the requirements, or take it out of the product.
+### Add your requirements
 
-### All blueprint items
+The tool opens in its own window. In the Requirements panel on the left, add one or more sources:
 
-**All blueprint items** lists every item of the blueprint with one of these results:
+- Upload documents: Word, PDF, pictures or text files (up to 12 MB each).
+- Paste text: paste requirements straight in.
+- Use the Requirements tab: take the text already in your project’s Requirements tab.
 
-| Result | Meaning |
+<DocImage src="/images/requirements-gap-analysis/02-add-requirements.png" alt="Start screen with the three ways to add requirements" />
+
+<span className="rga-caption">Figure 2 · Start screen with the three ways to add requirements</span>
+
+<Callout type="info" title="Good to know">
+A source is kept exactly as it was added, so you can always open what an analysis looked at again (use the eye icon).
+</Callout>
+
+</div>
+</div>
+
+<div className="rga-step">
+<span className="rga-step-num">3</span>
+<div className="rga-step-body">
+
+### Choose review mode and start
+
+Tick “Let me look through the list of requirements before they are compared” if you want to check the extracted list first (recommended for the first run). Then click Start the analysis. The button stays disabled until at least one readable source is added.
+
+</div>
+</div>
+
+<div className="rga-step">
+<span className="rga-step-num">4</span>
+<div className="rga-step-body">
+
+### Wait while the analysis runs
+
+A progress bar shows each phase, such as Reading the requirements, then Comparing with the blueprint. Use Stop to cancel.
+
+<DocImage src="/images/requirements-gap-analysis/03-analysis-in-progress.png" alt="Analysis in progress" />
+
+<span className="rga-caption">Figure 3 · Analysis in progress</span>
+
+<Callout type="info" title="Tip">
+You can close or minimize the window. The analysis keeps going in the background.
+</Callout>
+
+</div>
+</div>
+
+<div className="rga-step">
+<span className="rga-step-num">5</span>
+<div className="rga-step-body">
+
+### Review the requirement list (optional)
+
+If you chose review mode, the tool lists every requirement it read (R-1, R-2, …) with the exact quote from your document.
+
+- Click the pencil to correct the wording of a line.
+- Click the circle-slash to take a line out.
+- When happy, click Compare 86 requirements with the blueprint.
+
+<DocImage src="/images/requirements-gap-analysis/04-review-requirement-list.png" alt="Requirements read from the sources, ready to edit" />
+
+<span className="rga-caption">Figure 4 · Requirements read from the sources, ready to edit</span>
+
+</div>
+</div>
+
+<div className="rga-step">
+<span className="rga-step-num">6</span>
+<div className="rga-step-body">
+
+### Read the results
+
+The dashboard shows how much of your document is met, then lists every finding.
+
+- Score ring: share of requirements met in the code (84% in this example).
+- Missing card: requirements not fully in the product, with See the list.
+- Added card: blueprint items nobody asked for, with See the list and Show on the canvas.
+- Filters and search: narrow by Partly, In the blueprint not built, In the code, and more.
+- Expand any row (chevron) to see exactly what is missing.
+
+<DocImage src="/images/requirements-gap-analysis/05-results-dashboard.png" alt="Results dashboard (example: 86 requirements vs 123 blueprint items)" />
+
+<span className="rga-caption">Figure 5 · Results dashboard (example: 86 requirements vs 123 blueprint items)</span>
+
+</div>
+</div>
+
+<div className="rga-step">
+<span className="rga-step-num">7</span>
+<div className="rga-step-body">
+
+### Create tasks from the findings
+
+Click Create tasks from the findings at the bottom right. Choose which findings become tasks:
+
+- Requirements that are missing · only partly there · done another way
+- Requirements the blueprint has and the code does not
+- Blueprint items nobody asked for (one review task each)
+
+Then pick the kind of task:
+
+- To-do items for the team: one task per finding. A coding tool connected over MCP can read them from the task board.
+- Drafts for the Developer Agent: one task per requirement, built by an agent when you approve it on the Tasks page (uses credits).
+
+<DocImage src="/images/requirements-gap-analysis/06-create-tasks-dialog.png" alt="Choose findings and task type" />
+
+<span className="rga-caption">Figure 6 · Choose findings and task type</span>
+
+<Callout type="info" title="No cost">
+Creating to-do items copies the findings as they are. No agent runs and no credits are used.
+</Callout>
+
+</div>
+</div>
+
+<div className="rga-step">
+<span className="rga-step-num">8</span>
+<div className="rga-step-body">
+
+### Track the work on the task board
+
+A confirmation lists each new task with its number. Click Open the task board to go to Project Tasks.
+
+<DocImage src="/images/requirements-gap-analysis/07-tasks-created.png" alt="14 tasks created" maxWidth="480px" />
+
+<span className="rga-caption">Figure 7 · 14 tasks created</span>
+
+Each task holds the sentence from your document, what is missing, and what the blueprint and code have now. Filter by Pending, In Progress, Completed or Failed, and use Check gaps on a task to re-check it later.
+
+<DocImage src="/images/requirements-gap-analysis/08-project-tasks.png" alt="Project Tasks with the new findings (status: Pending approval)" />
+
+<span className="rga-caption">Figure 8 · Project Tasks with the new findings (status: Pending approval)</span>
+
+<Callout type="warning" title="Heads up">
+Tasks created for the Developer Agent wait for your approval first. Nothing is built until you approve.
+</Callout>
+
+</div>
+</div>
+
+</div>
+
+## Understanding your results
+
+<span className="rga-sub">What each label on the dashboard means.</span>
+
+<div className="rga-table rga-table--strong">
+
+| LABEL | MEANING |
 | --- | --- |
-| <span className="rga-badge rga-badge--green">Asked for</span> | One or more requirements ask for it. Their numbers are shown. |
-| <span className="rga-badge rga-badge--grey">Needed</span> | No requirement names it, but something that was asked for uses it. |
-| <span className="rga-badge rga-badge--red">Not asked for</span> | No requirement asks for it and nothing that was asked for uses it. |
-| <span className="rga-badge rga-badge--purple">Unclear</span> | Nothing in the blueprint is linked to it, so it cannot be told. |
+| <span className="rga-dot rga-dot--red"></span>Missing | A requirement the blueprint does not have at all. |
+| <span className="rga-dot rga-dot--orange"></span>Partly | Part of the requirement is in the blueprint, part is not. |
+| <span className="rga-dot rga-dot--blue"></span>Different | The blueprint does it another way than the document says. |
+| <span className="rga-dot rga-dot--green"></span>In the blueprint | The requirement is fully covered. |
+| <span className="rga-dot rga-dot--grey"></span>Not for the blueprint | A statement that is not something the blueprint should contain. |
+| Asked for / Needed | Blueprint items a requirement asks for, or that are needed by what was asked for. |
+| Not asked for | A blueprint item no requirement asks for. Review it: keep it or remove it. |
+| Partly in the code / Another way in the code / In the code | The badges on each row show whether the generated code already delivers the requirement. |
 
-## 6. How to see the result on the concept canvas
+</div>
 
-A project that has an analysis gets a **Requirements** button in the toolbar of every layer of the Concept.
+## Tips & best practices
 
-1. Press the button to choose an analysis by its date, or **Hide** to see the concept without the results.
+- Review the list on your first run. Fixing a misread line or excluding a note costs seconds and keeps the results clean.
+- Write one idea per sentence. Clear requirements are read into cleaner statements.
+- Use text or Word when you can. PDFs and pictures work, but are read by the AI reviewer and use credits.
+- Re-run after changes. Click Start a new analysis to see your score improve. Earlier sources stay available.
+- Work through “Not asked for” items. They are features nobody requested, which helps control scope.
 
-<DocImage src="/images/requirements-gap-analysis/15-canvas-pick-a-date.png" alt="The Requirements button on the concept canvas with the list of analyses" maxWidth="560px" />
+## FAQ & troubleshooting
 
-2. Every item of the layer has a badge. Green with a number such as R-3: that requirement asks for it. Grey "needed": something that was asked for uses it. Red "not asked": no requirement asks for it. Blue "differs" or orange "partly": the blueprint does it another way or only in part.
+<div className="rga-faq">
+  <div className="rga-faq-item"><span className="rga-faq-q">The Start button is greyed out.</span><span className="rga-faq-a">Add at least one readable source first (upload, paste or use the Requirements tab).</span></div>
+  <div className="rga-faq-item"><span className="rga-faq-q">Can I close the window during an analysis?</span><span className="rga-faq-a">Yes. Close or minimize it, and the analysis continues.</span></div>
+  <div className="rga-faq-item"><span className="rga-faq-q">A requirement was read wrongly or is not relevant.</span><span className="rga-faq-a">Turn on the review option, then edit the line (pencil) or take it out (circle-slash) before comparing.</span></div>
+  <div className="rga-faq-item"><span className="rga-faq-q">Does creating tasks use credits?</span><span className="rga-faq-a">To-do items do not. Drafts for the Developer Agent use credits when you approve them.</span></div>
+  <div className="rga-faq-item"><span className="rga-faq-q">Where can I see what an analysis was based on?</span><span className="rga-faq-a">Open the source in the left panel with the eye icon, under “Used by this analysis”.</span></div>
+</div>
 
-<DocImage src="/images/requirements-gap-analysis/16-canvas-badges.png" alt="Badges on the items of a layer" />
+## Quick reference
 
-3. A click on a layer under the dates opens it. The red number says how many of its items are not in the requirements.
-4. **Only what is not in the requirements** fades everything else. **All results** brings the rest back.
+<div className="rga-table">
 
-<DocImage src="/images/requirements-gap-analysis/17-only-not-in-the-requirements.png" alt="The concept canvas showing only what is not in the requirements" />
+| I WANT TO… | DO THIS |
+| --- | --- |
+| Open the tool | MCP & Tools › Quality › Requirements Gap Analysis |
+| Add requirements | Upload documents · Paste text · Use the Requirements tab |
+| Check the list first | Tick “Let me look through the list…” before starting |
+| Cancel a run | Stop (top right) |
+| Fix the gaps | Create tasks from the findings › Open the task board |
 
-5. A click on a badge opens the item: the result, the reason, and the requirements that ask for it.
-
-<DocImage src="/images/requirements-gap-analysis/18-badge-details.png" alt="An item opened from its badge on the canvas" />
-
-In the window, **On the canvas** next to an item shows that item on its layer. **Show on the canvas** in the Added box marks all added items at once.
-
-An item marked "added later" was added after the analysis. Start a new analysis to check it.
-
-## 7. How to turn the findings into tasks
-
-1. Press **Create tasks from the findings** at the bottom right.
-2. Choose which findings to take, and the kind of task: to-do items for the team, or drafts for the Developer Agent.
-
-<DocImage src="/images/requirements-gap-analysis/19-create-tasks-dialog.png" alt="Create tasks from the findings dialog" maxWidth="600px" />
-
-3. Press **Create tasks**.
-
-<DocImage src="/images/requirements-gap-analysis/20-tasks-created.png" alt="The tasks are on the task board" maxWidth="600px" />
-
-## 8. How to check an earlier analysis
-
-When a project has more than one analysis, choose one by its date in the list at the top of the window. **Used by this analysis** on the left shows the sources it read.
-
-On the concept canvas, the **Requirements** button lists the same analyses.
+</div>
 
 </div>

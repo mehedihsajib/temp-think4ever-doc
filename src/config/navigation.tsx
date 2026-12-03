@@ -600,11 +600,6 @@ export const docsSidebarNav: SidebarGroup[] = [
         href: "/gap_analysis",
         icon: SearchCheck,
       },
-      {
-        title: "Requirements Gap Analysis",
-        href: "/requirements_gap_analysis",
-        icon: FileSearch,
-      },
     ],
   },
   {
@@ -739,6 +734,11 @@ export const docsSidebarNav: SidebarGroup[] = [
         title: "Screen Look Check",
         href: "/screen_look_check",
         icon: ScanEye,
+      },
+      {
+        title: "Requirements Gap Analysis",
+        href: "/requirements_gap_analysis",
+        icon: FileSearch,
       },
     ],
   },
