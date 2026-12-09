@@ -55,6 +55,7 @@ import {
   Headphones,
   FolderOpen,
   ScanEye,
+  ChartGantt,
 } from "lucide-react";
 
 // MCP Custom Brand SVG Icons
@@ -392,6 +393,18 @@ export const headerNav: NavItem[] = [
         description: "Bring your Rocket code and publish it before Dec 31",
         href: "https://think4ever.com/tutorials/move-your-rocket-app-to-think4ever/",
         icon: Code,
+      },
+      {
+        title: "Move Your Lovable App to Think4Ever and generate a Production Hardening report",
+        description: "Bring your Lovable project over, hosting included",
+        href: "https://think4ever.com/tutorials/move-your-lovable-app-to-think4ever/",
+        icon: Code,
+      },
+      {
+        title: "Post-Quantum Security Migration",
+        description: "Find and replace quantum-vulnerable cryptography",
+        href: "https://think4ever.com/tutorials/post-quantum-security-migration/",
+        icon: Shield,
       },
     ],
   },
@@ -760,6 +773,11 @@ export const docsSidebarNav: SidebarGroup[] = [
         title: "Tasks",
         href: "/tasks",
         icon: ListChecks,
+      },
+      {
+        title: "Project Plan",
+        href: "/project_plan",
+        icon: ChartGantt,
       },
     ],
   },
