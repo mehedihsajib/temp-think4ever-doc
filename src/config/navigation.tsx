@@ -395,6 +395,12 @@ export const headerNav: NavItem[] = [
         icon: Code,
       },
       {
+        title: "Move Your Emergent App to Think4Ever",
+        description: "Bring your Emergent code into the Think4Ever Platform",
+        href: "https://think4ever.com/tutorials/move-your-emergent-app-to-think4ever/",
+        icon: Code,
+      },
+      {
         title: "Move Your Lovable App to Think4Ever and generate a Production Hardening report",
         description: "Bring your Lovable project over, hosting included",
         href: "https://think4ever.com/tutorials/move-your-lovable-app-to-think4ever/",
