@@ -37,9 +37,7 @@ export function Header() {
   );
   const [openDocSubmenus, setOpenDocSubmenus] = useState<
     Record<string, boolean>
-  >({
-    "Create a new Project": true,
-  });
+  >({});
 
   const isDevMode = normalizedPath.startsWith("/dev");
   const isPortalMode = normalizedPath.startsWith("/portal");

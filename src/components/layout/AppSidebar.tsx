@@ -18,9 +18,7 @@ export function AppSidebar() {
   const pathname = usePathname();
   const normalizedPath = normalizePath(pathname);
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [openSubmenus, setOpenSubmenus] = useState<Record<string, boolean>>({
-    "Create a new Project": true,
-  });
+  const [openSubmenus, setOpenSubmenus] = useState<Record<string, boolean>>({});
 
   const isDevMode = normalizedPath.startsWith("/dev");
   const isPortalMode = normalizedPath.startsWith("/portal");

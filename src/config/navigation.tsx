@@ -138,7 +138,7 @@ export type NavItem = {
    */
   firstColumnCount?: number;
   /**
-   * Top-level links only: shown in the bar from 1700px up, and under the
+   * Top-level links only: shown in the bar from 106.25rem up, and under the
    * "More" dropdown below that (same as the marketing site header).
    */
   inMore?: boolean;
@@ -213,7 +213,8 @@ export const headerNav: NavItem[] = [
       },
       {
         title: "Customer stories",
-        description: "How EY, YogiFi, Insignian Homes and a security analyst design before they build with Think4Ever.",
+        description:
+          "How EY, YogiFi, Insignian Homes and a security analyst design before they build with Think4Ever.",
         href: "https://think4ever.com/customers",
         icon: Users,
       },
@@ -401,7 +402,14 @@ export const headerNav: NavItem[] = [
         icon: Code,
       },
       {
-        title: "Move Your Lovable App to Think4Ever and generate a Production Hardening report",
+        title: "Move Your Anything App to Think4Ever",
+        description: "Bring your Anything app and its Postgres records over",
+        href: "https://think4ever.com/tutorials/move-your-anything-app-to-think4ever/",
+        icon: Code,
+      },
+      {
+        title:
+          "Move Your Lovable App to Think4Ever and generate a Production Hardening report",
         description: "Bring your Lovable project over, hosting included",
         href: "https://think4ever.com/tutorials/move-your-lovable-app-to-think4ever/",
         icon: Code,
@@ -623,6 +631,21 @@ export const docsSidebarNav: SidebarGroup[] = [
     ],
   },
   {
+    title: "Development",
+    items: [
+      {
+        title: "Tasks",
+        href: "/tasks",
+        icon: ListChecks,
+      },
+      {
+        title: "Project Plan",
+        href: "/project_plan",
+        icon: ChartGantt,
+      },
+    ],
+  },
+  {
     title: "More Options",
     items: [
       {
@@ -769,21 +792,6 @@ export const docsSidebarNav: SidebarGroup[] = [
         title: "Screen Look Check",
         href: "/screen_look_check",
         icon: ScanEye,
-      },
-    ],
-  },
-  {
-    title: "Development",
-    items: [
-      {
-        title: "Tasks",
-        href: "/tasks",
-        icon: ListChecks,
-      },
-      {
-        title: "Project Plan",
-        href: "/project_plan",
-        icon: ChartGantt,
       },
     ],
   },
