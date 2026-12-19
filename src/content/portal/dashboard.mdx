@@ -4,20 +4,20 @@
 
 The main dashboard provides an operational summary of your workspace activities, available credits, and server status. Navigate using the left-hand menu bar:
 
-![Overview Navigation Sidebar](/images/portal/dashboard-1.png)
+![Overview Navigation Sidebar](/images/portal/dashboard-overview.webp)
 
 ### Main Navigation
 
 - **Dashboard:** Primary hub displaying real-time metrics, credit balances, and active workspace environments.
 - **Workspace:** Dedicated workspace area to build projects, design concepts, and deploy AI applications.
-- **Usage & Analytics:** Track resource usage, request volumes, and active process trends.
+- **Usage & Analysis:** Track resource usage, request volumes, and active process trends.
 - **Marketplace:** Access pre-built templates, extensions, and AI tools.
 
 ### Account & Support
 
-- **Plans:** View, upgrade, or modify subscription tiers.
+- **Plans:** View your current plan, project and user limits, and available credit-pack options.
 - **Billing:** Manage payment methods, billing address, and invoice history.
-- **Auto Top-up:** Configure automatic credit reloads when balances drop below threshold limits.
+- **Auto Top-up:** Buy a credit pack automatically whenever your balance falls below a limit you choose.
 - **Support:** Access support tickets, help resources, and system documentation.
 - **Settings:** Manage account preferences and security configurations.
 
@@ -25,28 +25,34 @@ The main dashboard provides an operational summary of your workspace activities,
 
 The top metrics panel displays quick-view key performance indicators (KPIs):
 
+<div className="[&_td:first-child]:whitespace-nowrap">
+
 | Metric | Description |
 | --- | --- |
 | Today's Requests | Number of API calls or processing executions submitted today. |
-| Credits Used (Month) | Total credits consumed during the current billing cycle. |
-| Active Projects | Total number of ongoing deployments or workspace instances. |
-| Available Credits | Remaining balance available for execution tasks. |
+| Credits Used (Month) | Credits consumed so far this month, covering both monthly project fees and AI work. |
+| Active Projects | Projects currently kept in your workspace, counted against your plan limit: 1 on Think Free, 10 on Think New, 25 on Think Big. |
+| Available Credits | Credits left in your pool. AI work pauses when this reaches zero. |
 
-![Key Operational Metrics](/images/portal/dashboard-2.png)
+</div>
+
+![Key Operational Metrics](/images/portal/dashboard-key-metrics.webp)
 
 ## Core Modules & Management
 
 ### Credits Breakdown
 
-The Credits module outlines credit sources and usage breakdown:
+The Credits module shows what is in your credit pool and where credits are going:
 
-- **Available:** Total usable credits.
-- **This Month:** Usage counter showing monthly plan allotment consumption.
-- **Plan:** Details of current active tier.
-- **Free Trial / Bonus:** Promotional or one-time promotional credit balance.
-- **Upgrade Button:** Quickly navigate to plan options to purchase additional capacity.
+- **Available:** Total usable credits in your pool.
+- **This Month:** Credits used so far this month, split between project fees and AI work.
+- **Plan: Your current tier:** Think Free, Think New, Think Big or Think Blue.
+- **Free Credits / Bonus:** Think Free includes 500 credits as a one-time grant. They do not renew each month.
+- **Project Fee:** Each project you keep uses 90 credits a month ($4.50 on Think New, $5.40 on Think Big).
+- **Rollover:** Credits you purchase carry over from month to month until you use them.
+- **Shared Pool (Think Big):** The administrator sees one pooled balance for the whole team and can set usage caps.
 
-![Credits Breakdown](/images/portal/dashboard-3.png)
+![Credits Breakdown](/images/portal/dashboard-credits.webp)
 
 ### Server Status & Workspace Access
 
@@ -58,25 +64,55 @@ Monitors server instances and assigned workspace details:
 - **Enter Workspace:** Action button to launch directly into the AI development canvas.
 - **View Detailed Analytics:** Expands full server metrics and logs.
 
-![Server Status](/images/portal/dashboard-4.png)
+![Server Status](/images/portal/dashboard-server-status.webp)
 
-## Subscription & Checkout Guide
+### Credit & Project Limits
 
-To upgrade your subscription plan (e.g., switching to Think New at $25.00/month):
+- **Out of credits:** AI work pauses until you buy another pack. A project that cannot cover its monthly fee is paused until credits are added.
+- **Project limit reached:** Delete a project you no longer need (it is archived for 6 months and no longer charged) or upgrade to a plan with a higher limit.
+
+## Buying Credits & Upgrading
+
+Think New and Think Big have no monthly subscription. You buy credit packs when you need them. For example, a $25 pack on Think New adds 500 credits at $0.05 per credit.
+
+<div className="[&_td:first-child]:whitespace-nowrap">
+
+| Plan | At a glance |
+| --- | --- |
+| Think Free | 1 user, 1 project, 500 credits (one time). |
+| Think New | 1 user, up to 10 projects. Packs of $25, $50, $75 or $100 at $0.05 per credit. |
+| Think Big | Up to 25 users and 25 shared projects. Packs of $180 to $960 at $0.06 per credit. |
+| Think Blue | Custom users, projects and credits for larger organizations. |
+
+</div>
+
+<Callout type="warning" title="IMPORTANT:">
+Existing Think New and Think Big subscribers keep their current plan for now. They will be contacted at least 60 days before anything changes.
+</Callout>
 
 ### Payment & Checkout Steps
 
-![Payment Steps](/images/portal/dashboard-5.png)
+![Payment Steps](/images/portal/dashboard-buy-more-credits.webp)
 
-- Click Upgrade from the Credits module or select Plans from the sidebar.
-- Review chosen plan details in the modal checkout window.
-- **Payment Details:**
-  - Enter Card Number, Expiration Date (MM/YY), and Security Code (CVC).
-  - Select your Country.
-- **Faster Checkout (Optional):**
-  - Provide an Email, Mobile number, and Full Name to save details securely via Link.
-- Click Subscribe & Start to complete payment and immediately release upgraded credit allowances.
+**Step 1:** Click **Buy More Credits** from the Credits module or go to **Plans** from the sidebar.
 
-![Subscribe and Start](/images/portal/dashboard-6.png)
+**Step 2:** Choose your plan and credit pack, then review the details in the checkout window.
+
+<div className="pl-6">
+
+**Payment Details:**
+
+- Enter Card Number, Expiration Date (MM/YY), and Security Code (CVC).
+- Select your Country.
+
+**Faster Checkout (Optional):**
+
+- Provide an Email, Mobile number, and Full Name to save details securely via Link.
+
+</div>
+
+**Step 3:** Complete the purchase. Your new credits are added to the pool right away.
+
+![Buy Credit Pack](/images/portal/dashboard-buy-credit-pack.webp)
 
 <DocNavButton href="/mcp_vscode" label="Think VS Code" />
