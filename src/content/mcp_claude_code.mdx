@@ -29,7 +29,7 @@ Add the server (run in your terminal):
 ```bash
 claude mcp add Think4Ever \
   --transport http https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp \
-  --header "Authorization: Bearer tf_71b84ebb8284f86491f24b85311a55dfd2b0c9e74c678c7e"
+  --header "Authorization: Bearer tf_YOUR_TOKEN"
 ```
 
 - **Global Access:** Append `--scope user` to make the Think4Ever tools available across all of your projects.
@@ -57,7 +57,7 @@ Or commit a project config file `.mcp.json` at the repo root:
       "type": "http",
       "url": "https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp",
       "headers": {
-        "Authorization": "Bearer tf_71b84ebb8284f86491f24b85311a55dfd2b0c9e74c678c7e"
+        "Authorization": "Bearer tf_YOUR_TOKEN"
       }
     }
   }
