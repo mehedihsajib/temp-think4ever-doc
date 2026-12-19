@@ -25,6 +25,21 @@ import {
 import { ThemeToggle, MobileThemeSegment } from "@/components/ui/ThemeToggle";
 import { normalizePath, isPathActive } from "@/lib/utils";
 
+// Same colour the marketing site header uses for highlighted menu words.
+const HIGHLIGHT_COLOR = "#E8541A";
+
+function HighlightedTitle({ title, word }: { title: string; word?: string }) {
+  const index = word ? title.indexOf(word) : -1;
+  if (!word || index === -1) return <>{title}</>;
+  return (
+    <>
+      {title.slice(0, index)}
+      <span style={{ color: HIGHLIGHT_COLOR }}>{word}</span>
+      {title.slice(index + word.length)}
+    </>
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
   const normalizedPath = normalizePath(pathname);
@@ -173,7 +188,7 @@ export function Header() {
                                 </div>
                                 <div className="min-w-0 flex-1">
                                   <div className="text-xs font-bold text-[#0B1B3A] dark:text-neutral-100 group-hover/item:text-[#1D63E0] dark:group-hover/item:text-blue-400 transition-colors leading-snug">
-                                    {subItem.title}
+                                    <HighlightedTitle title={subItem.title} word={subItem.highlightWord} />
                                   </div>
                                   <div className="text-[10px] font-medium text-[#3A5690] dark:text-neutral-400 leading-tight mt-0.5">
                                     {subItem.description}
@@ -574,7 +589,7 @@ export function Header() {
                                   </div>
                                   <div className="min-w-0 flex-1">
                                     <div className="text-xs font-bold text-slate-900 dark:text-neutral-100 leading-snug">
-                                      {subItem.title}
+                                      <HighlightedTitle title={subItem.title} word={subItem.highlightWord} />
                                     </div>
                                     <div className="text-[11px] font-medium text-slate-500 dark:text-neutral-400 leading-tight mt-0.5">
                                       {subItem.description}

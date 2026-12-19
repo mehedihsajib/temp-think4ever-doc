@@ -142,6 +142,8 @@ export type NavItem = {
    * "More" dropdown below that (same as the marketing site header).
    */
   inMore?: boolean;
+  /** Dropdown items only: a word in the title shown in the highlight colour. */
+  highlightWord?: string;
   items?: NavItem[];
 };
 
@@ -394,25 +396,7 @@ export const headerNav: NavItem[] = [
         description: "Bring your Rocket code and publish it before Dec 31",
         href: "https://think4ever.com/tutorials/move-your-rocket-app-to-think4ever/",
         icon: Code,
-      },
-      {
-        title: "Move Your Emergent App to Think4Ever",
-        description: "Bring your Emergent code into the Think4Ever Platform",
-        href: "https://think4ever.com/tutorials/move-your-emergent-app-to-think4ever/",
-        icon: Code,
-      },
-      {
-        title: "Move Your Anything App to Think4Ever",
-        description: "Bring your Anything app and its Postgres records over",
-        href: "https://think4ever.com/tutorials/move-your-anything-app-to-think4ever/",
-        icon: Code,
-      },
-      {
-        title:
-          "Move Your Lovable App to Think4Ever and generate a Production Hardening report",
-        description: "Bring your Lovable project over, hosting included",
-        href: "https://think4ever.com/tutorials/move-your-lovable-app-to-think4ever/",
-        icon: Code,
+        highlightWord: "Rocket",
       },
       {
         title: "Post-Quantum Security Migration",

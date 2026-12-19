@@ -126,41 +126,93 @@ Tokens can be limited to specific projects.
 
 The 39 checks below are the checklist as implemented on 24 September 2026. The default severity applies to a failure unless the reviewer raises or lowers it for the specific finding. Each check also carries detailed grading instructions for the reviewer, available through the API and MCP.
 
+<div className="[&_th]:whitespace-nowrap [&_td:first-child]:whitespace-nowrap">
+
 ### Security Checks (11 checks)
 
-![Security Checks](/images/production-hardening/checklist-security.png)
+| Check | Title | What the check requires | Default severity |
+|---|---|---|---|
+| SEC-01 | No secrets in the codebase | API keys, passwords, tokens and private keys must never be committed; secrets come from the environment. | Critical |
+| SEC-02 | Authentication & session hardening | Passwords hashed with a strong algorithm, sessions/tokens expire, cookies carry HttpOnly/Secure/SameSite. | Critical |
+| SEC-03 | Server-side authorization on every endpoint | Every route that reads or changes protected data checks the caller’s role and ownership on the server. | Critical |
+| SEC-04 | Input validation & injection safety | Untrusted input is validated; SQL/NoSQL/command injection and XSS are prevented. | High |
+| SEC-05 | Security headers & CORS policy | Security headers (helmet/CSP/HSTS) are set and CORS is restricted to known origins. | High |
+| SEC-06 | Rate limiting & brute-force protection | Login and expensive endpoints are rate limited; there is protection against credential stuffing. | High |
+| SEC-07 | Dependency hygiene & known vulnerabilities | Dependencies are pinned via a lockfile and free of well-known vulnerable or abandoned packages. | High |
+| SEC-08 | File upload & path traversal safety | Uploaded files are size/type limited and stored safely; user-supplied paths cannot escape their directory. | High |
+| SEC-09 | Row Level Security & tenant isolation | Database tables exposed to clients (Supabase/PostgREST/Firebase rules/Hasura) enforce row-level policies that match the roles and ownership in the concept; no permissive “allow all” policies. | Critical |
+| SEC-10 | Secret abstraction & runtime injection | Credentials are never embedded in source or client bundles; server-side secrets come from a vault/secret manager or runtime environment, and only publishable keys reach the browser. | Critical |
+| SEC-11 | Zero-trust auth: token rotation, session lifespan, MFA/SSO hooks | Access tokens are short-lived and refreshed/rotated, sessions expire and can be revoked, and the auth layer has a place to enforce MFA/SSO for enterprise users. | High |
 
 ### Configurations & Environment (3 checks)
 
-![Configurations & Environment](/images/production-hardening/checklist-config.png)
+| Check | Title | What the check requires | Default severity |
+|---|---|---|---|
+| CFG-01 | Environment-driven configuration | All environment-specific values (DB, URLs, keys, feature flags) are read from the environment, not hardcoded. | High |
+| CFG-02 | Production mode & debug switches | Debug mode, verbose errors and development-only endpoints are off in production. | High |
+| CFG-03 | Separate settings per environment | Dev, test and production settings are separable (profiles, env files, config layering). | Medium |
 
 ### Reliability & Error Handling (4 checks)
 
-![Reliability & Error Handling](/images/production-hardening/checklist-reliability.png)
+| Check | Title | What the check requires | Default severity |
+|---|---|---|---|
+| REL-01 | Global error handling | Uncaught errors are caught, logged and turned into safe responses without leaking stack traces. | High |
+| REL-02 | Graceful shutdown | The process handles SIGTERM/SIGINT: stops accepting requests, finishes in-flight work and closes DB connections. | Medium |
+| REL-03 | Timeouts & retries for external calls | HTTP/DB/queue calls have timeouts; transient failures are retried with backoff where appropriate. | Medium |
+| REL-04 | Health & readiness endpoints | The service exposes health/readiness endpoints the platform can probe. | Medium |
 
 ### Data & Database (5 checks)
 
-![Data & Database](/images/production-hardening/checklist-data.png)
+| Check | Title | What the check requires | Default severity |
+|---|---|---|---|
+| DB-01 | Schema migrations & versioning | Database changes are applied through versioned migrations, not ad-hoc scripts. | High |
+| DB-02 | Connection pooling & limits | Database access uses a bounded connection pool with sane limits and timeouts. | Medium |
+| DB-03 | Constraints & data integrity | Tables carry primary keys, foreign keys, NOT NULL and unique constraints where the concept requires them. | Medium |
+| DB-04 | Indexes on query paths | Columns used in filters, joins and sorts are indexed. | Medium |
+| DB-05 | Backup & restore strategy | There is a documented backup/restore approach for persistent data. | Medium |
 
-### Observability (5 checks)
+### Observability (3 checks)
 
-![Observability](/images/production-hardening/checklist-observability.png)
+| Check | Title | What the check requires | Default severity |
+|---|---|---|---|
+| OBS-01 | Structured logging with levels | Logs are structured (JSON or a logging library), use levels, and never contain secrets or PII. | Medium |
+| OBS-02 | Request logging & correlation IDs | Each request is logged with method, path, status, latency and a correlation/request id. | Low |
+| OBS-03 | Error tracking & metrics hooks | Runtime errors and key metrics reach a monitoring tool (Sentry, OpenTelemetry, Prometheus, CloudWatch…). | Medium |
 
 ### Performance & Scalability (4 checks)
 
-![Performance & Scalability](/images/production-hardening/checklist-performance.png)
+| Check | Title | What the check requires | Default severity |
+|---|---|---|---|
+| PERF-01 | Stateless, horizontally scalable services | No per-process in-memory state (sessions, caches, uploads on local disk) that breaks with more than one instance. | High |
+| PERF-02 | Compression, caching & static assets | Responses are compressed, static assets have cache headers / hashed names, and expensive reads are cached. | Low |
+| PERF-03 | Pagination & N+1 queries | List endpoints are paginated and loops do not issue one query per row. | Medium |
+| PERF-04 | Background work for long tasks | Slow operations (emails, exports, AI calls, reports) run outside the request cycle. | Low |
 
 ### Build, Deploy & Operations (4 checks)
 
-![Build, Deploy & Operations](/images/production-hardening/checklist-build.png)
+| Check | Title | What the check requires | Default severity |
+|---|---|---|---|
+| OPS-01 | Reproducible builds & runtime pinning | Lockfiles are committed, the runtime version is pinned (engines/.nvmrc/.python-version/Dockerfile FROM tag) and the container image is lean. | Medium |
+| OPS-02 | CI pipeline runs tests & lint | Every push runs the test suite and linters automatically. | Medium |
+| OPS-03 | Hardened container / process runtime | Containers run as a non-root user, define a HEALTHCHECK and do not bake secrets into the image. | Medium |
+| OPS-04 | Runbook & environment documentation | README documents setup, every required env var, how to run migrations and how to deploy/rollback. | Low |
 
 ### Testing & Quality (3 checks)
 
-![Testing & Quality](/images/production-hardening/checklist-testing.png)
+| Check | Title | What the check requires | Default severity |
+|---|---|---|---|
+| QA-01 | Automated tests cover critical paths | Unit/integration tests exist for the core business flows in the concept and can run headlessly. | High |
+| QA-02 | Linting & formatting configured | A linter and formatter are configured and wired into scripts/CI. | Low |
+| QA-03 | Type safety / static analysis | Typed languages use strict settings; dynamic languages use type hints and a checker where practical. | Low |
 
 ### Privacy & Compliance (2 checks)
 
-![Privacy & Compliance](/images/production-hardening/checklist-privacy.png)
+| Check | Title | What the check requires | Default severity |
+|---|---|---|---|
+| PRIV-01 | PII handling & data minimization | Personal data is identified, stored only when needed, encrypted where sensitive and deletable on request. | High |
+| PRIV-02 | Audit trail for sensitive actions | Admin and money/permission-changing actions are recorded with who/when. | Medium |
+
+</div>
 
 ## FAQ (Frequently asked questions)
 
