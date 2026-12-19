@@ -167,19 +167,19 @@ export const headerNav: NavItem[] = [
       {
         title: "How it works",
         description: "Watch how Think4Ever builds systems",
-        href: "https://think4ever.com/how-it-works",
+        href: "https://think4ever.com/how-it-works/",
         icon: Play,
       },
       {
         title: "Code → Design",
         description: "Reverse engineer code to visuals",
-        href: "https://think4ever.com/code-to-design",
+        href: "https://think4ever.com/code-to-design/",
         icon: Code,
       },
       {
         title: "Design → Code",
         description: "Turn systems into actual code",
-        href: "https://think4ever.com/design-to-code",
+        href: "https://think4ever.com/design-to-code/",
         icon: Palette,
       },
       {
@@ -192,16 +192,16 @@ export const headerNav: NavItem[] = [
   },
   {
     title: "Marketplace",
-    href: "https://think4ever.com/marketplaces",
+    href: "https://think4ever.com/marketplaces/",
   },
   {
     title: "Integrations",
-    href: "https://think4ever.com/integrations",
+    href: "https://think4ever.com/integrations/",
     inMore: true,
   },
   {
     title: "Apps",
-    href: "https://think4ever.com/apps",
+    href: "https://think4ever.com/apps/",
     inMore: true,
   },
   {
@@ -210,20 +210,20 @@ export const headerNav: NavItem[] = [
       {
         title: "Resource Library",
         description: "Explore our collection of resources.",
-        href: "https://think4ever.com/resources",
+        href: "https://think4ever.com/resources/",
         icon: Puzzle,
       },
       {
         title: "Customer stories",
         description:
           "How EY, YogiFi, Insignian Homes and a security analyst design before they build with Think4Ever.",
-        href: "https://think4ever.com/customers",
+        href: "https://think4ever.com/customers/",
         icon: Users,
       },
       {
         title: "Blog",
         description: "Read the latest news and articles.",
-        href: "https://think4ever.com/blog",
+        href: "https://think4ever.com/blog/",
         icon: Globe,
       },
       {
@@ -235,7 +235,7 @@ export const headerNav: NavItem[] = [
       {
         title: "FAQ",
         description: "Frequently asked questions.",
-        href: "https://think4ever.com/faq",
+        href: "https://think4ever.com/faq/",
         icon: Settings,
       },
     ],
@@ -408,16 +408,16 @@ export const headerNav: NavItem[] = [
   },
   {
     title: "Pricing",
-    href: "https://think4ever.com/price",
+    href: "https://think4ever.com/price/",
   },
   {
     title: "Customers",
-    href: "https://think4ever.com/customers",
+    href: "https://think4ever.com/customers/",
     inMore: true,
   },
   {
     title: "Showcase",
-    href: "https://think4ever.com/showcase",
+    href: "https://think4ever.com/showcase/",
     inMore: true,
   },
 ];
@@ -443,44 +443,44 @@ export const footerNav = {
     {
       title: "Product",
       links: [
-        { title: "How it works", href: "https://think4ever.com/how-it-works" },
+        { title: "How it works", href: "https://think4ever.com/how-it-works/" },
         {
           title: "Code → Design",
-          href: "https://think4ever.com/code-to-design",
+          href: "https://think4ever.com/code-to-design/",
         },
         {
           title: "Design → Code",
-          href: "https://think4ever.com/design-to-code",
+          href: "https://think4ever.com/design-to-code/",
         },
-        { title: "Integrations", href: "https://think4ever.com/integrations" },
-        { title: "Pricing", href: "https://think4ever.com/price" },
+        { title: "Integrations", href: "https://think4ever.com/integrations/" },
+        { title: "Pricing", href: "https://think4ever.com/price/" },
       ],
     },
     {
       title: "Resources",
       links: [
-        { title: "Resource Library", href: "https://think4ever.com/resources" },
-        { title: "Customer stories", href: "https://think4ever.com/customers" },
-        { title: "Blog", href: "https://think4ever.com/blog" },
-        { title: "FAQ", href: "https://think4ever.com/faq" },
+        { title: "Resource Library", href: "https://think4ever.com/resources/" },
+        { title: "Customer stories", href: "https://think4ever.com/customers/" },
+        { title: "Blog", href: "https://think4ever.com/blog/" },
+        { title: "FAQ", href: "https://think4ever.com/faq/" },
         {
           title: "Put the Blueprint to Work",
           href: "https://think4ever.com/tutorials/design-artifacts-guide/",
         },
-        { title: "Security & Trust", href: "https://think4ever.com/security" },
+        { title: "Security & Trust", href: "https://think4ever.com/security/" },
       ],
     },
     {
       title: "Legal & Privacy",
       links: [
-        { title: "Contact Us", href: "https://think4ever.com/contact-us" },
+        { title: "Contact Us", href: "https://think4ever.com/contact-us/" },
         {
           title: "Privacy Policy",
-          href: "https://think4ever.com/privacy-policy",
+          href: "https://think4ever.com/privacy-policy/",
         },
         {
           title: "Terms & Conditions",
-          href: "https://think4ever.com/terms-and-conditions",
+          href: "https://think4ever.com/terms-and-conditions/",
         },
       ],
     },
