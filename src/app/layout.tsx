@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Think4Ever - Designer Documentation",
     description: "Official documentation for Think4Ever Platform.",
     images: ["https://think4ever.com/docs/images/og-image.jpg"],

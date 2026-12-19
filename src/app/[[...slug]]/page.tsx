@@ -42,6 +42,8 @@ import { CodeBlock } from "@/components/ui/CodeBlock";
 import { YouTube } from "@/components/ui/YouTube";
 import { DocNavButton } from "@/components/ui/DocNavButton";
 import { getWebpDimensions } from "@/lib/image-dimensions";
+import { docsPageJsonLd, serializeJsonLd, OG_IMAGE_URL } from "@/lib/structured-data";
+import { pageDescriptions } from "@/config/page-descriptions";
 
 // Passes the real pixel size of WebP images to DocImage (read at build time).
 function DocImageWithSize(props: any) {
@@ -249,9 +251,19 @@ export default async function DocsPage({ params }: DocsPageProps) {
   });
 
   const currentPath = `/${slug.join("/")}`;
+  const meta = pageMetaFor(slug);
+  const jsonLd = docsPageJsonLd({
+    path: currentPath,
+    name: meta.pageName ?? meta.title,
+    description: meta.description,
+  });
 
   return (
     <div className="flex w-full gap-8 items-start">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <div className="min-w-0 flex-1">
         <Breadcrumb customPath={currentPath} />
         <MDXRemote
@@ -314,6 +326,9 @@ function pageDescriptionFor(source: string): string | null {
   }
   // Pages that open with a custom hero keep their intro in a <p> element.
   for (const m of body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) candidates.push(m[1]);
+  // A paragraph marked as the page's lead is its intro, so it goes first.
+  const lead = body.match(/<p\b[^>]*className="[^"]*\blead\b[^"]*"[^>]*>([\s\S]*?)<\/p>/);
+  if (lead) candidates.unshift(lead[1]);
 
   for (const c of candidates) {
     let text = cleanText(c);
@@ -340,36 +355,41 @@ function pageTitleFor(slug: string[]): string | null {
   return null;
 }
 
-export async function generateMetadata({
-  params,
-}: DocsPageProps): Promise<Metadata> {
-  const resolvedParams = await params;
-  const slug = resolvedParams.slug || ["introduction"];
-
+// Title, description and canonical URL for a docs page (shared by the
+// page's <head> metadata and its structured data).
+function pageMetaFor(slug: string[]) {
   let title = "Think4Ever - Designer Documentation";
-
-  if (slug.length > 0) {
-    if (slug[0] === "dev") {
-      title = "Think4Ever - Developer Documentation";
-    } else if (slug[0] === "portal") {
-      title = "Think4Ever - Portal Documentation";
-    }
-  }
+  if (slug[0] === "dev") title = "Think4Ever - Developer Documentation";
+  else if (slug[0] === "portal") title = "Think4Ever - Portal Documentation";
 
   // Per-page title: the page's sidebar name, else its first "# " heading.
   const pageName = pageTitleFor(slug);
   const section =
     slug[0] === "dev" ? " Developer" : slug[0] === "portal" ? " Portal" : "";
-  if (pageName) title = `${pageName} | Think4Ever${section} Documentation`;
+  if (pageName) {
+    title = `${pageName} | Think4Ever${section} Documentation`;
+    // Search results cut titles at about 60 characters.
+    if (title.length > 60) title = `${pageName} | Think4Ever Documentation`;
+  }
 
-  const ogImage = "https://think4ever.com/docs/images/og-image.jpg";
   const pageUrl = `https://think4ever.com/docs/${slug.join("/")}/`;
   const pageSource = readPageSource(slug);
   const description =
+    pageDescriptions[slug.join("/")] ||
     (pageSource && pageDescriptionFor(pageSource)) ||
     (pageName
       ? `${pageName}. Official documentation for Think4Ever Platform.`
       : "Official documentation for Think4Ever Platform.");
+
+  return { title, pageName, description, pageUrl };
+}
+
+export async function generateMetadata({
+  params,
+}: DocsPageProps): Promise<Metadata> {
+  const resolvedParams = await params;
+  const slug = resolvedParams.slug || ["introduction"];
+  const { title, description, pageUrl } = pageMetaFor(slug);
 
   return {
     title,
@@ -382,19 +402,20 @@ export async function generateMetadata({
       siteName: "Think4Ever Documentation",
       images: [
         {
-          url: ogImage,
+          url: OG_IMAGE_URL,
           width: 1080,
           height: 1081,
           alt: title,
         },
       ],
-      type: "website",
+      type: "article",
     },
     twitter: {
-      card: "summary_large_image",
+      // The share image is square, which suits the "summary" card.
+      card: "summary",
       title,
       description,
-      images: [ogImage],
+      images: [OG_IMAGE_URL],
     },
   };
 }

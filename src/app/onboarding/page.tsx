@@ -4,10 +4,11 @@ import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
 export const metadata: Metadata = {
   title: "Think4Ever - Customer Onboarding",
   description: "Complete step-by-step customer onboarding guide for Think4Ever platform.",
+  alternates: { canonical: "https://think4ever.com/docs/onboarding/" },
   openGraph: {
     title: "Think4Ever - Customer Onboarding",
     description: "Complete step-by-step customer onboarding guide for Think4Ever platform.",
-    url: "https://think4ever.com/docs/onboarding",
+    url: "https://think4ever.com/docs/onboarding/",
     siteName: "Think4Ever Documentation",
     images: [
       {
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Think4Ever - Customer Onboarding",
     description: "Complete step-by-step customer onboarding guide for Think4Ever platform.",
     images: ["https://think4ever.com/docs/images/og-image.jpg"],
