@@ -20,6 +20,9 @@ export interface DocImageProps {
   width?: number | string;
   height?: number | string;
   maxWidth?: number | string;
+  /** Real pixel size of the image file, used to reserve space and avoid layout shift. */
+  intrinsicWidth?: number;
+  intrinsicHeight?: number;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -30,6 +33,8 @@ export function DocImage({
   width,
   height,
   maxWidth,
+  intrinsicWidth,
+  intrinsicHeight,
   className,
   style,
 }: DocImageProps) {
@@ -160,8 +165,8 @@ export function DocImage({
         <Image
           src={normalizedSrc}
           alt={alt}
-          width={1200}
-          height={800}
+          width={intrinsicWidth ?? 1200}
+          height={intrinsicHeight ?? 800}
           className="w-full h-auto object-cover block transition-transform duration-300 group-hover:scale-[1.01]"
         />
 

@@ -2,7 +2,7 @@
 
 Audit an existing or AI-generated codebase for production readiness, review the findings, and fix them with Think4Ever or your own coding agent.
 
-![Production Hardening](/images/production-hardening/ph-hero.png)
+![Production Hardening](/images/production-hardening/ph-hero.webp)
 
 ## Overview
 
@@ -14,25 +14,25 @@ Each review produces a Production Readiness Score, a verdict with cited evidence
 
 1. On the Think4Ever onboarding screen, choose **Production Hardening.**
 
-![Production Hardening Step 1](/images/production-hardening/ph-step1.png)
+![Production Hardening Step 1](/images/production-hardening/ph-step1.webp)
 
 2. Import the codebase from a public GitHub repository URL (optionally a specific branch) or upload a ZIP file. Import private repositories as a ZIP.
 
-![Production Hardening Step 2](/images/production-hardening/ph-step2.png)
+![Production Hardening Step 2](/images/production-hardening/ph-step2.webp)
 
 3. Think4Ever detects the technology stack and runs its code analysis to build the concept structure: business flows with the role, screen and data objects of every step, roles and permissions, and data objects. The review waits for this to finish, because every check is graded against those flows.
 
-![Production Hardening Step 3](/images/production-hardening/ph-step3.png)
+![Production Hardening Step 3](/images/production-hardening/ph-step3.webp)
 
 4. One reviewer agent per pillar then works through that pillar’s checks. Progress updates live for each pillar. You can close the window; the review keeps running.
 
-![Production Hardening Step 4](/images/production-hardening/ph-step4.png)
+![Production Hardening Step 4](/images/production-hardening/ph-step4.webp)
 
 Each pillar reviewer receives the concept summary, the detected technology profile, the workspace file tree and the key files: dependency manifests, Dockerfile, CI configuration, README and entry points. Values in `.env` files are redacted so only variable names are visible. The reviewer can request further source files in up to three rounds of eight files each.
 
 The review is a static reading of the source. It does not build or run the application or execute its tests.
 
-![Static Reading](/images/production-hardening/ph-static-reading.png)
+![Static Reading](/images/production-hardening/ph-static-reading.webp)
 
 ## Read the Report
 
@@ -45,15 +45,15 @@ Each check resolves to one of four statuses:
 
 Every result explains its reasoning and cites files and line ranges, so an engineer can verify it directly. Use the filters above the checklist to show failed, warning, passed or not-applicable checks.
 
-![Report Filters](/images/production-hardening/ph-report-filters.png)
+![Report Filters](/images/production-hardening/ph-report-filters.webp)
 
 The report header shows the score, grade, counts for each status and a plain-language summary of the most urgent issues. It also records when the run started and how long it took, the detected stack, the number of files scanned, the model used and the number of model calls.
 
-![Report Header](/images/production-hardening/ph-report-header.png)
+![Report Header](/images/production-hardening/ph-report-header.webp)
 
 Select **Run again** to start a new run, or **PDF** to export the report. Past runs appear in the review history.
 
-![Report Actions](/images/production-hardening/ph-report-actions.png)
+![Report Actions](/images/production-hardening/ph-report-actions.webp)
 
 ## Score and Grades
 
@@ -66,26 +66,32 @@ The score is the share of applicable checks that pass, with a warning counting a
 
 Not applicable checks, and checks with no verdict, are excluded from both sides of the fraction, so they neither raise nor lower the score. Severity does not change the score; it orders the fixes.
 
-![Score and Grades](/images/production-hardening/ph-score-grades.png)
+| Grade | Score |
+|---|---|
+| A | 90 and above |
+| B | 75 to 89 |
+| C | 60 to 74 |
+| D | 40 to 59 |
+| E | Below 40 |
 
 ## Fix Findings
 
 Select **Fix findings** to fix in bulk, or **Fix this check** on a single finding, then choose where to fix. A bulk hand-off covers every failed check plus critical- and high-severity warnings, up to 12 findings at a time.
 
-![Fix Findings](/images/production-hardening/ph-fix-findings.png)
+![Fix Findings](/images/production-hardening/ph-fix-findings.webp)
 
-![Fix this check](/images/production-hardening/ph-fix-this-check.png)
+![Fix this check](/images/production-hardening/ph-fix-this-check.webp)
 
 ## Fix with Think4Ever’s developer agent (DEV mode)
 
 1. The developer agent reads the cited evidence files.
 2. Before its first change, it presents a plan listing every file it will create, update or delete, what each change does and which checks it addresses.
 
-![Developer Agent Plan](/images/production-hardening/ph-dev-plan.png#620)
+![Developer Agent Plan](/images/production-hardening/ph-dev-plan.webp#620)
 
 3. Select **Confirm & Apply** to proceed, or **Reject** to discard the plan. Nothing is modified until you confirm.
 
-![Confirm and Apply](/images/production-hardening/ph-dev-confirm.png#640)
+![Confirm and Apply](/images/production-hardening/ph-dev-confirm.webp#640)
 
 DEV mode uses platform credits. Changes are written directly to the project’s workspace files, not as a pull request or an automatic commit; commit and push to GitHub, GitLab or Bitbucket from the Version Control window. The agent is instructed to run the project’s existing tests or lint after a change when they exist. It does not run the build or tests before proposing changes, and does not generate tests before refactoring untested code.
 
