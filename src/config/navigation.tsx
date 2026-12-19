@@ -227,6 +227,12 @@ export const headerNav: NavItem[] = [
         icon: Globe,
       },
       {
+        title: "Compare AI app builders",
+        description: "Think4Ever next to Lovable, Bolt, Replit and others.",
+        href: "https://think4ever.com/compare/ai-app-builders/",
+        icon: Scale,
+      },
+      {
         title: "What's new",
         description: "Every new feature, month by month.",
         href: "https://think4ever.com/whats-new/",
@@ -247,7 +253,7 @@ export const headerNav: NavItem[] = [
     items: [
       {
         title: "Customer Onboarding",
-        description: "1 - Get Started with Think4ever.",
+        description: "1 - Get Started with Think4Ever.",
         href: "/onboarding",
         icon: Rocket,
         color: "text-blue-500",
@@ -288,14 +294,14 @@ export const headerNav: NavItem[] = [
         color: "text-amber-500",
       },
       {
-        title: "Think4ever Designer",
+        title: "Think4Ever Designer",
         description: "7 - Learn how to map systems.",
         href: "/introduction",
         icon: Palette,
         color: "text-blue-500",
       },
       {
-        title: "Think4ever Developer",
+        title: "Think4Ever Developer",
         description: "8 - Technical guide for developers.",
         href: "/dev/developer_mode",
         icon: Code,
@@ -323,7 +329,7 @@ export const headerNav: NavItem[] = [
         color: "text-emerald-500",
       },
       {
-        title: "Think4ever Portal",
+        title: "Think4Ever Portal",
         description: "12 - Manage your team dashboard",
         href: "/portal/dashboard",
         icon: Users,
@@ -393,16 +399,37 @@ export const headerNav: NavItem[] = [
       },
       {
         title: "Move Your Rocket App to Think4Ever",
-        description: "Bring your Rocket code and publish it before Dec 31",
+        description: "Bring your Rocket code and publish it by 2026-12-31",
         href: "https://think4ever.com/tutorials/move-your-rocket-app-to-think4ever/",
         icon: Code,
         highlightWord: "Rocket",
+      },
+      {
+        title: "Move Your Emergent App to Think4Ever and generate a Production Hardening report",
+        description: "Bring your Emergent code into the Think4Ever Platform",
+        href: "https://think4ever.com/tutorials/move-your-emergent-app-to-think4ever/",
+        icon: Code,
+        highlightWord: "Emergent",
+      },
+      {
+        title: "Move Your Anything App to Think4Ever",
+        description: "Bring your Anything app and its Postgres records over by 2027-01-04",
+        href: "https://think4ever.com/tutorials/move-your-anything-app-to-think4ever/",
+        icon: Code,
+        highlightWord: "Anything",
       },
       {
         title: "Post-Quantum Security Migration",
         description: "Find and replace quantum-vulnerable cryptography",
         href: "https://think4ever.com/tutorials/post-quantum-security-migration/",
         icon: Shield,
+      },
+      {
+        title: "Move Your Lovable App to Think4Ever and generate a Production Hardening report",
+        description: "Bring your Lovable project over, hosting included",
+        href: "https://think4ever.com/tutorials/move-your-lovable-app-to-think4ever/",
+        icon: Code,
+        highlightWord: "Lovable",
       },
     ],
   },
