@@ -1,133 +1,156 @@
 # Dashboard
 
-The **Your Projects** dashboard serves as the main portal for managing ongoing projects,
- generating API
- credentials, managing team access, and monitoring account usage metrics.
+The **Your Projects** dashboard serves as the main portal for managing ongoing projects, generating API credentials, managing team access, and monitoring account usage and credits.
 
-![Dashboard](/images/dashboard.png)
+![Dashboard](/images/dashboard/dashboard-projects.webp)
+
+## Plans at a Glance
+
+Your plan sets how many users and projects you can have. Think Free, Think New and Think Big have no monthly subscription: you buy credit packs, and each project you keep uses 90 credits a month.
+
+<div className="[&_td:first-child]:whitespace-nowrap [&_td:first-child]:font-semibold [&_th]:whitespace-nowrap">
+
+| Plan | Users | Projects | Credits |
+| :--- | :--- | :--- | :--- |
+| Think Free | 1 | 1 | 500 credits, one time |
+| Think New | 1 | Up to 10 | $0.05 per credit |
+| Think Big | Up to 25 | 25, shared | $0.06 per credit |
+| Think Blue | Custom | Custom | Custom |
+
+</div>
 
 ## Projects Tab
 
 ### Purpose:
 
-Serves as your primary workspace directory where you can locate, inspect, and
- organize all current projects.
+Serves as your primary workspace directory where you can locate, inspect, and organize all current projects.
 
 ### Key Capabilities & Responsibilities:
 
-- **Workspace Selection:** View all active project tiles at a glance, showing titles,
- descriptions, and workspace avatars.
-- **Real-time Search:** Use the real-time filter input to search through large project
- directories by title.
-- **Project Creation:** Launch new project environments using the + Create New Project
- setup flow.
-- **Quick Management:** Access individual project settings via the context menu (⋮) on each
- card to rename, reconfigure, or archive workspaces.
+- **Workspace Selection:** View all active project tiles at a glance, showing titles, descriptions, and workspace avatars.
+- **Real-time Search:** Use the real-time filter input to search through large project directories by title.
+- **Project Creation:** Launch new project environments using the + Create New Project setup flow. Each project you keep uses 90 credits a month.
+- **Quick Management:** Access individual project settings via the context menu (⋮) on each card to rename, reconfigure, or archive workspaces. Archived projects are not charged, and deleted projects are archived for 6 months.
+- **Project Limit:** Your plan sets the maximum: 1 project on Think Free, 10 on Think New and 25 on Think Big. At the limit, delete a project you no longer need or upgrade.
 
 ### When to Use:
 
-Whenever you need to open an active project workspace, manage workspace settings,
- or start a new development effort.
+Whenever you need to open an active project workspace, manage workspace settings, or start a new development effort.
 
-![Dashboard](/images/dashboard.png)
+![Dashboard](/images/dashboard/dashboard-projects.webp)
 
 ## API Keys & Usage Tab
 
 ### Purpose:
 
-Provides security controls for managing programmatic access keys and monitoring
- system resource consumption.
+Provides security controls for managing programmatic access keys and monitoring system resource consumption.
 
 ### Key Capabilities & Responsibilities:
 
-- **API Key Generation & Security:** Create, name, and manage secret API keys used for
- authenticating external applications, SDKs, or automated pipelines.
-- **Key Revocation:** Instantly revoke or cycle compromised API keys to prevent
- unauthorized platform access.
-- **Resource Consumption Monitoring:** Track real-time usage metrics, automated execution
- costs, and credit balance consumption.
-- **Rate Limits & Quotas:** Inspect active rate limits, API call frequency thresholds, and
- endpoint throughput limits.
+- **API Key Generation & Security:** Create, name, and manage secret API keys used for authenticating external applications, SDKs, or automated pipelines.
+- **Key Revocation:** Instantly revoke or cycle compromised API keys to prevent unauthorized platform access.
+- **Resource Consumption Monitoring:** Track real-time usage metrics, automated execution costs, and credit balance consumption, including the 90-credit monthly fee for each project.
+- **Rate Limits & Quotas:** Inspect active rate limits, API call frequency thresholds, and endpoint throughput limits.
+- **Tool Connections:** Connect Claude Code, Cursor or Codex over MCP. This is available on every plan.
 
 ### When to Use:
 
-When integrating Think4ever with external tools, generating developer credentials,
- auditing credit usage, or troubleshooting API rate limits.
+When integrating Think4Ever with external tools such as Claude Code, Cursor or Codex, generating developer credentials, auditing credit usage, or troubleshooting API rate limits.
 
-![Dashboard](/images/dashboard-apikeys-usage.png)
+![Dashboard](/images/dashboard/dashboard-api-keys-usage.webp)
 
 ## Users
 
 ### Purpose:
 
-Centralizes team governance, access control, and user invitation management across
- your organization.
+Centralizes team governance, access control, and user invitation management across your organization.
 
 ### Key Capabilities & Responsibilities:
 
-- **Team Onboarding:** Invite new collaborators, developers, or project managers to your
- account via email or direct invitation links.
-- **Role & Permission Assignment:** Assign access roles (such as Admin, Developer,
- Reviewer, or Viewer) to enforce security policies.
-- **Seat & Access Management:** Monitor active seat usage, pending invitations, and revoke
- permissions for offboarded team members.
-- **Activity Tracking:** Review user activity histories and workspace assignments to
- maintain security compliance.
+- **Team Onboarding:** Invite new collaborators, developers, or project managers to your account via email or direct invitation links. Think Free and Think New have 1 user (the administrator). Think Big has up to 25 users, including the administrator.
+- **Role & Permission Assignment:** Assign access roles (such as Admin, Developer, Reviewer, or Viewer) and per-project access to enforce security policies. Roles and per-project access are part of Think Big.
+- **Seat & Access Management:** Monitor active seat usage, pending invitations, and revoke permissions for offboarded team members. Larger teams can ask about Think Blue.
+- **Activity Tracking:** Review user activity histories and workspace assignments to maintain security compliance.
+- **Usage Caps:** On Think Big, everyone draws from one shared credit pool, and the administrator can set a monthly credit cap for each user.
 
 ### When to Use:
 
-When onboarding new staff members, auditing team permissions, or adjusting project
- access levels for existing collaborators.
+When onboarding new staff members, auditing team permissions, or adjusting project access levels for existing collaborators.
 
-![Dashboard](/images/dashboard-users.png)
+![Dashboard](/images/dashboard/dashboard-users.webp)
+
+## Agent Skill
+
+### Purpose:
+
+To establish consistent company-wide standards, workflows, and expectations for AI agents and builders, ensuring that their outputs and actions align with company policies, development practices, and operational requirements.
+
+### Key Capabilities & Responsibilities:
+
+- **Centralized Instructions:** Create and manage reusable instructions that apply across projects and team members.
+- **Every Agent & Builder:** Define general instructions that apply to every AI agent and builder during all interactions.
+- **Concept Builder:** Set guidelines for the overall concept-building process across all layers.
+- **Concept Layer Skills:** Configure specific instructions for individual concept layers, including:
+  - UI Screens
+  - Business Flows
+  - Data Structure
+  - Roles & Permissions
+  - Integrations
+- **Agent-Specific Skills:** Define additional instructions that apply only to the tasks performed by specific agents.
+- **Automatic Instruction Application:** Automatically append matching skills to AI instructions based on the type of work being performed.
+- **Import and Export:** Import or export individual skill instructions using .md or .txt files.
+- **Instruction Management:** Create, edit, and maintain skill instructions, with a maximum of 12,000 characters per skill.
+- **Access Control:** Restrict access to viewing and editing Agent Skills to company administrators.
+
+### When to Use:
+
+- When establishing company-wide rules and standards for AI agents and builders.
+- When ensuring consistent behavior across multiple projects and team members.
+- When defining specific requirements for UI design, business logic, data structures, roles, permissions, and integrations.
+- When an AI agent needs additional task-specific instructions to perform its responsibilities correctly.
+- When updating or standardizing existing AI instructions across the organization.
+- When transferring skill configurations between environments or maintaining reusable instruction files.
+
+<Callout type="warning" title="Important Note:">
+Agent Skills serve as additional instructions to the AI. They do not override explicit user requests or platform safety requirements. An agent follows the applicable skill as long as it does not introduce platform risk.
+</Callout>
+
+![Dashboard](/images/dashboard/dashboard-agent-skills.webp)
 
 ## Marketplace
 
 ### Purpose:
 
-Launches the integrated recruitment, job board, and freelance collaboration system.
- When clicked, the Marketplace opens seamlessly in a new browser tab so your current dashboard context
- remains open
+Launches the integrated recruitment, job board, and freelance collaboration system. When clicked, the Marketplace opens seamlessly in a new browser tab so your current dashboard context remains open.
 
 ### Key Capabilities & Responsibilities:
 
-- **Talent Sourcing:** Search, filter, and inspect verified freelancer profiles using
- criteria like hourly rates, skills, location, and ratings.
-- **Job Posting Management:** Create, publish, and manage job listings with fixed or hourly
- rate models.
-- **Proposal Review & Hiring:** Process incoming applicant bids, review cover letters, and
- issue binding contracts.
-- **Workspace Integration:** Onboard hired freelancers directly into dedicated project
- servers with defined access rights.
+- **Talent Sourcing:** Search, filter, and inspect verified freelancer profiles using criteria like hourly rates, skills, location, and ratings.
+- **Job Posting Management:** Create, publish, and manage job listings with fixed or hourly rate models.
+- **Proposal Review & Hiring:** Process incoming applicant bids, review cover letters, and issue binding contracts.
+- **Workspace Integration:** Onboard hired freelancers directly into dedicated project servers with defined access rights.
 
 ### When to Use:
 
-When hiring external talent, bidding on client jobs, managing submitted proposals,
- or checking ongoing freelance contracts.
+When hiring external talent, bidding on client jobs, managing submitted proposals, or checking ongoing freelance contracts.
 
-![Dashboard](/images/dashboard-marketplace.png)
+![Dashboard](/images/dashboard/dashboard-marketplace.webp)
 
 ## Account Portal Tab
 
 ### Purpose:
 
-Connects to global organization settings, subscription plan management, and
- financial billing profiles.
+Connects to global organization settings, plan management, and financial billing profiles.
 
 ### Key Capabilities & Responsibilities:
 
-- **Subscription Management:** View active subscription tiers, upgrade plans, or adjust
- billing cycles.
-- **Credit Refills & Auto Top-Up:** Purchase additional processing credits or configure
- automated credit balance top-ups to prevent workflow interruptions.
-- **Invoices & Payment Methods:** Access historical payment receipts, download tax
- invoices, and manage credit cards or bank details.
-- **Organization Details:** Update global company info, legal entity details, and primary
- administrative billing contacts.
+- **Plan Management:** View your plan, compare Think Free, Think New, Think Big and Think Blue, and upgrade. There is no monthly subscription.
+- **Credit Refills & Auto Top-Up:** Buy a credit pack ($25 to $100 on Think New at $0.05 per credit, or $180 to $960 on Think Big at $0.06) or configure automated top-ups to prevent workflow interruptions. Purchased credits roll over.
+- **Invoices & Payment Methods:** Access historical payment receipts, download tax invoices, and manage credit cards or bank details.
+- **Organization Details:** Update global company info, legal entity details, and primary administrative billing contacts.
 
 ### When to Use:
 
-When updating payment methods, downloading invoices, modifying your platform
- subscription tier, or purchasing additional credits.
+When updating payment methods, downloading invoices, changing your plan, or purchasing additional credits.
 
-![Dashboard](/images/dashboard-portal.png)
+![Dashboard](/images/dashboard/dashboard-account-portal.webp)
