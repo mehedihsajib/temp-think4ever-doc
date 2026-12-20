@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { docsSidebarNav, devSidebarNav, portalSidebarNav } from "@/config/navigation";
 import { normalizePath, isPathActive } from "@/lib/utils";
+import { SearchTrigger } from "@/components/search/DocSearch";
 import { 
   BookOpen,
   Code,
@@ -98,6 +99,11 @@ export function AppSidebar() {
             >
               <PanelLeftClose className="h-4 w-4 cursor-pointer" />
             </button>
+          </div>
+
+          {/* Search */}
+          <div className="shrink-0 pr-2 mb-4">
+            <SearchTrigger />
           </div>
 
           {/* Navigation Groups - ONLY this section scrolls */}

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# search index copied in for `next dev` (npm run search:dev); made fresh on build
+/public/pagefind/

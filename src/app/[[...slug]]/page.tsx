@@ -180,6 +180,8 @@ const components = {
 
 import { OnThisPage, HeadingItem } from "@/components/layout/OnThisPage";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { PrevNextNav } from "@/components/layout/PrevNextNav";
+import { prevNextFor, isListedPage } from "@/lib/doc-sequence";
 
 export default async function DocsPage({ params }: DocsPageProps) {
   const resolvedParams = await params;
@@ -246,6 +248,12 @@ export default async function DocsPage({ params }: DocsPageProps) {
 
   const currentPath = `/${slug.join("/")}`;
   const meta = pageMetaFor(slug);
+  // Prev/next in sidebar order. Pages with their own "Next" button keep it,
+  // so only the previous link is added there.
+  const { prev, next } = prevNextFor(currentPath);
+  const hasOwnNextButton = /<DocNav(Button)?\b/.test(source);
+  // Search skips the root copy of Introduction and hidden pages.
+  const searchable = !!resolvedParams.slug?.length && isListedPage(currentPath);
   const jsonLd = docsPageJsonLd({
     path: currentPath,
     name: meta.pageName ?? meta.title,
@@ -260,15 +268,18 @@ export default async function DocsPage({ params }: DocsPageProps) {
       />
       <div className="min-w-0 flex-1">
         <Breadcrumb customPath={currentPath} />
-        <MDXRemote
-          source={source}
-          components={components}
-          options={{
-            mdxOptions: {
-              remarkPlugins: [remarkGfm],
-            },
-          }}
-        />
+        <div data-pagefind-body={searchable ? "" : undefined}>
+          <MDXRemote
+            source={source}
+            components={components}
+            options={{
+              mdxOptions: {
+                remarkPlugins: [remarkGfm],
+              },
+            }}
+          />
+        </div>
+        <PrevNextNav prev={prev} next={hasOwnNextButton ? undefined : next} />
       </div>
       <OnThisPage initialHeadings={headings} />
     </div>

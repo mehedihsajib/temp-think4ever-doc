@@ -171,7 +171,7 @@ export function DocImage({
         />
 
         {/* Hover zoom indicator overlay */}
-        <span className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center pointer-events-none">
+        <span data-pagefind-ignore className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center pointer-events-none">
           <span className="opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/75 text-white text-xs font-medium backdrop-blur-sm shadow-md">
             <ZoomIn className="h-3.5 w-3.5" />
             <span>Click to enlarge</span>
