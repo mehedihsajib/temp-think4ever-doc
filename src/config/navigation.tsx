@@ -229,7 +229,7 @@ export const headerNav: NavItem[] = [
       {
         title: "Compare AI app builders",
         description: "Think4Ever next to Lovable, Bolt, Replit and others.",
-        href: "https://think4ever.com/compare/ai-app-builders/",
+        href: "https://think4ever.com/resources/compare-ai-app-builders/",
         icon: Scale,
       },
       {
