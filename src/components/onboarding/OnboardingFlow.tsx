@@ -13,13 +13,11 @@ import {
   ArrowRight,
   ArrowLeft,
   Sparkles,
-  ShieldCheck,
-  CheckCircle2,
   X,
   ExternalLink,
   Laptop,
   Layers,
-  Zap,
+  CreditCard,
 } from "lucide-react";
 
 interface StepMeta {
@@ -411,7 +409,7 @@ function Step0Introduction() {
           The Think4Ever Home Page serves as the main landing page of the
           platform. It introduces users to the platform’s AI-powered
           software development capabilities and provides quick access to
-          key sections such as Features, Packages, Sign In, and Getting
+          key sections such as Features, Pricing, Sign In, and Getting
           Started.
         </p>
       </div>
@@ -428,8 +426,10 @@ function Step0Introduction() {
         </div>
         <div className="p-4 sm:p-6 bg-slate-100/50 dark:bg-white/[0.03] flex justify-center">
           <img
-            src="/docs/images/customer-onboard/t4e-website-main.png"
-            alt="Think4Ever Website Main"
+            src="/docs/images/customer-onboard/t4e-home-page.webp"
+            alt="Think4Ever Home Page"
+            width={1680}
+            height={848}
             className="w-full h-auto rounded-xl shadow-sm border border-slate-200/60 dark:border-neutral-800 object-cover"
           />
         </div>
@@ -468,7 +468,7 @@ function Step0Introduction() {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
-                <span><strong className="text-slate-900 dark:text-slate-100">Packages</strong> – Shows available subscription plans or service offerings.</span>
+                <span><strong className="text-slate-900 dark:text-slate-100">Pricing</strong> – Shows the plans and credit prices. There is no monthly subscription: you buy credit packs as you need them.</span>
               </li>
             </ul>
           </div>
@@ -490,8 +490,47 @@ function Step0Introduction() {
           </div>
         </div>
 
-        {/* How to Use the Home Page Card */}
+        {/* Choosing a Plan Card */}
         <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#1D63E0] dark:text-blue-400 flex items-center justify-center font-bold">
+              <CreditCard className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Choosing a Plan</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">What each plan includes</p>
+            </div>
+          </div>
+          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Think Free, Think New and Think Big have no monthly subscription.
+            The plans differ in users, projects and the price of credits:
+          </p>
+          <ul className="space-y-2.5 text-base text-slate-700 dark:text-slate-300">
+            <li className="flex items-start gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
+              <span><strong className="text-slate-900 dark:text-slate-100">Think Free</strong> – 1 user, 1 project and 500 credits, granted once.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
+              <span><strong className="text-slate-900 dark:text-slate-100">Think New</strong> – 1 user (the administrator) and up to 10 projects. Credits cost $0.05 each.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
+              <span><strong className="text-slate-900 dark:text-slate-100">Think Big</strong> – Up to 25 users and 25 shared projects, drawing from one credit pool. Credits cost $0.06 each.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
+              <span><strong className="text-slate-900 dark:text-slate-100">Think Blue</strong> – Custom users, projects and credits for larger organizations.</span>
+            </li>
+          </ul>
+          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed pt-2 border-t border-slate-100 dark:border-neutral-800">
+            Each project you keep uses 90 credits a month, and purchased
+            credits roll over.
+          </p>
+        </div>
+
+        {/* How to Use the Home Page Card */}
+        <div className="md:col-span-2 bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#1D63E0] dark:text-blue-400 flex items-center justify-center font-bold">
               <Layers className="w-5 h-5" />
@@ -502,30 +541,34 @@ function Step0Introduction() {
             </div>
           </div>
 
-          <div className="space-y-4 text-base">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 text-base">
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 For Existing Users
               </h4>
               <ol className="mt-1.5 space-y-1.5 list-decimal list-inside text-slate-600 dark:text-slate-300">
-                <li>Click Sign In.</li>
+                <li>Click <strong className="text-slate-900 dark:text-slate-100">Sign In.</strong></li>
                 <li>Enter your credentials on the Login page.</li>
                 <li>Access your dashboard and projects.</li>
               </ol>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 dark:border-neutral-800">
+            <div className="pt-4 border-t md:pt-0 md:border-t-0 md:pl-6 md:border-l border-slate-100 dark:border-neutral-800">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 For New Users
               </h4>
               <ol className="mt-1.5 space-y-1.5 list-decimal list-inside text-slate-600 dark:text-slate-300">
-                <li>Click Get Started.</li>
+                <li>Click <strong className="text-slate-900 dark:text-slate-100">Start Free</strong></li>
                 <li>Complete the registration or onboarding process.</li>
                 <li>Begin creating projects using the platform tools.</li>
               </ol>
+              <p className="mt-3 text-slate-600 dark:text-slate-300">
+                New accounts can start on Think Free, so you can build your
+                first project before buying any credits.
+              </p>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 dark:border-neutral-800">
+            <div className="pt-4 border-t md:pt-0 md:border-t-0 md:pl-6 md:border-l border-slate-100 dark:border-neutral-800">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 To Learn About the Platform
               </h4>
@@ -540,7 +583,7 @@ function Step0Introduction() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
-                  <span>Review Packages for available plans and services.</span>
+                  <span>Review Pricing for the plans and credit packs.</span>
                 </li>
               </ul>
             </div>
@@ -563,12 +606,12 @@ function Step1CustomerOnboarding() {
           Step 1 • Create Account
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          Customer Onboarding
+          Create Account
         </h1>
         <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-          Welcome to Think4ever! The Customer Onboarding process is designed to seamlessly guide you through setting
-          up your account, securing your profile, and configuring your preferences so you can quickly begin getting
-          value from the platform.
+          Create your account to get a workspace of your own. Every account can
+          start on Think Free, which includes 1 user, 1 project and 500
+          credits, granted once.
         </p>
       </div>
 
@@ -576,129 +619,50 @@ function Step1CustomerOnboarding() {
       <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 shadow-xs overflow-hidden transition-colors">
         <div className="p-4 sm:p-6 bg-slate-100/50 dark:bg-white/[0.03] flex justify-center">
           <img
-            src="/docs/images/customer-onboard/t4e-website-main.png"
-            alt="Customer Onboarding"
+            src="/docs/images/customer-onboard/t4e-home-page.webp"
+            alt="Think4Ever Home Page"
+            width={1680}
+            height={848}
             className="w-full h-auto rounded-xl shadow-sm border border-slate-200/60 dark:border-neutral-800 object-cover"
           />
-        </div>
-      </div>
-
-      {/* Overview Cards (Purpose & Prerequisites) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-3 transition-colors">
-          <div className="flex items-center gap-2.5 text-[#1D63E0] dark:text-blue-400">
-            <ShieldCheck className="w-5 h-5 text-[#1D63E0] dark:text-blue-400" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Purpose of Onboarding</h3>
-          </div>
-          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">The onboarding journey ensures that:</p>
-          <ul className="space-y-2.5 text-base text-slate-700 dark:text-slate-300">
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1D63E0] dark:text-blue-400 mt-1 shrink-0" />
-              <span>Your account details and identity are verified for data security and privacy compliance.</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1D63E0] dark:text-blue-400 mt-1 shrink-0" />
-              <span>Your profile and organizational preferences are correctly established.</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1D63E0] dark:text-blue-400 mt-1 shrink-0" />
-              <span>You select the subscription plan that best aligns with your team or personal requirements.</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1D63E0] dark:text-blue-400 mt-1 shrink-0" />
-              <span>You gain immediate access to your customized Think4ever workspace.</span>
-            </li>
-          </ul>
-        </div>
-
-        <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-3 transition-colors">
-          <div className="flex items-center gap-2.5 text-[#1D63E0] dark:text-blue-400">
-            <Zap className="w-5 h-5 text-[#1D63E0] dark:text-blue-400" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">What You Will Need Before Starting</h3>
-          </div>
-          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">Before you begin, ensure you have:</p>
-          <ul className="space-y-2.5 text-base text-slate-700 dark:text-slate-300">
-            <li className="flex items-start gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] dark:bg-blue-400 mt-2.5 shrink-0" />
-              <span>A valid business or personal email address.</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] dark:bg-blue-400 mt-2.5 shrink-0" />
-              <span>Access to your email inbox to receive verification security codes (OTP).</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] dark:bg-blue-400 mt-2.5 shrink-0" />
-              <span>Basic organizational details (such as company/team name and your role).</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] dark:bg-blue-400 mt-2.5 shrink-0" />
-              <span>Payment information if opting for a paid subscription tier.</span>
-            </li>
-          </ul>
         </div>
       </div>
 
       {/* Step by Step Walkthrough */}
       <div className="space-y-6 pt-4">
         <div>
-          <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-            Account Creation & Registration Process
-          </h3>
-          <p className="text-base text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-            Follow the step-by-step instructions below to complete your registration and onboarding:
-          </p>
+          <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Register</h3>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Open your account</p>
         </div>
 
         {/* Sub-step 1 */}
         <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
+          <div className="flex items-start gap-3">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 shrink-0">
               Step 1
             </span>
-            <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">Access the Landing Page</h4>
-          </div>
-          <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Description:</strong> Navigate to the official Think4ever homepage using your web browser.
-            Click on either the "Sign In" or "Start Free" button located in the top navigation header to begin the
-            onboarding and registration process.
-          </p>
-          <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-            <img
-              src="/docs/images/customer-onboard/create-acc-1.png"
-              alt="Access the Landing Page"
-              className="w-full h-auto"
-            />
-          </div>
-
-          <div className="pt-4 border-t border-slate-200 dark:border-neutral-800">
-            <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-              In the Login page, click on <strong className="text-slate-900 dark:text-slate-100">Create One</strong>
+            <p className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+              Go to think4ever.com and click <strong className="text-slate-900 dark:text-slate-100">Start free</strong> in the top right corner.
             </p>
-            <div className="mt-3 rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-              <img
-                src="/docs/images/customer-onboard/create-acc-1.1.png"
-                alt="Create One"
-                className="w-full h-auto"
-              />
-            </div>
           </div>
         </div>
 
         {/* Sub-step 2 */}
         <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
+          <div className="flex items-start gap-3">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 shrink-0">
               Step 2
             </span>
-            <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">Account Registration / Sign-Up Form</h4>
+            <p className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+              Enter your details on the registration page.
+            </p>
           </div>
-          <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Description:</strong> A "Create your Account" modal window will appear.
-          </p>
           <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
             <img
-              src="/docs/images/customer-onboard/create-acc-2.png"
-              alt="Registration Form"
+              src="/docs/images/customer-onboard/create-account-register.webp"
+              alt="Registration page with the fields to fill in"
+              width={1680}
+              height={1603}
               className="w-full h-auto"
             />
           </div>
@@ -706,26 +670,20 @@ function Step1CustomerOnboarding() {
 
         {/* Sub-step 3 */}
         <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
+          <div className="flex items-start gap-3">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 shrink-0">
               Step 3
             </span>
-            <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">Review Terms of Service & Privacy Policy</h4>
-          </div>
-          <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Description:</strong> A window will display the Terms of Service and Privacy Policy document.
-          </p>
-          <div className="space-y-2 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Actions Required:</strong>
-            <ul className="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300 pl-2">
-              <li>Carefully read through the agreement terms.</li>
-              <li>Scroll to the bottom and click "I Agree" or "Accept & Continue" to acknowledge acceptance.</li>
-            </ul>
+            <p className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+              Accept <strong className="text-slate-900 dark:text-slate-100">Terms &amp; Conditions, Privacy Policies and User Agreements</strong>
+            </p>
           </div>
           <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
             <img
-              src="/docs/images/customer-onboard/create-acc-3.png"
-              alt="Review Terms of Service"
+              src="/docs/images/customer-onboard/create-account-terms.webp"
+              alt="Review and accept legal terms"
+              width={1680}
+              height={819}
               className="w-full h-auto"
             />
           </div>
@@ -733,27 +691,23 @@ function Step1CustomerOnboarding() {
 
         {/* Sub-step 4 */}
         <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
+          <div className="flex items-start gap-3">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 shrink-0">
               Step 4
             </span>
-            <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">Accept User Agreements / Data Usage Policies</h4>
+            <p className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+              Verify the OTP
+            </p>
           </div>
           <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Description:</strong> A secondary consent dialog displays details regarding data privacy,
-            cookie consent, or platform usage terms.
+            Check your email inbox for the Think4ever verification code.
           </p>
-          <div className="space-y-2 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Actions Required:</strong>
-            <ul className="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300 pl-2">
-              <li>Review the consent options provided.</li>
-              <li>Click "Agree & Proceed" or "Accept All".</li>
-            </ul>
-          </div>
           <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
             <img
-              src="/docs/images/customer-onboard/create-acc-4.png"
-              alt="Accept User Agreements"
+              src="/docs/images/customer-onboard/create-account-otp.webp"
+              alt="Think4Ever verification code email"
+              width={1680}
+              height={632}
               className="w-full h-auto"
             />
           </div>
@@ -761,89 +715,41 @@ function Step1CustomerOnboarding() {
 
         {/* Sub-step 5 */}
         <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
+          <div className="flex items-start gap-3">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 shrink-0">
               Step 5
             </span>
-            <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">Email / OTP Verification</h4>
-          </div>
-          <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Description:</strong> To secure your account, a verification code (OTP) is sent to the email
-            address provided in Step 2.
-          </p>
-          <div className="space-y-3 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Actions Required:</strong>
-            <div className="space-y-4">
-              <div>
-                <p>a. Check your email inbox for the Think4ever verification code.</p>
-                <div className="mt-2 rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-                  <img
-                    src="/docs/images/customer-onboard/create-acc-5.png"
-                    alt="Email Verification"
-                    className="w-full h-auto"
-                  />
-                </div>
-              </div>
-              <p>b. Enter the 6-digit code into the designated input fields on screen.</p>
-              <div>
-                <p>c. Click Verify & continue.</p>
-                <div className="mt-2 rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-                  <img
-                    src="/docs/images/customer-onboard/create-acc-5.1.png"
-                    alt="Email Verification"
-                    className="w-full h-auto"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Sub-step 6 */}
-        <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
-              Step 6
-            </span>
-            <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">Select Subscription Plan</h4>
-          </div>
-          <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Description:</strong> Choose the subscription tier that best suits your requirements (e.g.,
-            Free or Think New).
-          </p>
-          <div className="space-y-2 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Actions Required:</strong>
-            <ul className="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300 pl-2">
-              <li>Compare feature lists, pricing, and billing cycles (Monthly vs. Annual).</li>
-              <li>Select your preferred plan by clicking "Start Free" or "Select Plan".</li>
-            </ul>
+            <p className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+              Select a plan.
+            </p>
           </div>
           <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
             <img
-              src="/docs/images/customer-onboard/create-acc-6.png"
-              alt="Select Subscription Plan"
+              src="/docs/images/customer-onboard/create-account-plan.webp"
+              alt="Welcome to Think4Ever plan selection"
+              width={1680}
+              height={784}
               className="w-full h-auto"
             />
           </div>
         </div>
 
-        {/* Sub-step 7 */}
+        {/* Sub-step 6 */}
         <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
-              Step 7
+          <div className="flex items-start gap-3">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 shrink-0">
+              Step 6
             </span>
-            <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">Workspace Initialization</h4>
+            <p className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+              Once your plan is selected, a &quot;Preparing your workspace&quot; modal window appears while the platform provisions your personal development workspace and configures system preferences.
+            </p>
           </div>
-          <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-slate-900 dark:text-slate-100">Description:</strong> Once your plan is selected, a "Preparing your workspace" modal window
-            appears while the platform provisions your personal development workspace and configures system
-            preferences.
-          </p>
           <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
             <img
-              src="/docs/images/portal/00-dashboard.png"
-              alt="Workspace Initialization"
+              src="/docs/images/customer-onboard/create-account-workspace.webp"
+              alt="Your new workspace dashboard"
+              width={1680}
+              height={866}
               className="w-full h-auto"
             />
           </div>
