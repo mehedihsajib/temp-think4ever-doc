@@ -330,6 +330,20 @@ export function OnboardingFlow() {
                 </button>
               </div>
             </div>
+
+            {/* Next guide: always in the page, so readers and crawlers can move on */}
+            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-neutral-800 flex justify-end">
+              <Link
+                href="/portal/workspace"
+                className="group inline-flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400"
+              >
+                <span>Next guide:</span>
+                <span className="font-semibold text-[#1D63E0] dark:text-blue-400 group-hover:underline">
+                  Customer Workspace
+                </span>
+                <ArrowRight className="w-4 h-4 text-[#1D63E0] dark:text-blue-400 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
           </main>
         </div>
       </div>
