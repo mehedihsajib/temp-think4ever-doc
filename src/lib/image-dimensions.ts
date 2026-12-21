@@ -64,3 +64,25 @@ function parseWebpHeader(buf: Buffer): ImageDimensions | null {
   }
   return null;
 }
+
+/**
+ * Folders whose images ship smaller copies for phones, named
+ * `<name>-640.webp`, `-1024.webp` and `-1280.webp` next to the original.
+ * Images outside these folders render exactly as before.
+ */
+const RESPONSIVE_IMAGE_DIRS = ["/images/production-hardening/"];
+const RESPONSIVE_WIDTHS = [640, 1024, 1280];
+
+/** Widths of the smaller copies that exist for this image (build time). */
+export function getResponsiveWidths(src: unknown): number[] | undefined {
+  if (typeof src !== "string") return undefined;
+  const clean = src.split(/[?#]/)[0].replace(/^\/docs\//, "/");
+  if (!clean.toLowerCase().endsWith(".webp")) return undefined;
+  if (!RESPONSIVE_IMAGE_DIRS.some((dir) => clean.startsWith(dir))) return undefined;
+
+  const base = clean.slice(0, -".webp".length);
+  const widths = RESPONSIVE_WIDTHS.filter((w) =>
+    fs.existsSync(path.join(process.cwd(), "public", `${base}-${w}.webp`))
+  );
+  return widths.length ? widths : undefined;
+}

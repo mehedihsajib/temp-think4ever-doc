@@ -35,13 +35,19 @@ import { Callout } from "@/components/ui/Callout";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { YouTube } from "@/components/ui/YouTube";
 import { DocNavButton } from "@/components/ui/DocNavButton";
-import { getWebpDimensions } from "@/lib/image-dimensions";
+import { getWebpDimensions, getResponsiveWidths } from "@/lib/image-dimensions";
 import { docsPageJsonLd, serializeJsonLd, OG_IMAGE_URL } from "@/lib/structured-data";
 import { pageMetaFor } from "@/lib/page-meta";
 
 // Passes the real pixel size of WebP images to DocImage (read at build time).
 function DocImageWithSize(props: any) {
-  return <DocImage {...props} {...getWebpDimensions(props.src)} />;
+  return (
+    <DocImage
+      {...props}
+      {...getWebpDimensions(props.src)}
+      responsiveWidths={getResponsiveWidths(props.src)}
+    />
+  );
 }
 
 const components = {

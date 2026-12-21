@@ -23,6 +23,8 @@ export interface DocImageProps {
   /** Real pixel size of the image file, used to reserve space and avoid layout shift. */
   intrinsicWidth?: number;
   intrinsicHeight?: number;
+  /** Widths of smaller copies (`<name>-<w>.webp`) that exist for phones. */
+  responsiveWidths?: number[];
   className?: string;
   style?: React.CSSProperties;
 }
@@ -35,6 +37,7 @@ export function DocImage({
   maxWidth,
   intrinsicWidth,
   intrinsicHeight,
+  responsiveWidths,
   className,
   style,
 }: DocImageProps) {
@@ -162,13 +165,37 @@ export function DocImage({
         }`}
         title="Click to zoom in"
       >
-        <Image
-          src={normalizedSrc}
-          alt={alt}
-          width={intrinsicWidth ?? 1200}
-          height={intrinsicHeight ?? 800}
-          className="w-full h-auto object-cover block transition-transform duration-300 group-hover:scale-[1.01]"
-        />
+        {responsiveWidths?.length && intrinsicWidth && normalizedSrc.endsWith(".webp") ? (
+          // Only for folders listed in RESPONSIVE_IMAGE_DIRS: lets phones pick a smaller copy.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={normalizedSrc}
+            srcSet={[
+              ...responsiveWidths
+                .filter((w) => w < intrinsicWidth)
+                .map((w) => `${normalizedSrc.slice(0, -".webp".length)}-${w}.webp ${w}w`),
+              `${normalizedSrc} ${intrinsicWidth}w`,
+            ].join(", ")}
+            sizes={`(max-width: 860px) 100vw, ${
+              parsedMaxWidth && /^\d+px$/.test(parsedMaxWidth) ? parsedMaxWidth : "800px"
+            }`}
+            alt={alt}
+            width={intrinsicWidth}
+            height={intrinsicHeight ?? 800}
+            loading="lazy"
+            decoding="async"
+            style={{ color: "transparent" }}
+            className="w-full h-auto object-cover block transition-transform duration-300 group-hover:scale-[1.01]"
+          />
+        ) : (
+          <Image
+            src={normalizedSrc}
+            alt={alt}
+            width={intrinsicWidth ?? 1200}
+            height={intrinsicHeight ?? 800}
+            className="w-full h-auto object-cover block transition-transform duration-300 group-hover:scale-[1.01]"
+          />
+        )}
 
         {/* Hover zoom indicator overlay */}
         <span data-pagefind-ignore className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center pointer-events-none">
