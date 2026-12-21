@@ -754,6 +754,198 @@ function Step1CustomerOnboarding() {
 /* =========================================================================
    STEP 2: CREATE PROJECT
    ========================================================================= */
+const CREATE_PROJECT_PLANS = [
+  { plan: "Think Free", projects: "1", fee: "Free" },
+  { plan: "Think New", projects: "Up to 10", fee: "90 credits a month ($4.50)" },
+  { plan: "Think Big", projects: "25, shared", fee: "90 credits a month ($5.40)" },
+  { plan: "Think Blue", projects: "Custom", fee: "Custom" },
+];
+
+type CreateProjectStep = {
+  num: number;
+  title: string;
+  text: string[];
+  img?: { name: string; alt: string; width: number; height: number; maxWidth?: number; caption?: string };
+};
+
+const CREATE_PROJECT_STEPS: CreateProjectStep[] = [
+  {
+    num: 1,
+    title: "Sign in",
+    text: ["Sign in to your Think4Ever account, or launch Workspace from the portal."],
+  },
+  {
+    num: 2,
+    title: "Create a new project",
+    text: ["Click + Create New Project. Keeping a project requires 90 credits a month."],
+    img: { name: "new-project", alt: "The + Create New Project button, showing 90 credits a month", width: 829, height: 235, maxWidth: 560 },
+  },
+  {
+    num: 3,
+    title: "Describe your idea",
+    text: [
+      "On “What do you want to build?”, describe the project in your own words. You can attach files or import from Jira and other tools. Choose where the app will run: Node.js + MySQL (default) or Next.js + Supabase.",
+    ],
+    img: { name: "describe-idea", alt: "What do you want to build? page with the idea box and where the app will run", width: 1640, height: 797 },
+  },
+  {
+    num: 4,
+    title: "Choose your starting point",
+    text: [
+      "Describe it then choose from these: (1) create from scratch, (2) start from a ready-made solution design, or (3) select “I already have code”. Then click Continue.",
+    ],
+    img: { name: "starting-point", alt: "Starting points: describe and create from scratch, or use existing templates", width: 1640, height: 800 },
+  },
+  {
+    num: 5,
+    title: "Answer the key questions",
+    text: [
+      "Tell Think4Ever what kind of product it is, who will use it and which features are must-haves. Then click Submit.",
+    ],
+    img: { name: "key-questions", alt: "A few key questions window", width: 1636, height: 795 },
+  },
+  {
+    num: 6,
+    title: "Clarify the requirements",
+    text: [
+      "Answer each Requirements Analysis question, add your own item, or tick “Let AI decide”. Then click Submit Answers.",
+    ],
+    img: { name: "clarify-requirements", alt: "Requirements Analysis clarification questions", width: 1636, height: 801 },
+  },
+  {
+    num: 7,
+    title: "Review and approve",
+    text: ["Check the listed rules and requirements. When they are right, click Approve & Build."],
+    img: { name: "review-approve", alt: "Requirements Analysis list with the Approve & Build button", width: 1636, height: 804 },
+  },
+  {
+    num: 8,
+    title: "Watch the blueprint build",
+    text: [
+      "The blueprint moves through three stages: Thinking, Building and Finishing. Entries are listed as they are built.",
+    ],
+    img: { name: "blueprint-build", alt: "Building your blueprint window at the Thinking stage", width: 1636, height: 804 },
+  },
+  {
+    num: 9,
+    title: "Explore your workspace",
+    text: [
+      "While the blueprint builds, the project opens in the workspace. Your idea and the chat are on the left, the Requirements, Functional Architecture, Concept and UI Designs tabs are across the top, and the progress window sits over the Concept view.",
+    ],
+    img: { name: "explore-workspace", alt: "Project workspace with the chat, the top tabs and the blueprint progress window", width: 1680, height: 821 },
+  },
+  {
+    num: 10,
+    title: "Follow the build progress",
+    text: [
+      "The window shows the current stage, the number of entries and details, and the item being built. In this example, 33 entries with 261 details are listed while the Company Settings screen is being built. Screens come first in the list, followed by areas such as Architecture, Business flows and Data objects.",
+    ],
+    img: { name: "build-progress", alt: "Building your blueprint window with 33 entries and 261 details", width: 850, height: 1357, maxWidth: 652 },
+  },
+  {
+    num: 11,
+    title: "Check What’s next",
+    text: [
+      "The What’s next panel shows the order of work: create the concept, create the UI screens, develop the app, Gap Analysis, run the app, then improve and maintain. Locked steps open once what they depend on is ready.",
+    ],
+    img: { name: "whats-next", alt: "What’s next panel with the order of work", width: 581, height: 627, maxWidth: 446 },
+  },
+  {
+    num: 12,
+    title: "Review your concept",
+    text: [
+      "When the Concept Ready window appears, review the totals. This example has 180 items: 52 concept blocks, 20 business flows, 6 roles and permissions, 6 integrations mappings, 40 data objects and 56 business rules.",
+      "Click Start UI screens creation to continue, or OK to close and review first.",
+    ],
+    img: { name: "concept-ready", alt: "Concept Ready window with 180 items", width: 1017, height: 1074, maxWidth: 700 },
+  },
+  {
+    num: 13,
+    title: "Set up the UI design",
+    text: [
+      "In Build UI Design, you can create screens from screenshots or mockups, enter design instructions, take colors and a logo from a website, and upload media files. A theme is required for a new style. Under Pages to build, choose All pages, By phase or Pick pages.",
+    ],
+    img: { name: "ui-design-setup", alt: "Build UI Design window", width: 1680, height: 1399, maxWidth: 700 },
+  },
+  {
+    num: 14,
+    title: "Choose a theme",
+    text: ["Click the theme selector and browse the themes. Use Full Demo to preview one, then click Select Theme."],
+    img: { name: "choose-theme", alt: "Select Theme window with theme previews", width: 1680, height: 827 },
+  },
+  {
+    num: 15,
+    title: "Create the design",
+    text: [
+      "Back in Build UI Design, click Create Design. It typically takes 1–2 minutes per page, so allow roughly 52 to 104 minutes for all 52 pages if they are built one after another. You can keep using the app, and designs appear in the list as they finish. Click OK.",
+    ],
+    img: { name: "create-design", alt: "Design Creation Started window", width: 1088, height: 943, maxWidth: 700 },
+  },
+  {
+    num: 16,
+    title: "Plan the project",
+    text: [
+      "When the design is ready, the Project Plan window puts the work on the task board. Optionally enter the number of developers, the timeframe and notes for the team. Tick the roadmap phases to include, choose whether to plan each in detail with sub-tasks, then click Create the plan, or Not now to skip.",
+    ],
+    img: { name: "plan-project", alt: "Project Plan window with roadmap phases", width: 1636, height: 1527, maxWidth: 800 },
+  },
+  {
+    num: 17,
+    title: "Wait while the plan is created",
+    text: [
+      "A progress bar shows the blueprint items turned into tasks. You can keep the window open or click Stop; anything already made stays on the board.",
+    ],
+    img: { name: "plan-progress", alt: "Project Plan progress bar", width: 1636, height: 514, maxWidth: 900 },
+  },
+  {
+    num: 18,
+    title: "Open the plan",
+    text: [
+      "In this example, 1 phase task and 111 tasks were added. Click Open the plan document to see the whole plan and print or save it as a PDF, or Open the task board to see the tasks.",
+    ],
+    img: { name: "open-plan", alt: "The plan is on the task board", width: 1636, height: 687, maxWidth: 900 },
+  },
+  {
+    num: 19,
+    title: "Click Develop the app",
+    text: ["In the What’s next panel, click Develop the app."],
+    img: { name: "develop-app", alt: "What’s next panel with Develop the app", width: 579, height: 651, maxWidth: 446 },
+  },
+  {
+    num: 20,
+    title: "Choose how to build",
+    text: [
+      "Pick Claude Code, Cursor, Codex or Think4Ever Agents. More MCP platforms are listed underneath. External tools build on your computer with your own subscription and use no platform credits. Think4Ever Agents build, run and test the app on the platform and use credits.",
+    ],
+    img: { name: "choose-build", alt: "How do you want to build it? window", width: 1310, height: 1052, maxWidth: 850 },
+  },
+  {
+    num: 21,
+    title: "Draft the build plan",
+    text: [
+      "This example continues in DEV mode. Under From Design — audit and plan, tick the phases to build now (here, Phase 1 with 111 objects) and add anything to focus on. Objects with no phase are also planned. The button shows Drafting plan while it works. Review the plan before anything runs.",
+    ],
+    img: { name: "draft-build-plan", alt: "From Design — audit and plan window", width: 1018, height: 1287, maxWidth: 650 },
+  },
+  {
+    num: 22,
+    title: "Follow the build",
+    text: [
+      "The goal window lists each step with its status. In this example there are 23 steps: 3 done, 1 running and 19 pending. Use Skip step, Pause or Cancel goal if needed.",
+    ],
+    img: { name: "follow-build", alt: "Goal window listing each build step with its status", width: 1680, height: 1090 },
+  },
+  {
+    num: 23,
+    title: "Wait for the build to finish",
+    text: [
+      "Once build is done, you can also check any gaps or lapses using Gap Analysis.",
+      "And once everything is set and configured, you can test and run your app in the local environment before deploying to production.",
+    ],
+    img: { name: "sample-app", alt: "Sample project or application", width: 1376, height: 768, caption: "Sample project or application" },
+  },
+];
+
 function Step2CreateProject() {
   return (
     <div className="space-y-8">
@@ -763,114 +955,101 @@ function Step2CreateProject() {
           Step 2 • Create Project
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          Create your first project
+          Create a Project
         </h1>
         <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-          Add a project to organize your work, tasks, and team resources efficiently.
+          A project is the workspace where you design and build. Your plan sets
+          how many projects you can keep, and each one uses credits every month.
         </p>
       </div>
 
-      {/* Intro Card */}
+      {/* Project limits and credits */}
       <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-        <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-          Upon creating an account, users are automatically directed to set up a <strong className="text-slate-900 dark:text-slate-100">New Project.</strong>
-        </p>
-        <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-          <img
-            src="/docs/images/customer-onboard/create-project-1.png"
-            alt="Create Project"
-            className="w-full h-auto"
-          />
-        </div>
-
-        <div className="pt-4 border-t border-slate-200 dark:border-neutral-800 space-y-3">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            Choose how you want to create a project
-          </h3>
-          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Select the path that matches your current development state to establish a useful system view:
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-neutral-800">
-              <strong className="text-slate-900 dark:text-slate-100 text-base font-semibold block mb-1">Analyze Existing Code:</strong>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Import an existing repository or local codebase to automatically generate an interactive, reviewable architecture map.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-neutral-800">
-              <strong className="text-slate-900 dark:text-slate-100 text-base font-semibold block mb-1">Production Hardening:</strong>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Import code to run automated reviewer agent audits across security, config, and system reliability checklists.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-neutral-800">
-              <strong className="text-slate-900 dark:text-slate-100 text-base font-semibold block mb-1">Design from Intent:</strong>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Define functional constraints, system invariants, and architectural diagrams before writing any code.
-              </p>
-            </div>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#1D63E0] dark:text-blue-400 flex items-center justify-center font-bold">
+            <CreditCard className="w-5 h-5" />
           </div>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Project limits and credits</h3>
         </div>
+        <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          Each project you keep uses 90 credits a month. Credits are taken when
+          you create the project and again each month.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-neutral-800">
+          <table className="w-full text-left text-sm sm:text-base">
+            <thead className="bg-slate-50 dark:bg-white/[0.03] text-slate-900 dark:text-slate-100">
+              <tr>
+                <th className="px-4 py-3 font-semibold">Plan</th>
+                <th className="px-4 py-3 font-semibold">Projects</th>
+                <th className="px-4 py-3 font-semibold">Project fee</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-neutral-800 text-slate-700 dark:text-slate-300">
+              {CREATE_PROJECT_PLANS.map((row) => (
+                <tr key={row.plan}>
+                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">{row.plan}</td>
+                  <td className="px-4 py-3">{row.projects}</td>
+                  <td className="px-4 py-3">{row.fee}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="space-y-2.5 text-base text-slate-700 dark:text-slate-300">
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
+            <span>Archived projects are not charged. Deleted projects are archived for 6 months.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
+            <span>At your plan’s limit, delete a project you no longer need or upgrade.</span>
+          </li>
+        </ul>
       </div>
 
-      {/* Feature Walkthrough Showcase Cards */}
-      <div className="space-y-6">
-        <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Analyze Existing Code</h3>
-          <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-            <img
-              src="/docs/images/customer-onboard/create-project-2.png"
-              alt="Analyze Existing Code"
-              className="w-full h-auto"
-            />
-          </div>
-        </div>
+      {/* Step by Step Walkthrough */}
+      <div className="space-y-6 pt-4">
+        <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Step-by-step process</h3>
 
-        <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Production Hardening</h3>
-          <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-            <img
-              src="/docs/images/customer-onboard/create-project-3.png"
-              alt="Production Hardening"
-              className="w-full h-auto"
-            />
+        {CREATE_PROJECT_STEPS.map((step) => (
+          <div
+            key={step.num}
+            className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors"
+          >
+            <div className="flex items-start gap-3">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 shrink-0">
+                Step {step.num}
+              </span>
+              <p className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+                {step.title}
+              </p>
+            </div>
+            {step.text.map((t) => (
+              <p key={t} className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                {t}
+              </p>
+            ))}
+            {step.img && (
+              <figure className="mx-auto space-y-2" style={{ maxWidth: step.img.maxWidth }}>
+                <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
+                  <img
+                    src={`/docs/images/customer-onboard/create-project-${step.img.name}.webp`}
+                    alt={step.img.alt}
+                    width={step.img.width}
+                    height={step.img.height}
+                    loading="lazy"
+                    className="w-full h-auto"
+                  />
+                </div>
+                {step.img.caption && (
+                  <figcaption className="text-sm text-center text-slate-500 dark:text-slate-400">
+                    {step.img.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
           </div>
-        </div>
-
-        <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Design from Intent</h3>
-          <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-            <img
-              src="/docs/images/customer-onboard/create-project-4.png"
-              alt="Design from Intent"
-              className="w-full h-auto"
-            />
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Requirements Analysis</h3>
-          <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-            <img
-              src="/docs/images/customer-onboard/create-project-5.png"
-              alt="Requirements Analysis"
-              className="w-full h-auto"
-            />
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            Production readiness report can be generated for your existing project
-          </h3>
-          <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
-            <img
-              src="/docs/images/customer-onboard/create-project-6.png"
-              alt="Production Readiness Report"
-              className="w-full h-auto"
-            />
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
