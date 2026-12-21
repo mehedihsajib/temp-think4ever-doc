@@ -452,9 +452,9 @@ export function Header() {
                   {docGroups.map((group, gIdx) => (
                     <div key={gIdx} className="space-y-1">
                       {group.title && (
-                        <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-100 px-2 mb-1.5">
+                        <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-100 px-2 mb-1.5">
                           {group.title}
-                        </h4>
+                        </h2>
                       )}
                       <div className="space-y-0.5">
                         {group.items.map((item, itemIdx) => {

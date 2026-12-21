@@ -111,9 +111,9 @@ export function AppSidebar() {
             {navGroups.map((group, groupIdx) => (
               <div key={groupIdx}>
                 {group.title && (
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-100 px-2 mb-2">
+                  <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-100 px-2 mb-2">
                     {group.title}
-                  </h4>
+                  </h2>
                 )}
                 <ul className="space-y-0.5 list-none m-0 p-0">
                   {group.items.map((item, itemIdx) => {

@@ -62,9 +62,9 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8 lg:col-span-7">
             {footerNav.groups.map((group, idx) => (
               <div key={idx} className="flex flex-col gap-3 text-sm">
-                <h4 className="mb-2 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-neutral-200">
+                <h2 className="mb-2 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-neutral-200">
                   {group.title}
-                </h4>
+                </h2>
                 {group.links.map((link, linkIdx) => (
                   <Link
                     key={linkIdx}

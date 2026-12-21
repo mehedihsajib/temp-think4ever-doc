@@ -692,7 +692,7 @@ function Step1CustomerOnboarding() {
             </p>
           </div>
           <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            Check your email inbox for the Think4ever verification code.
+            Check your email inbox for the Think4Ever verification code.
           </p>
           <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
             <img
