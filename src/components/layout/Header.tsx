@@ -136,7 +136,7 @@ export function Header() {
               className="flex items-center transition-opacity hover:opacity-90 cursor-pointer"
             >
               <img
-                src="/docs/images/think4ever-logo.png"
+                src="/docs/images/think4ever-logo.webp"
                 alt="Think4Ever"
                 className="max-w-[150px] md:max-w-[190px]"
               />
@@ -340,7 +340,7 @@ export function Header() {
               className="flex items-center"
             >
               <img
-                src="/docs/images/think4ever-logo.png"
+                src="/docs/images/think4ever-logo.webp"
                 alt="Think4Ever"
                 className="max-w-[150px]"
               />

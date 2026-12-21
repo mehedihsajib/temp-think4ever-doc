@@ -19,13 +19,15 @@ export function Footer() {
             <Link href="https://think4ever.com/" className="inline-block">
               {/* Light mode: dark footer logo */}
               <img
-                src="/docs/images/think4ever-logo-footer.png"
+                src="/docs/images/think4ever-logo-footer.webp"
+                loading="lazy"
                 alt="Think4Ever"
                 className="h-10 w-auto object-contain mb-1 dark:hidden"
               />
               {/* Dark mode: light logo (same as header) */}
               <img
-                src="/docs/images/think4ever-logo.png"
+                src="/docs/images/think4ever-logo.webp"
+                loading="lazy"
                 alt="Think4Ever"
                 className="max-w-[200px] object-contain mb-1 hidden dark:block"
               />

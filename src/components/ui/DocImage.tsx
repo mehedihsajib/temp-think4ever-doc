@@ -25,6 +25,8 @@ export interface DocImageProps {
   intrinsicHeight?: number;
   /** Widths of smaller copies (`<name>-<w>.webp`) that exist for phones. */
   responsiveWidths?: number[];
+  /** Load this image first (use only for an image in the first screen). */
+  priority?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -38,6 +40,7 @@ export function DocImage({
   intrinsicWidth,
   intrinsicHeight,
   responsiveWidths,
+  priority,
   className,
   style,
 }: DocImageProps) {
@@ -182,7 +185,8 @@ export function DocImage({
             alt={alt}
             width={intrinsicWidth}
             height={intrinsicHeight ?? 800}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
             decoding="async"
             style={{ color: "transparent" }}
             className="w-full h-auto object-cover block transition-transform duration-300 group-hover:scale-[1.01]"

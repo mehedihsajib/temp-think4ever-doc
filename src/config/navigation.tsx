@@ -63,6 +63,7 @@ const ClaudeIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/claude.svg"
     alt="Claude"
+    loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
 );
@@ -70,6 +71,7 @@ const CodexIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/codex.svg"
     alt="Codex"
+    loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
 );
@@ -77,6 +79,7 @@ const CursorIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/cursor.svg"
     alt="Cursor"
+    loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
 );
@@ -84,6 +87,7 @@ const ClaudeDesktopIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/claude-desktop.svg"
     alt="Claude Desktop"
+    loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
 );
@@ -91,6 +95,7 @@ const VSCodeIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/vscode.svg"
     alt="VS Code"
+    loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
 );
@@ -98,6 +103,7 @@ const WindsurfIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/windsurf.svg"
     alt="Windsurf"
+    loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
 );
@@ -105,6 +111,7 @@ const GeminiIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/gemini.svg"
     alt="Gemini"
+    loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
 );
@@ -112,6 +119,7 @@ const AmazonQIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/amazonq.svg"
     alt="Amazon Q"
+    loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
 );
@@ -119,6 +127,7 @@ const KiroIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/kiro.svg"
     alt="Kiro"
+    loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
 );
