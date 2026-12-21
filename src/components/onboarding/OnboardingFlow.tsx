@@ -409,8 +409,8 @@ function Step0Introduction() {
           The Think4Ever Home Page serves as the main landing page of the
           platform. It introduces users to the platform’s AI-powered
           software development capabilities and provides quick access to
-          key sections such as Features, Pricing, Sign In, and Getting
-          Started.
+          key sections such as Product, Pricing, Sign In, and Start
+          Free.
         </p>
       </div>
 
@@ -460,11 +460,7 @@ function Step0Introduction() {
             <ul className="space-y-2.5 text-base text-slate-700 dark:text-slate-300">
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
-                <span><strong className="text-slate-900 dark:text-slate-100">Features</strong> – Displays the platform capabilities and tools.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
-                <span><strong className="text-slate-900 dark:text-slate-100">How It Works</strong> – Explains the Think4Ever workflow and AI-driven process.</span>
+                <span><strong className="text-slate-900 dark:text-slate-100">Product</strong> – Displays the platform capabilities and explains the Think4Ever workflow and AI-driven process.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
@@ -484,7 +480,7 @@ function Step0Introduction() {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
-                <span><strong className="text-slate-900 dark:text-slate-100">Get Started</strong> – Begins the onboarding or registration process for new users.</span>
+                <span><strong className="text-slate-900 dark:text-slate-100">Start Free</strong> – Begins the onboarding or registration process for new users.</span>
               </li>
             </ul>
           </div>
@@ -575,11 +571,7 @@ function Step0Introduction() {
               <ul className="mt-1.5 space-y-1.5 text-slate-600 dark:text-slate-300">
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
-                  <span>Use the Features menu to explore platform capabilities.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
-                  <span>Select How It Works to understand the AI-assisted workflow.</span>
+                  <span>Use the Product menu to explore platform capabilities and the AI-assisted workflow.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
