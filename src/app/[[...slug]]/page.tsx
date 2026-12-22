@@ -75,6 +75,21 @@ const components = {
       </h3>
     );
   },
+  // <SubHeading> keeps the heading order correct (h1 > h2 > h3) without changing
+  // the look: an h2 styled like an h3, or with level="3" an h3 styled like an h4
+  // (see heading-levels.css). It gets an id like a Markdown heading, so #links
+  // keep working, and it is not listed in "On this page".
+  SubHeading: ({ level = 2, children }: { level?: number | string; children?: React.ReactNode }) => {
+    const isH3 = String(level) === "3";
+    const Tag = isH3 ? "h3" : "h2";
+    const look = isH3 ? "hl-as-h4" : "hl-as-h3";
+    const id = slugify(textContent(children));
+    return (
+      <Tag id={id} className={`scroll-mt-24 ${look}`}>
+        {children}
+      </Tag>
+    );
+  },
   img: DocImageWithSize,
   DocImage: DocImageWithSize,
   Image: DocImageWithSize,

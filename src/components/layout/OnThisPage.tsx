@@ -22,8 +22,9 @@ export function OnThisPage({ initialHeadings = [] }: OnThisPageProps) {
   useEffect(() => {
     // Scan top-level H2 headings. H3s are listed (indented) only inside a
     // block a page opts in with className="toc-nested"; other pages are unchanged.
+    // Headings with hl-as-h3/hl-as-h4 only fix the heading order and stay out of the list.
     const headingElements = Array.from(
-      document.querySelectorAll("main h2, article h2, .prose h2, .prose .toc-nested h3")
+      document.querySelectorAll("main h2:not(.hl-as-h3):not(.hl-as-h4), article h2:not(.hl-as-h3):not(.hl-as-h4), .prose h2:not(.hl-as-h3):not(.hl-as-h4), .prose .toc-nested h3:not(.hl-as-h4)")
     );
 
     if (headingElements.length > 0) {

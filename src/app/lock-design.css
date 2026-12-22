@@ -444,6 +444,20 @@
     line-height: 1.5 !important;
     margin: 0 0 1.5rem !important;
   }
+  /* Card, step and FAQ titles are h3 (were h4); keep their original look. */
+  .prose .ld-page h3.ld-card-title,
+  .prose .ld-page h3.ld-faq-q {
+    font-size: 0.9375rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .prose .ld-page h3.ld-step-title {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+  }
   @media (max-width: 639px) {
     .prose .ld-page h1.ld-hero-title { font-size: 2.25rem !important; }
     .prose .ld-page .ld-section > h2 { font-size: 1.5rem !important; }

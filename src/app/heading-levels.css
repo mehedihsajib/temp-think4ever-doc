@@ -1,0 +1,39 @@
+/* --------------------------------------------------------------------------
+   Heading-level fixes (QA L7). Some pages jumped from the page title (h1)
+   straight to an h3 or h4. Those headings now use the correct tag (h2/h3)
+   but keep their previous look via these classes, so nothing changes
+   visually. Only elements that carry one of these classes are affected.
+   Same layer + higher specificity than the global ".prose h2/h3" rules.
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* An h2 that looks exactly like the h3 it replaced */
+  .prose h2.hl-as-h3 {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    margin-top: 2rem !important;
+    margin-bottom: 0.75rem !important;
+    line-height: 1.6 !important;
+  }
+  /* An h3 that looks exactly like the h4 it replaced */
+  .prose h3.hl-as-h4 {
+    font-size: 1em !important;
+    font-weight: 600 !important;
+    margin-top: 1.5em !important;
+    margin-bottom: 0.5em !important;
+    line-height: 1.5 !important;
+  }
+  /* Developer Mode tagline under the page title: a paragraph that keeps the
+     look of the h4 it used to be */
+  .prose p.hl-tagline {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 0.5rem !important;
+    color: var(--tw-prose-headings) !important;
+  }
+  /* Like the original h4: no top margin straight after another heading */
+  .prose :is(h2, h3, h4) + h3.hl-as-h4 {
+    margin-top: 0 !important;
+  }
+}

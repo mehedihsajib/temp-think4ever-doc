@@ -190,9 +190,9 @@ export function OnboardingFlow() {
           <aside className="hidden md:block w-72 lg:w-80 shrink-0 sticky top-36">
             <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 shadow-xs p-5 transition-colors duration-200">
               <div className="pb-4 mb-4 border-b border-slate-100 dark:border-neutral-800">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
                   Onboarding Steps
-                </h3>
+                </h2>
                 <p className="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
                   Getting Started Journey
                 </p>
@@ -362,9 +362,9 @@ export function OnboardingFlow() {
               <Rocket className="w-10 h-10 animate-bounce" />
             </div>
 
-            <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
               Welcome Onboard!
-            </h3>
+            </h2>
             <p className="text-slate-600 dark:text-slate-300 text-base mt-2 leading-relaxed">
               Let's start building amazing things together. You've completed the onboarding tour.
             </p>
@@ -444,7 +444,7 @@ function Step0Introduction() {
               <Laptop className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Navigation Bar</h3>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Navigation Bar</h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">Platform navigation guide</p>
             </div>
           </div>
@@ -454,9 +454,9 @@ function Step0Introduction() {
           </p>
 
           <div className="space-y-2 pt-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Available Menu Options
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-base text-slate-700 dark:text-slate-300">
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
@@ -470,9 +470,9 @@ function Step0Introduction() {
           </div>
 
           <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-neutral-800">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Action Buttons
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-base text-slate-700 dark:text-slate-300">
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
@@ -493,7 +493,7 @@ function Step0Introduction() {
               <CreditCard className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Choosing a Plan</h3>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Choosing a Plan</h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">What each plan includes</p>
             </div>
           </div>
@@ -532,16 +532,16 @@ function Step0Introduction() {
               <Layers className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">How to Use the Home Page</h3>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">How to Use the Home Page</h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">Usage paths for different users</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 text-base">
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 For Existing Users
-              </h4>
+              </h3>
               <ol className="mt-1.5 space-y-1.5 list-decimal list-inside text-slate-600 dark:text-slate-300">
                 <li>Click <strong className="text-slate-900 dark:text-slate-100">Sign In.</strong></li>
                 <li>Enter your credentials on the Login page.</li>
@@ -550,9 +550,9 @@ function Step0Introduction() {
             </div>
 
             <div className="pt-4 border-t md:pt-0 md:border-t-0 md:pl-6 md:border-l border-slate-100 dark:border-neutral-800">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 For New Users
-              </h4>
+              </h3>
               <ol className="mt-1.5 space-y-1.5 list-decimal list-inside text-slate-600 dark:text-slate-300">
                 <li>Click <strong className="text-slate-900 dark:text-slate-100">Start Free</strong></li>
                 <li>Complete the registration or onboarding process.</li>
@@ -565,9 +565,9 @@ function Step0Introduction() {
             </div>
 
             <div className="pt-4 border-t md:pt-0 md:border-t-0 md:pl-6 md:border-l border-slate-100 dark:border-neutral-800">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 To Learn About the Platform
-              </h4>
+              </h3>
               <ul className="mt-1.5 space-y-1.5 text-slate-600 dark:text-slate-300">
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1D63E0] mt-2 shrink-0" />
@@ -623,7 +623,7 @@ function Step1CustomerOnboarding() {
       {/* Step by Step Walkthrough */}
       <div className="space-y-6 pt-4">
         <div>
-          <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Register</h3>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Register</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Open your account</p>
         </div>
 
@@ -969,7 +969,7 @@ function Step2CreateProject() {
           <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#1D63E0] dark:text-blue-400 flex items-center justify-center font-bold">
             <CreditCard className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Project limits and credits</h3>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Project limits and credits</h2>
         </div>
         <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
           Each project you keep uses 90 credits a month. Credits are taken when
@@ -1009,7 +1009,7 @@ function Step2CreateProject() {
 
       {/* Step by Step Walkthrough */}
       <div className="space-y-6 pt-4">
-        <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Step-by-step process</h3>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Step-by-step process</h2>
 
         {CREATE_PROJECT_STEPS.map((step) => (
           <div
@@ -1080,7 +1080,7 @@ function Step3AddApiKey() {
           <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
             Step 01
           </span>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Add API Key</h3>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Add API Key</h2>
         </div>
         <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
           You need to add API key to move forward. Copy your API key from the developer settings and paste it here.
@@ -1100,7 +1100,7 @@ function Step3AddApiKey() {
           <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
             Step 02
           </span>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Add Multiple API Key</h3>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Add Multiple API Key</h2>
         </div>
         <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
           You can add multiple API Keys to your project. We recommend that you provide at least 2 keys from different LLM
@@ -1155,7 +1155,7 @@ function Step4BuildProject() {
 
       {/* Step 2 */}
       <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Choose how to build the app.</h3>
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Choose how to build the app.</h2>
         <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
           Select your preferred development approach and choose the AI agents that will assist in building your application.
         </p>
@@ -1170,7 +1170,7 @@ function Step4BuildProject() {
 
       {/* Step 3 */}
       <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Choose the phase(s) you will build.</h3>
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Choose the phase(s) you will build.</h2>
         <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
           Select the active roadmap phase(s) for initial development and specify any specific features or goals to prioritize. Then click Draft Plan.
         </p>
@@ -1185,7 +1185,7 @@ function Step4BuildProject() {
 
       {/* Step 4 */}
       <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Wait for the system to finish building the app</h3>
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Wait for the system to finish building the app</h2>
         <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
           Once the setup is complete, the system will automatically initiate the build process. Please allow the
           platform time to execute the build, assemble system architecture, and generate your application
@@ -1203,7 +1203,7 @@ function Step4BuildProject() {
 
       {/* Step 5 */}
       <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Launch your app</h3>
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Launch your app</h2>
         <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
           Once the app has been successfully built, you can click on Open App button to launch it.
         </p>
@@ -1218,9 +1218,9 @@ function Step4BuildProject() {
 
       {/* Step 6 */}
       <div className="bg-white dark:bg-[#131417] rounded-2xl border border-slate-200 dark:border-neutral-800 p-6 shadow-xs space-y-4 transition-colors">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
           Explore your newly generated application and launch it to the public.
-        </h3>
+        </h2>
         <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
           <img
             src="/docs/images/customer-onboard/build-project-6.png"
