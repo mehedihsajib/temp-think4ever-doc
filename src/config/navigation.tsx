@@ -568,7 +568,7 @@ export const docsSidebarNav: SidebarGroup[] = [
           },
           {
             title: "Import .thinkp file",
-            badge: "Use existing think4ever project",
+            badge: "Use existing Think4Ever project",
             href: "/import_thinkp",
           },
         ],
