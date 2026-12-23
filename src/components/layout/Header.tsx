@@ -317,6 +317,8 @@ export function Header() {
           mobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
         aria-hidden={!mobileMenuOpen}
+        // While closed, keep the menu's links out of keyboard focus (QA M22)
+        inert={!mobileMenuOpen}
       >
         {/* Backdrop Overlay with Smooth Fade */}
         <div

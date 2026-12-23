@@ -1,0 +1,50 @@
+# Old docs addresses -> current guides (QA M23).
+# The old static docs (manual_*.html) were removed in Oct 2026, but search
+# engines still know these addresses. Each one is sent permanently (301) to
+# the guide that replaced it. manual_containers.html has no replacement page
+# and is intentionally left out.
+# Uses mod_alias "Redirect" only (no RewriteRule), so the main site's
+# rewrite rules in the root .htaccess are not affected.
+<IfModule mod_alias.c>
+  Redirect 301 /docs/manual_analyze_code.html https://think4ever.com/docs/analyze_code/
+  Redirect 301 /docs/manual_api_endpoints.html https://think4ever.com/docs/api_endpoints/
+  Redirect 301 /docs/manual_api_keys.html https://think4ever.com/docs/api_keys/
+  Redirect 301 /docs/manual_available_diagram_types.html https://think4ever.com/docs/technical_diagrams/
+  Redirect 301 /docs/manual_business_flow.html https://think4ever.com/docs/business_flow/
+  Redirect 301 /docs/manual_business_rules.html https://think4ever.com/docs/business_rules/
+  Redirect 301 /docs/manual_collaboration.html https://think4ever.com/docs/collaboration/
+  Redirect 301 /docs/manual_concept.html https://think4ever.com/docs/concept/
+  Redirect 301 /docs/manual_create_project.html https://think4ever.com/docs/create_project/
+  Redirect 301 /docs/manual_dashboard.html https://think4ever.com/docs/dashboard/
+  Redirect 301 /docs/manual_data_objects.html https://think4ever.com/docs/data_objects/
+  Redirect 301 /docs/manual_database.html https://think4ever.com/docs/dev/database/
+  Redirect 301 /docs/manual_design_docs.html https://think4ever.com/docs/ui_design/
+  Redirect 301 /docs/manual_design_from_intent.html https://think4ever.com/docs/design_from_intent/
+  Redirect 301 /docs/manual_ecosystem_integration.html https://think4ever.com/docs/ecosystem_integration/
+  Redirect 301 /docs/manual_environment_config.html https://think4ever.com/docs/environment_config/
+  Redirect 301 /docs/manual_events_jobs.html https://think4ever.com/docs/events_jobs/
+  Redirect 301 /docs/manual_feedback.html https://think4ever.com/docs/feedback/
+  Redirect 301 /docs/manual_integration_maps.html https://think4ever.com/docs/integration_maps/
+  Redirect 301 /docs/manual_introduction.html https://think4ever.com/docs/introduction/
+  Redirect 301 /docs/manual_issues.html https://think4ever.com/docs/dev/issues/
+  Redirect 301 /docs/manual_jira.html https://think4ever.com/docs/jira/
+  Redirect 301 /docs/manual_key_features.html https://think4ever.com/docs/key_features/
+  Redirect 301 /docs/manual_pages.html https://think4ever.com/docs/knowledge_and_feedback/
+  Redirect 301 /docs/manual_production_hardening.html https://think4ever.com/docs/production_hardening/
+  Redirect 301 /docs/manual_project_settings.html https://think4ever.com/docs/project_settings/
+  Redirect 301 /docs/manual_requirements.html https://think4ever.com/docs/requirements/
+  Redirect 301 /docs/manual_requirements_docs.html https://think4ever.com/docs/requirements_docs/
+  Redirect 301 /docs/manual_reverse_engineering.html https://think4ever.com/docs/analyze_code/
+  Redirect 301 /docs/manual_roles_permissions.html https://think4ever.com/docs/roles_permissions/
+  Redirect 301 /docs/manual_sidekick.html https://think4ever.com/docs/sidekick/
+  Redirect 301 /docs/manual_source_code.html https://think4ever.com/docs/dev/developer_mode/
+  Redirect 301 /docs/manual_state_lifecycle.html https://think4ever.com/docs/state_lifecycle/
+  Redirect 301 /docs/manual_structure_templates.html https://think4ever.com/docs/key_features/
+  Redirect 301 /docs/manual_tasks.html https://think4ever.com/docs/tasks/
+  Redirect 301 /docs/manual_technical_diagrams.html https://think4ever.com/docs/technical_diagrams/
+  Redirect 301 /docs/manual_theme.html https://think4ever.com/docs/theme/
+  Redirect 301 /docs/manual_think_api.html https://think4ever.com/docs/think_api/
+  Redirect 301 /docs/manual_think_mcp.html https://think4ever.com/docs/think_mcp/
+  Redirect 301 /docs/manual_ui_design.html https://think4ever.com/docs/ui_design/
+  Redirect 301 /docs/manual_version_control.html https://think4ever.com/docs/version_control/
+</IfModule>

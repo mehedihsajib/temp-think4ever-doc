@@ -212,6 +212,12 @@
   }
 }
 
+/* Long links on Think API and Ecosystem Integration wrap on phones (QA M18) */
+.prose:has(h1#think-api) a,
+.prose:has(h1#third-party-ecosystem-integration) a {
+  overflow-wrap: anywhere;
+}
+
 /* Minimal sleek scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
