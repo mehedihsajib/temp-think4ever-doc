@@ -194,7 +194,7 @@ export const headerNav: NavItem[] = [
       {
         title: "Production Hardening",
         description: "Audit & fix AI-generated code",
-        href: "https://think4ever.com/#reviewed-handoff",
+        href: "https://think4ever.com/docs/production_hardening/",
         icon: Shield,
       },
     ],
