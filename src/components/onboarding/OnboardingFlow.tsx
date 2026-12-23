@@ -1194,7 +1194,7 @@ function Step4BuildProject() {
         </p>
         <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
           <img
-            src="/docs/images/customer-onboard/build-project-4.png"
+            src="/docs/images/customer-onboard/build-project-4.webp"
             alt="Wait for system build"
             className="w-full h-auto"
           />
@@ -1223,7 +1223,7 @@ function Step4BuildProject() {
         </h2>
         <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-white/[0.03]">
           <img
-            src="/docs/images/customer-onboard/build-project-6.png"
+            src="/docs/images/customer-onboard/build-project-6.webp"
             alt="Explore newly generated application"
             className="w-full h-auto"
           />
