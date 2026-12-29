@@ -1,82 +1,89 @@
-# VS Code
+# Connect Your Project to Visual Studio Code
 
-VS Code’s GitHub Copilot agent mode supports remote HTTP MCP servers natively (VS Code
- 1.99+). This integration ensures
- every Copilot developer seat has access to the exact same governed product context,
- regardless of their local machine
- configuration.
+Think4Ever allows you to connect your project to Visual Studio Code (VS Code), enabling you to work with your project files directly in the VS Code desktop application.
 
-![VS Code](/images/mcp/mcp-vscode.webp)
+Follow the steps below to download and install the Think4Ever VS Code extension.
 
-<SubHeading>Technical Integration</SubHeading>
+## Prerequisites
 
-Follow these configuration steps to register the Think4Ever MCP server within your VS Code
- environment.
+Before getting started, ensure that:
 
-### VS Code (GitHub Copilot)
+- Visual Studio Code is installed on your computer.
+- You have access to your Think4Ever project.
+- You can download files from your browser.
 
-VS Code's Copilot agent mode supports remote HTTP MCP servers natively (VS Code 1.99+).
+<DocImage src="/images/mcp/mcp-vscode.webp" alt="The MCP — VS Code page in Think4Ever" intrinsicWidth={1680} intrinsicHeight={827} />
 
-### Step 1
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The MCP — VS Code page in Think4Ever</span>
 
-Create `.vscode/mcp.json` in your workspace (note: top-level key is
- `servers` , not `mcpServers` ):
+## Step 1: Open VS Code Integration
 
-```json
-{
-  "servers": {
-    "Think4Ever": {
-      "type": "http",
-      "url": "https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp",
-      "headers": { "Authorization": "Bearer tf_YOUR_TOKEN" }
-    }
-  }
-}
-```
+1. Open your project in Think4Ever.
+2. Locate the **VS Code** button in the top-right corner of the project interface.
+3. Click the button to open the VS Code Integration popup.
 
-Or run **MCP: Add Server** from the Command Palette
- and pick **HTTP** . To make it available in every workspace, add it to your user
- configuration via **MCP: Open User Configuration** .
+## Step 2: Download the Think4Ever Extension
 
-### Step 2
+1. In the VS Code Integration popup, locate the **Download .vsix** button.
+2. Click the button to download the Think4Ever extension package.
+3. Save the .vsix file to a location you can easily access.
 
-Open Copilot Chat in **Agent** mode and click the tools icon — the
- `Think4Ever` tools should be listed. Toggle on the ones you want active.
-
-### Step 3
-
-You can also reference tools directly in chat with `#` (e.g.
- `#list_tasks` ) to force a specific call.
-
-<Callout type="tip" title="Tips">
-Add standing context to
- `.github/copilot-instructions.md` to keep Copilot aligned: “*This
- project's specs, tasks and issues live in the Think4Ever MCP server; check the active
- concept before structural changes.* ”
+<Callout type="important" title="Important">
+The .vsix file is an extension package for the Visual Studio Code desktop application. It is not a browser extension and should not be installed in your web browser.
 </Callout>
 
-<Callout type="warning" title="Security Warning">
-Do not commit a real API token in a shared
- `.vscode/mcp.json` file. VS Code supports an `inputs` section that
- prompts for secrets and stores them securely—see the official VS Code MCP
- documentation for advanced secrets management.
-</Callout>
+## Step 3: Install the Extension in Visual Studio Code
 
-## VS Code Copilot Use Cases & Sample Prompts
+1. Open the Visual Studio Code desktop application.
+2. Navigate to the Extensions view using the Extensions icon in the Activity Bar.
+3. Click the **More Actions (...)** menu at the top of the Extensions panel.
+4. Select **Install from VSIX...**.
+5. Browse to the location where you downloaded the Think4Ever .vsix file.
+6. Select the file and complete the installation.
 
-Integrating Think4Ever with GitHub Copilot anchors agent mode directly to your
- specifications, allowing code creation, documentation, and task tracking to happen
- side-by-side inside your workspace.
+## Step 4: Open the Think4Ever Extension
 
-| Objective | Sample Prompt to Try |
-| :--- | :--- |
-| **Spec-Anchored Agent Runs** | *"Implement the Think4Ever requirement 'Bulk user import' in this workspace; follow the stored API contract and ask me before schema changes."* |
-| **Direct Tool Calls with #** | *"Try #get_active_concept — then implement the missing validation this concept block requires."* |
-| **The Task Board in Copilot Chat** | *"List my open Think4Ever tasks for this project, then mark task 87 as in progress and link this branch in a comment."* |
-| **Designs to Components, with Tests** | *"Fetch the 'Settings page' UI design from Think4Ever and build it with our component library, following the Think4Ever design contract."* |
-| **Rule-Aware Refactors** | *"Refactor this billing service, but first pull the Think4Ever business rules attached to billing — the refactor must violate none of them."* |
-| **Problems Panel → Tracked Issues** | *"Create Think4Ever issues for the three TypeScript errors you just found — one per root cause, with file and line references."* |
-| **Cross-Source Answers** | *"Compare our local config with the deployment config stored in Think4Ever files and list every difference that matters."* |
-| **Drift Check Before Merge** | *"Check this branch against the Think4Ever concept and API contracts: flag drift, and update the spec where our change is the new truth."* |
-| **Onboarding Inside the Editor** | *"I'm new to this codebase — read the Think4Ever concept and give me a tour of how this workspace implements it."* |
-| **PR Descriptions with Spec Links** | *"Draft a PR description for this diff referencing the Think4Ever tasks it closes and the requirements it implements."* |
+1. After installation, locate the Think4Ever extension in VS Code.
+2. Open the extension using its icon or the available extension command.
+3. Follow the on-screen instructions to connect it to your Think4Ever project, if prompted.
+4. Once connected, your project files should become accessible in the VS Code Explorer panel.
+
+## Troubleshooting
+
+### VS Code does not open automatically
+
+If clicking the VS Code button does not open the desktop application:
+
+- Ensure Visual Studio Code is installed.
+- Allow pop-ups or redirects in your browser if the integration requires them.
+- Refresh the Think4Ever project page and try again.
+- Check whether your browser is blocking the request to open the VS Code desktop application.
+
+### The VSIX installation fails
+
+If VS Code cannot install the extension:
+
+- Verify that the .vsix file was downloaded completely.
+- Ensure you are selecting the correct extension package.
+- Check that your VS Code installation is compatible with the extension.
+- Try downloading the extension package again.
+
+### Project files do not appear
+
+If the extension is installed but your project files are not visible:
+
+- Verify that the extension is enabled in VS Code.
+- Check that the correct Think4Ever project is selected.
+- Follow any authentication or project connection prompts.
+- Restart VS Code and try connecting again.
+
+## Optional: Open the Integrated Terminal
+
+You can use the integrated terminal in VS Code to run commands and manage your project.
+
+To open it:
+
+- Navigate to **Terminal → New Terminal**.
+- Alternatively, press **Ctrl + \`** to show or hide the terminal (Windows, Linux and macOS).
+
+Your terminal will open within VS Code, allowing you to execute commands in your development environment.
