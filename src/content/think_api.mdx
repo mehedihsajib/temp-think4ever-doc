@@ -103,16 +103,37 @@ Task Orchestration Endpoints Matrix
 
 ### Developer Implementation Blueprint
 
-Submitting a Developer Agent Run
+#### Submitting a Developer Agent Run
 
-To trigger a remote background compilation assignment from a
- shell environment, local script pipeline, or continuous
- deployment server, dispatch an authenticated POST request to the
- project's agent run endpoint:
+Think4Ever provides a REST API that allows developers to submit background development tasks programmatically.
+
+You can integrate this functionality into external applications, automation scripts, CI/CD pipelines, or other development workflows.
+
+To submit a Developer Agent Run, send an authenticated HTTP POST request to the project's agent-run endpoint using the Think4Ever API base URL.
+
+**API Base URL**
+
+```text
+https://cell-ssm-use1-0005.us.portal.think4ever.com/v1
+```
+
+**Endpoint**
+
+```text
+POST /projects/{project_id}/agent-runs
+```
+
+**Example Request (cURL)**
 
 ```bash
-curl -X POST https://cell-ssm-use1-0005.us.portal.think4ever.com/v1/projects/160/agent-runs \
-  -H "Authorization: Bearer tf_YOUR_TOKEN" \
+# Think4Ever API configuration
+BASE_URL="https://cell-ssm-use1-0005.us.portal.think4ever.com/v1"
+PROJECT_ID="YOUR_PROJECT_ID"
+API_TOKEN="tf_YOUR_TOKEN"
+
+# Submit a Developer Agent Run
+curl -X POST "$BASE_URL/projects/$PROJECT_ID/agent-runs" \
+  -H "Authorization: Bearer $API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "agent_type_id": 1,
@@ -121,16 +142,50 @@ curl -X POST https://cell-ssm-use1-0005.us.portal.think4ever.com/v1/projects/160
   }'
 ```
 
-Infrastructure Credit Guardrails & Prerequisites
+**Request Parameters**
 
-Background task compilation loops and automated agent execution
- threads consume direct server capacity. Programmatic placement
- into the active execution queue is strictly gated based on your
- account's remaining credit balance. To ensure smooth pipeline
- execution, verify that your scripts fetch valid resource
- definitions (agent_type_id via /v1/agent-types and target
- folder_id via /v1/projects/:id/folders) before attempting to
- pass payload instructions to the run queue.
+| Parameter | Description |
+| :--- | :--- |
+| project_id | The ID of the target Think4Ever project. |
+| agent_type_id | The ID of the developer agent to execute the task. |
+| folder_id | The target project folder where the task will be executed. |
+| task_description | A description of the development task assigned to the agent. |
+
+**Authentication Requirements**
+
+Before submitting a request:
+
+1. Open the Think4Ever API Console.
+2. Navigate to the **Access Tokens** section.
+3. Generate an API token with the required **agents:submit** permission.
+4. Ensure the token is authorized to access the target project.
+5. Replace **tf_YOUR_TOKEN** with your generated API token.
+
+<Callout type="important" title="Important">
+The agent_type_id and folder_id values in this example are placeholders. Retrieve valid values from the appropriate API endpoints before submitting your request.
+</Callout>
+
+**Expected Result**
+
+A successful request registers a new agent run and queues the development task for background execution. The API returns a JSON response containing the operation result and associated data.
+
+For additional information about authentication, endpoint definitions, and response formats, refer to the REST Methods and Access Tokens sections of this documentation.
+
+#### Infrastructure Credit Guardrails & Prerequisites
+
+Background task execution consumes platform resources and is subject to available account credits.
+
+Before submitting an agent run, ensure that:
+
+- Your Think4Ever account has sufficient available credits.
+- Your API token is valid and has the required permissions.
+- Your agent_type_id references an existing agent type.
+- Your folder_id references an existing folder within the specified project.
+- Your project_id identifies the correct target project.
+
+You can retrieve available agent types through /v1/agent-types and project folders through /v1/projects/&#123;project_id&#125;/folders.
+
+If your account has insufficient credits, the API may reject the execution request.
 
 **Architectural Interaction Pathways**
 
