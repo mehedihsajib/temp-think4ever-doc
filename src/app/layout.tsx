@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { DocsLayoutShell } from "@/components/layout/DocsLayoutShell";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { TopProgressBar } from "@/components/ui/TopProgressBar";
+import { ConsentBanner } from "@/components/layout/ConsentBanner";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -61,7 +61,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col font-sans bg-white dark:bg-[#0C0D0E] text-slate-900 dark:text-[#E4E4E7] transition-colors duration-200">
-        <Script src="https://think4ever.com/t4e-analytics.js?v=2" strategy="lazyOnload" />
+        {/* Analytics (t4e-analytics.js, shared with the main site and portal) loads only after the visitor accepts (QA M26): see ConsentBanner and lib/consent.ts. */}
+        <ConsentBanner />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <TopProgressBar />
           <div className="flex min-h-screen flex-col bg-white dark:bg-[#0C0D0E] text-slate-900 dark:text-[#E4E4E7]">

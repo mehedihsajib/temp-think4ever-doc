@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { footerNav } from "@/config/navigation";
+import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 
 export function Footer() {
   return (
@@ -76,6 +77,9 @@ export function Footer() {
                     {link.title}
                   </Link>
                 ))}
+                {group.title === "Legal & Privacy" && (
+                  <CookieSettingsButton className="cursor-pointer p-0 text-start text-sm text-slate-600 dark:text-neutral-400 transition-colors duration-200 hover:text-blue-600 dark:hover:text-white" />
+                )}
               </div>
             ))}
           </div>
