@@ -141,7 +141,9 @@ Execute the following transport configuration sequence directly
 
  Append the --scope project modifier flag instead to write a
  localized, shared environment bridge into your active
- development folder.
+ development folder. This shared file is visible to everyone with
+ access to the repository, so pass the token as an environment
+ variable instead of the real value (see Option B below).
 
 ![Claude Code Integration](/images/mcp-claude-cli-4.png)
 
@@ -151,7 +153,8 @@ For engineering teams looking to standardize architectural
  context across multiple contributors, you can bypass manual
  terminal commands by committing a dedicated project config file
  named .mcp.json directly into the root directory of your source
- code repository:
+ code repository. The file reads the token from the
+ `THINK4EVER_TOKEN` environment variable, so it holds no token itself:
 
 ```json
 {
@@ -160,12 +163,16 @@ For engineering teams looking to standardize architectural
       "type": "http",
       "url": "https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp",
       "headers": {
-        "Authorization": "Bearer tf_YOUR_TOKEN"
+        "Authorization": "Bearer ${THINK4EVER_TOKEN}"
       }
     }
   }
 }
 ```
+
+<Callout type="warning" title="Do not share your token">
+`.mcp.json` is shared with everyone who can see the repository, so never put a real token in it. Write `${THINK4EVER_TOKEN}` in its place, as shown above. Each person creates their own token in Think4Ever (API → **Access Tokens**) and sets it on their own machine, for example by adding `export THINK4EVER_TOKEN=tf_YOUR_TOKEN` to their shell profile.
+</Callout>
 
 ### Connection Verification Protocols
 
@@ -206,7 +213,7 @@ If you are utilizing a committed `.mcp.json` file at
  token out of version control by running
  `claude mcp add --scope user` 
  locally, or reference a secured local environment variable
- mapping (`$THINK4EVER_TOKEN` ) within your client
+ mapping (`${THINK4EVER_TOKEN}`) within your client
  configuration strings instead.
 
 ## Troubleshooting Guide
@@ -315,7 +322,7 @@ Authorization: Bearer tf_YOUR_TOKEN
 
 ## Think MCP Client & Transport Diagnostics
 
-If local developer utilities—such as Claude Code (CLI), Cursor,
+If local developer utilities—such as Claude Code (CLI), Grok Build (formerly Cursor),
  or Codex—fail to establish a connection loop with the Model
  Context Protocol background layer, run through these protocol
  checks.
@@ -375,12 +382,16 @@ Bash
 `claude mcp add --transport http Think4Ever https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp --header "Authorization: Bearer tf_YOUR_TOKEN" --scope user`
 - **To isolate configuration states safely:** 
 
- If you prefer to purposefully lock the API credentials to an
- isolated repository so your team can collaborate securely
- without leaking personal tokens, run the command with the
- project-level scope flag instead. This writes a localized,
- self-contained `.mcp.json` manifest directly into
- the current repository root directory:
+ If you want to share the setup with your team through the
+ repository, run the command with the project-level scope flag
+ instead. This writes a shared `.mcp.json` manifest into the
+ current repository root directory, so pass the token as an
+ environment variable and never as the real value. Each person
+ sets `THINK4EVER_TOKEN` to their own token:
+
+Bash
+
+`claude mcp add --transport http Think4Ever https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp --header 'Authorization: Bearer ${THINK4EVER_TOKEN}' --scope project`
 
 ## Sandbox Connectivity Verification Checklist
 

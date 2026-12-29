@@ -78,7 +78,7 @@ const CodexIcon = ({ className }: { className?: string }) => (
 const CursorIcon = ({ className }: { className?: string }) => (
   <img
     src="/docs/images/icons/cursor.svg"
-    alt="Cursor"
+    alt="Grok Build"
     loading="lazy"
     className={`${className || "h-4 w-4"} object-contain`}
   />
@@ -318,7 +318,7 @@ export const headerNav: NavItem[] = [
       },
       {
         title: "Think MCP",
-        description: "9 - Claude, Codex and Cursor.",
+        description: "9 - Claude, Codex and Grok Build.",
         href: "/think_mcp",
         icon: Puzzle,
         color: "text-amber-500",
@@ -608,11 +608,12 @@ export const docsSidebarNav: SidebarGroup[] = [
         href: "/sidekick",
         icon: Bot,
       },
-      {
-        title: "Third-party Ecosystem Integration",
-        href: "/ecosystem_integration",
-        icon: Plug,
-      },
+      // Hidden from the menus for now; the page itself stays at /ecosystem_integration/.
+      // {
+      //   title: "Third-party Ecosystem Integration",
+      //   href: "/ecosystem_integration",
+      //   icon: Plug,
+      // },
     ],
   },
   {
@@ -749,7 +750,7 @@ export const docsSidebarNav: SidebarGroup[] = [
         icon: CodexIcon,
       },
       {
-        title: "Cursor",
+        title: "Grok Build (formerly Cursor)",
         href: "/mcp_cursor",
         icon: CursorIcon,
       },

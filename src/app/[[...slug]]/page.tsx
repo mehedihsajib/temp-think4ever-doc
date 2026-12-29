@@ -307,6 +307,9 @@ export default async function DocsPage({ params }: DocsPageProps) {
   );
 }
 
+// Pages that stay reachable by link but are kept out of search engines.
+const NOINDEX_PAGES = new Set(["ecosystem_integration"]);
+
 export async function generateMetadata({
   params,
 }: DocsPageProps): Promise<Metadata> {
@@ -318,6 +321,9 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: pageUrl },
+    ...(NOINDEX_PAGES.has(slug.join("/")) && {
+      robots: { index: false, follow: true },
+    }),
     openGraph: {
       title,
       description,

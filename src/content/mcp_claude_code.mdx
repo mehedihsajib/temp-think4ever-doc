@@ -33,7 +33,7 @@ claude mcp add Think4Ever \
 ```
 
 - **Global Access:** Append `--scope user` to make the Think4Ever tools available across all of your projects.
-- **Project Specific:** Append `--scope project` to write a shared `.mcp.json` file into your active repository root.
+- **Project Specific:** Append `--scope project` to write a shared `.mcp.json` file into your active repository root. Everyone with access to the repository can read this file, so pass the token as an environment variable instead of the real value: `--header 'Authorization: Bearer ${THINK4EVER_TOKEN}'` (single quotes keep it as written).
 
 ### Step 2
 
@@ -48,7 +48,7 @@ claude mcp list
 
 ### Step 3
 
-Or commit a project config file `.mcp.json` at the repo root:
+Or commit a project config file `.mcp.json` at the repo root. It reads the token from the `THINK4EVER_TOKEN` environment variable, so the file itself holds no token:
 
 ```json
 {
@@ -57,12 +57,16 @@ Or commit a project config file `.mcp.json` at the repo root:
       "type": "http",
       "url": "https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp",
       "headers": {
-        "Authorization": "Bearer tf_YOUR_TOKEN"
+        "Authorization": "Bearer ${THINK4EVER_TOKEN}"
       }
     }
   }
 }
 ```
+
+<Callout type="warning" title="Do not share your token">
+`.mcp.json` is shared with everyone who can see the repository, so never put a real token in it. Write `${THINK4EVER_TOKEN}` in its place, as shown above. Each person creates their own token in Think4Ever (API → **Access Tokens**) and sets it on their own machine, for example by adding `export THINK4EVER_TOKEN=tf_YOUR_TOKEN` to their shell profile.
+</Callout>
 
 <Callout type="tip" title="Tip">
 Mention the Think4Ever project by name (or ID) in your first prompt so the agent calls `list_projects` / `get_project` and anchors itself. You can also add a line to your `CLAUDE.md` like "Project specs live in Think4Ever project #163 — read the active concept before large changes."

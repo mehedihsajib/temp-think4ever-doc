@@ -37,7 +37,7 @@ function buildLlmsTxt(): string {
     // Product summary kept in line with think4ever.com/llms.txt (pricing left out on purpose).
     "> Think4Ever turns an idea or an existing codebase into a living blueprint: architecture, workflows, dependencies and business rules that people review and AI coding agents follow.",
     "",
-    "Works with Claude Code, Codex, Cursor and other MCP-compatible coding agents through Think MCP.",
+    "Works with Claude Code, Codex, Grok Build (formerly Cursor) and other MCP-compatible coding agents through Think MCP.",
     "",
     "This is the official documentation, in three guides: Designer, Developer and Portal.",
     "",

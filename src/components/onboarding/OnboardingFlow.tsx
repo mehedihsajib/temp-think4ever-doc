@@ -915,7 +915,7 @@ const CREATE_PROJECT_STEPS: CreateProjectStep[] = [
     num: 20,
     title: "Choose how to build",
     text: [
-      "Pick Claude Code, Cursor, Codex or Think4Ever Agents. More MCP platforms are listed underneath. External tools build on your computer with your own subscription and use no platform credits. Think4Ever Agents build, run and test the app on the platform and use credits.",
+      "Pick Claude Code, Grok Build (formerly Cursor), Codex or Think4Ever Agents. More MCP platforms are listed underneath. External tools build on your computer with your own subscription and use no platform credits. Think4Ever Agents build, run and test the app on the platform and use credits.",
     ],
     img: { name: "choose-build", alt: "How do you want to build it? window", width: 1310, height: 1052, maxWidth: 850 },
   },
