@@ -1,99 +1,86 @@
 # Roles & Permissions
 
-The **Roles & Permissions** tab allows
- administrators to view and manage the roles, access levels, and
- permissions assigned to different types of users across the
- platform.
+The **Roles & Permissions** tab allows users to view and review the roles, access levels, and permissions defined within a project or application.
 
-Each role defines what a user can
- **see, access, and perform** , helping ensure that
- users only have access to the screens, data, and workflows
- required for their responsibilities.
+Each role specifies what a user can **see, access, and perform** within the application. This helps ensure that users have access only to the screens, data, and workflows required for their responsibilities.
 
-![Roles & Permissions Overview](/images/portal/roles-permissions/roles-permissions-1.webp)
+The roles and permission assignments displayed in this section depend on the project's functional architecture and application requirements. They are not universal or predefined system roles in Think4Ever.
 
 ## Roles & Permissions Overview
 
 The Roles & Permissions page is organized into three main areas:
 
-1. **Roles Sidebar** – Used to locate and select a
- system role.
-2. **Role Cards Canvas** – Displays the access and
- permission details for the selected roles.
-3. **Canvas Toolbar** – Provides options for
- changing the display layout and filtering roles by roadmap
- phase.
+1. **Roles Sidebar** – Displays the roles defined within the current project or application.
+2. **Role Cards Canvas** – Displays the access and permission details associated with the selected roles.
+3. **Canvas Toolbar** – Provides options for changing the display layout and filtering roles by roadmap phase.
+
+<DocImage src="/images/portal/roles-permissions/roles-permissions-overview.webp" alt="Roles & Permissions page in Cards view, with sample project data" intrinsicWidth={1680} intrinsicHeight={827} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">Roles & Permissions page in Cards view, with sample project data</span>
 
 ## 1. Roles Sidebar
 
-The Roles Sidebar displays the system roles available on the
- platform.
+The **Roles Sidebar** lists the roles defined for the current project, with a count at the top. Each entry shows the role name, clearance level and screen count.
 
-The sidebar contains 12 predefined roles, such as:
+The available roles depend on the application's requirements and business processes. The sample project shown here has six roles, including:
 
-- Customer
-- Guest
-- Delivery Partner
-- Store Partner
-- Admin
-- Finance Officer
+- Company Admin / Owner – Level 80
+- Facility / Plant Manager – Level 60
+- Electrician / Maintenance Technician – Level 40
+- Partner Admin – Level 70
+- Installer – Level 30
+
+It also has a Level 100 support role. These are sample application roles, not predefined system roles in Think4Ever.
 
 ### Search for a Role
 
-Use the **Search** option to quickly locate a
- specific role.
+Use the **Search** option to quickly locate a specific role.
 
 To search for a role:
 
-1. Click the **Search** field in the Roles Sidebar.
+1. Click the **Search all objects…** field in the Roles Sidebar.
 2. Enter the name of the role you want to find.
 3. Select the role from the filtered list.
 
-Selecting a role displays its corresponding access and
- permission details in the Role Cards Canvas.
+Selecting a role displays its corresponding access and permission details in the Role Cards Canvas.
 
 ## 2. Role Cards Canvas
 
-The **Role Cards Canvas** provides a detailed
- overview of the permissions and access assigned to each role.
+The **Role Cards Canvas** provides a detailed overview of the permissions and access assigned to each role within the application.
 
-Each role is presented as a card containing the following
- information:
+Each role is presented as a card containing the following information:
 
 ### Role Details
 
-The **Role Details** section identifies the role
- and its overall security classification.
+The **Role Details** section identifies the role and its overall security classification.
 
 It includes:
 
-- **Role Name** – The name of the system role.
-- **Clearance Level** – Indicates the role's access
- level, such as Level 10.
-- **Description** – Provides a brief explanation of
- the role's responsibilities and purpose.
+- **Role Name** – The name assigned to the role within the application.
+- **Clearance Level** – Indicates the role's access level, such as Level 80.
+- **Description** – Provides a brief explanation of the role's responsibilities and purpose.
+
+The role name, clearance level, and description are determined by the application's requirements.
+
+<DocImage src="/images/portal/roles-permissions/roles-permissions-role-card.webp" alt="A role card: Electrician / Maintenance Technician" intrinsicWidth={840} intrinsicHeight={1289} maxWidth="420px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">A role card: Electrician / Maintenance Technician</span>
 
 ### Screen Access
 
-The **Screen Access** section identifies the
- screens or UI views that the role is authorized to access.
+The **Screen Access** section identifies the screens or UI views that the role is authorized to access.
 
-Access may be assigned using different permission scopes, such
- as:
+Access may be assigned using different permission scopes, such as:
 
-- **Full Access** – The user can access and use all
- available functions on the screen.
-- **Read-Only** – The user can view information but
- cannot make changes.
+- **Full Access** – The user can access and use all available functions on the screen.
+- **Read-Only** – The user can view information but cannot make changes.
+- **Hidden** – The screen is not shown to the role.
 
-This section helps administrators understand
- **which parts of the platform are visible and accessible to
- each role.**
+This section helps users understand **which parts of the application are visible and accessible to each role.**
 
 ### Data Access
 
-The **Data Access** section defines what operations
- the role can perform on specific data or entities.
+The **Data Access** section defines what operations the role can perform on specific data or entities.
 
 Permissions may include:
 
@@ -104,66 +91,56 @@ Permissions may include:
 | Update | Allows the user to modify existing records or data. |
 | Delete | Allows the user to remove records or data. |
 
-For example, a role may have **Read** access to
- financial records but may not have permission to
- **Update** or **Delete** them.
+For example, the Electrician role can read site, panel and breaker data, and can create, read and update tickets.
 
 ### Flow Access
 
-The **Flow Access** section defines the business
- processes and workflow actions that the role is authorized to
- initiate or perform.
+The **Flow Access** section defines the business processes and workflow actions that the role is authorized to initiate or perform.
 
 This may include:
 
-- Starting a business process
-- Approving or rejecting a request
-- Moving an item to the next workflow stage
-- Performing role-specific workflow actions
+- Starting a business process.
+- Approving or rejecting a request.
+- Moving an item to the next workflow stage.
+- Performing role-specific workflow actions.
 
-Flow permissions ensure that users can only perform actions
- appropriate to their assigned responsibilities.
+Sample flows include flow_sign_in, flow_remote_switch, flow_lockout and flow_ticket_lifecycle.
+
+Flow permissions ensure that users can only perform actions appropriate to their assigned responsibilities within the application.
+
+### Special Permissions
+
+Some cards also have a **Special** section for conditions and specific actions, such as assigned_sites_only, remote_control_if_granted and resolve_assigned_tickets.
 
 ## 3. Canvas Toolbar
 
-The **Canvas Toolbar** , located in the upper-right
- corner of the page, provides controls for changing how role
- information is displayed.
+The **Canvas Toolbar**, located in the upper-right corner of the page, provides controls for changing how role information is displayed.
 
 ### Cards View
 
-The **Cards view** displays each role as an
- individual card.
+The **Cards view** displays each role as an individual card.
 
-Use this view when you want to review the permissions and access
- details of roles individually.
-
-![Roles & Permissions Cards View](/images/portal/roles-permissions/roles-permissions-2.webp)
+Use this view when you want to review the permissions and access details of roles individually.
 
 ### Matrix View
 
-The **Matrix view** presents role permissions in a
- structured matrix, making it easier to compare access across
- multiple roles.
-
-![Roles & Permissions Matrix View](/images/portal/roles-permissions/roles-permissions-3.webp)
+The **Matrix view** presents role permissions in a structured matrix, making it easier to compare access across multiple roles.
 
 Use this view when you need to:
 
-- Compare permissions between roles
-- Identify differences in access levels
-- Review permission coverage across the platform
+- Compare permissions between roles.
+- Identify differences in access levels.
+- Review permission coverage across the application.
+
+### Gap Analysis Menu
+
+The toolbar also includes a **Gap Analysis** drop-down menu.
 
 ### Phases (Roadmap) Filter
 
-The **Phases (Roadmap)** filter allows you to
- filter the displayed roles or permissions according to their
- associated implementation or roadmap phase.
+The **Phases (Roadmap)** filter allows you to filter the displayed roles or permissions according to their associated implementation or roadmap phase.
 
-Use this filter when reviewing roles and permissions based on
- their planned rollout or development phase.
-
-![Finance Officer Role Permissions Detail](/images/portal/roles-permissions/roles-permissions-4.webp)
+Use this filter when reviewing roles and permissions based on their planned rollout or development phase.
 
 ## Understanding Role Permissions
 
@@ -179,17 +156,22 @@ A role's access is determined by the combination of its:
 
 For example:
 
-A Finance Officer may have **Full Access** to finance-related screens, **Read/Update** permissions for financial records, and permission to perform specific finance-related workflow actions.
+In the sample project, the Electrician / Maintenance Technician role has full access to alert and ticket screens, read-only access to trends, permission to read breaker data, and access to the lockout and ticket workflows. Special permissions limit the role to assigned sites.
 
-This layered permission model helps maintain appropriate **security, access control, and separation of responsibilities across the platform.**
+This layered permission model helps maintain appropriate **security, access control, and separation of responsibilities across an application.**
 
-<Callout type="tip" title="Best Practice">
-When reviewing or configuring roles and permissions:
+## Best Practices
 
-- Grant users only the access required for their responsibilities.
+When defining or reviewing roles and permissions:
+
+- Define roles according to the application's business requirements and user responsibilities.
+- Grant users only the access required to perform their assigned responsibilities.
 - Use **Read-Only** access when users only need to view information.
-- Review **Create, Update, and Delete** permissions carefully, as these allow users to modify platform data.
+- Review **Create, Update, and Delete** permissions carefully, as these allow users to modify application data.
 - Verify workflow permissions to ensure users can only perform authorized business actions.
 - Use **Matrix View** when comparing permissions across multiple roles.
 - Use the **Phases (Roadmap)** filter when reviewing permissions by implementation phase.
+
+<Callout type="note" title="Note">
+The roles and permissions shown are illustrative sample project data. Actual roles, access levels and permissions vary by project and application requirements.
 </Callout>
