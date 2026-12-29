@@ -460,8 +460,7 @@ export const headerNav: NavItem[] = [
 
 export const footerNav = {
   brand: {
-    description:
-      "Turn a codebase into a shared, reviewable system map in minutes—then keep every change aligned with business intent.",
+    description: "Design it right before you build it.",
     socials: [
       {
         name: "YouTube",
@@ -475,6 +474,31 @@ export const footerNav = {
       },
     ],
   },
+  // Same as the main site footer; app store links match FooterAppBadges there.
+  installApp: "Or install the app",
+  apps: [
+    {
+      key: "microsoft",
+      href: "https://apps.microsoft.com/detail/9nj1lbpvwn49?hl=en-US&gl=US&ocid=pdpshare",
+      small: "Get it from",
+      name: "Microsoft Store",
+    },
+    {
+      key: "google",
+      href: "https://play.google.com/store/apps/details?id=com.think4ever.t4e",
+      small: "Get it on",
+      name: "Google Play",
+    },
+    {
+      key: "apple",
+      href: "https://apps.apple.com/us/app/think4ever/id6817708158",
+      small: "Download on the",
+      name: "App Store",
+    },
+  ],
+  copyright: "© 2026 Think4Ever™",
+  trademark:
+    "Lovable and Emergent are trademarks of their respective owners. Think4Ever is not affiliated with, endorsed by or sponsored by them.",
   groups: [
     {
       title: "Product",
@@ -488,7 +512,13 @@ export const footerNav = {
           title: "Design → Code",
           href: "https://think4ever.com/design-to-code/",
         },
+        {
+          title: "Production Hardening",
+          href: "https://think4ever.com/docs/production_hardening/",
+        },
+        { title: "Marketplace", href: "https://think4ever.com/marketplaces/" },
         { title: "Integrations", href: "https://think4ever.com/integrations/" },
+        { title: "Apps", href: "https://think4ever.com/apps/" },
         { title: "Pricing", href: "https://think4ever.com/price/" },
       ],
     },
@@ -497,25 +527,24 @@ export const footerNav = {
       links: [
         { title: "Resource Library", href: "https://think4ever.com/resources/" },
         { title: "Customer stories", href: "https://think4ever.com/customers/" },
+        { title: "Showcase", href: "https://think4ever.com/showcase/" },
         { title: "Blog", href: "https://think4ever.com/blog/" },
+        { title: "What's new", href: "https://think4ever.com/whats-new/" },
         { title: "FAQ", href: "https://think4ever.com/faq/" },
         {
           title: "Put the Blueprint to Work",
           href: "https://think4ever.com/tutorials/design-artifacts-guide/",
         },
-        { title: "Security & Trust", href: "https://think4ever.com/security/" },
+        { title: "Trust & Security", href: "https://think4ever.com/security/" },
       ],
     },
     {
       title: "Legal & Privacy",
       links: [
-        { title: "Contact Us", href: "https://think4ever.com/contact-us/" },
+        { title: "Contact", href: "https://think4ever.com/contact-us/" },
+        { title: "Privacy", href: "https://think4ever.com/privacy-policy/" },
         {
-          title: "Privacy Policy",
-          href: "https://think4ever.com/privacy-policy/",
-        },
-        {
-          title: "Terms & Conditions",
+          title: "Terms",
           href: "https://think4ever.com/terms-and-conditions/",
         },
       ],

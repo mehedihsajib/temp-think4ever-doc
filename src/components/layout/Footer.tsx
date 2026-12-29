@@ -3,6 +3,35 @@ import Link from "next/link";
 import { footerNav } from "@/config/navigation";
 import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 
+// Store icons copied from the main site (StoreButtons.jsx).
+function StoreIcon({ store }: { store: string }) {
+  if (store === "microsoft") {
+    return (
+      <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1" y="1" width="10.5" height="10.5" fill="#f25022" />
+        <rect x="12.5" y="1" width="10.5" height="10.5" fill="#7fba00" />
+        <rect x="1" y="12.5" width="10.5" height="10.5" fill="#00a4ef" />
+        <rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#ffb900" />
+      </svg>
+    );
+  }
+  if (store === "google") {
+    return (
+      <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 26" aria-hidden="true">
+        <path d="M1.2.6 13.4 12.8 1.2 25c-.4-.3-.7-.8-.7-1.4V2c0-.6.3-1.1.7-1.4Z" fill="#00d2ff" />
+        <path d="m17.5 8.7-4.1 4.1 4.1 4.1 4.6-2.6c1.3-.8 1.3-2.2 0-3l-4.6-2.6Z" fill="#ffd400" />
+        <path d="M13.4 12.8 1.2 25c.5.4 1.2.4 1.9 0l14.4-8.1-4.1-4.1Z" fill="#ff3a44" />
+        <path d="M13.4 12.8 17.5 8.7 3.1.6C2.4.2 1.7.2 1.2.6l12.2 12.2Z" fill="#00f076" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.78 1.3 10.33.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.82 1.4-.03 2.28-1.27 3.14-2.52.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.75-4.14ZM13.8 5c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.45Z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-slate-50 dark:bg-[#090A0B] border-t border-slate-200 dark:border-neutral-800 pt-16 pb-8 font-sans transition-colors duration-200">
@@ -59,6 +88,35 @@ export function Footer() {
                 </Link>
               ))}
             </div>
+
+            {/* App store badges (same as the main site footer) */}
+            <div className="mt-2 w-full">
+              <p className="mb-3 text-xs font-semibold text-slate-600 dark:text-neutral-400">
+                {footerNav.installApp}
+              </p>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                {footerNav.apps.map((app) => (
+                  <li key={app.key} className="m-0 p-0">
+                    <a
+                      href={app.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-[#093CAD] pe-3.5 ps-3 text-white transition-colors hover:bg-[#0B4BD6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]"
+                    >
+                      <StoreIcon store={app.key} />
+                      <span className="text-start leading-tight">
+                        <small className="block text-[9px] font-medium uppercase tracking-wide text-white/70">
+                          {app.small}
+                        </small>
+                        <b className="block whitespace-nowrap text-[13px] font-bold">
+                          {app.name}
+                        </b>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Links Grid */}
@@ -87,10 +145,11 @@ export function Footer() {
 
         {/* Bottom Footer */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-slate-200 dark:border-white/[0.08] pt-8 md:flex-row">
-          <p className="text-xs font-medium text-slate-500 dark:text-neutral-500 m-0">
-            © 2026 Think4Ever Global Inc. All Rights Reserved.
-          </p>
-          <div className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] px-4 py-2">
+          <div className="text-xs text-slate-500 dark:text-neutral-500 max-md:text-center">
+            <p className="m-0 font-medium">{footerNav.copyright}</p>
+            <p className="m-0 mt-1">{footerNav.trademark}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-2 rounded-full border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] px-4 py-2">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-blue dark:bg-blue-400 animate-pulse" />
             <span className="text-xs font-semibold text-slate-600 dark:text-neutral-300">
               Think4Ever Global Inc.
