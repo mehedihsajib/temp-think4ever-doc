@@ -212,9 +212,11 @@
   }
 }
 
-/* Long links on Think API and Ecosystem Integration wrap on phones (QA M18) */
+/* Long addresses on Think API, Ecosystem Integration and MCP Overview wrap on
+   phones (QA M18, L21) */
 .prose:has(h1#think-api) a,
-.prose:has(h1#third-party-ecosystem-integration) a {
+.prose:has(h1#third-party-ecosystem-integration) a,
+.prose:has(h1#overview) em {
   overflow-wrap: anywhere;
 }
 

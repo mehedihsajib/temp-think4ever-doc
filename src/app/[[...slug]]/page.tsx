@@ -21,6 +21,18 @@ function textContent(node: any): string {
   return "";
 }
 
+// Gives each heading on a page a unique id. The first heading keeps the plain
+// slug; repeats get -2, -3, ... (like GitHub), so links to a repeated heading
+// open the right one (QA L26). One allocator per page render.
+function makeIdAllocator() {
+  const seen = new Map<string, number>();
+  return (base: string): string => {
+    const count = seen.get(base) ?? 0;
+    seen.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count + 1}`;
+  };
+}
+
 function slugify(text: string): string {
   return text
     .toLowerCase()
@@ -50,9 +62,12 @@ function DocImageWithSize(props: any) {
   );
 }
 
-const components = {
+// Built per page so each page numbers its own repeated heading ids.
+function makeComponents() {
+  const uniqueId = makeIdAllocator();
+  return {
   h1: ({ children, ...props }: any) => {
-    const id = slugify(textContent(children));
+    const id = uniqueId(slugify(textContent(children)));
     return (
       <h1 id={id} className="scroll-mt-24" {...props}>
         {children}
@@ -60,7 +75,7 @@ const components = {
     );
   },
   h2: ({ children, ...props }: any) => {
-    const id = slugify(textContent(children));
+    const id = uniqueId(slugify(textContent(children)));
     return (
       <h2 id={id} className="scroll-mt-24" {...props}>
         {children}
@@ -68,7 +83,7 @@ const components = {
     );
   },
   h3: ({ children, ...props }: any) => {
-    const id = slugify(textContent(children));
+    const id = uniqueId(slugify(textContent(children)));
     return (
       <h3 id={id} className="scroll-mt-24" {...props}>
         {children}
@@ -83,7 +98,7 @@ const components = {
     const isH3 = String(level) === "3";
     const Tag = isH3 ? "h3" : "h2";
     const look = isH3 ? "hl-as-h4" : "hl-as-h3";
-    const id = slugify(textContent(children));
+    const id = uniqueId(slugify(textContent(children)));
     return (
       <Tag id={id} className={`scroll-mt-24 ${look}`}>
         {children}
@@ -197,7 +212,8 @@ const components = {
       </blockquote>
     );
   },
-};
+  };
+}
 
 import { OnThisPage, HeadingItem } from "@/components/layout/OnThisPage";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
@@ -252,20 +268,30 @@ export default async function DocsPage({ params }: DocsPageProps) {
 
   const source = fs.readFileSync(filePath, "utf-8");
 
-  // Extract top-level headings directly from MDX source for SSR table of contents
-  const headingLines = source.match(/^##\s+(.*)$/gm) || [];
-  const headings: HeadingItem[] = headingLines.map((line) => {
-    const rawTitle = line
-      .replace(/^##\s+/, "")
+  // Extract top-level (##) headings from the MDX source for the SSR table of
+  // contents. Ids are numbered exactly like the heading components do, so every
+  // h1-h3 and <SubHeading> is counted in order (code blocks are skipped).
+  const headings: HeadingItem[] = [];
+  const tocId = makeIdAllocator();
+  let inCode = false;
+  for (const line of source.split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) continue;
+    const md = line.match(/^(#{1,3})\s+(.*)$/);
+    const sub = line.match(/<SubHeading\b[^>]*>(.*?)<\/SubHeading>/);
+    if (!md && !sub) continue;
+    const rawTitle = (md ? md[2] : sub![1])
+      .replace(/&amp;/g, "&")
       .replace(/[*_`]/g, "")
       .trim();
-    const id = slugify(rawTitle);
-    return {
-      id,
-      title: rawTitle,
-      level: 2,
-    };
-  });
+    const id = tocId(slugify(rawTitle));
+    if (md && md[1] === "##") {
+      headings.push({ id, title: rawTitle, level: 2 });
+    }
+  }
 
   const currentPath = `/${slug.join("/")}`;
   const meta = pageMetaFor(slug);
@@ -292,7 +318,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
         <div data-pagefind-body={searchable ? "" : undefined}>
           <MDXRemote
             source={source}
-            components={components}
+            components={makeComponents()}
             options={{
               mdxOptions: {
                 remarkPlugins: [remarkGfm],
