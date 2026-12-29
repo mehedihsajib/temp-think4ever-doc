@@ -7,6 +7,7 @@
 @import "./requirements-gap-analysis.css";
 @import "./screen-look-check.css";
 @import "./heading-levels.css";
+@import "./mcp-tools-test.css";
 
 /* Typography Plugin */
 @plugin "@tailwindcss/typography";

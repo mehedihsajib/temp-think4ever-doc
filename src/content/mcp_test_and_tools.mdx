@@ -1,70 +1,160 @@
+<div className="mtt-page">
+
 # MCP Tools & Test
 
-This section details how to verify, inspect, and interact directly with the available Model
- Context Protocol (MCP)
- endpoints on the platform. The Tools & Test dashboard serves as an interactive sandbox to
- test tool discovery and
- execute raw queries outside of an IDE or CLI client.
+This section explains how to discover, verify, and interact with the available Model Context Protocol (MCP) tools in Think4Ever. The MCP Tools & Test dashboard provides an interactive environment for testing tool availability, inspecting supported capabilities, and executing requests directly against the MCP endpoint.
 
-![MCP Tools & Test](/images/mcp/mcp-test-and-tools.png)
+![MCP Tools & Test](/images/mcp/mcp-test-and-tools.webp)
 
-<SubHeading>Live Endpoint Testing</SubHeading>
+## Live Endpoint Testing
 
-Before integrating your AI clients, you can run a direct diagnostic test on the live MCP
- endpoint using your generated
- token.
+Before connecting an AI client, you can verify that the MCP endpoint is accessible and responding correctly.
 
-- Navigate to the MCP — Tools & Test dashboard as shown in the image above.
-- Ensure you have generated a token using the blue Create token button in the top right.
-- Click the List MCP tools button under the Live test panel to execute an in-browser
- request to the server and ensure the
- endpoint resolves successfully.
+<div className="mtt-steps">
+  <div className="mtt-step"><span className="mtt-step-num">1</span><span className="mtt-step-text">Navigate to <strong>MCP &amp; Tools → Tools &amp; Test</strong> in your project.</span></div>
+  <div className="mtt-step"><span className="mtt-step-num">2</span><span className="mtt-step-text">Generate an access token using the <strong>Create token</strong> button.</span></div>
+  <div className="mtt-step"><span className="mtt-step-num">3</span><span className="mtt-step-text">Click <strong>List MCP tools</strong> under the <strong>Live Test</strong> section.</span></div>
+  <div className="mtt-step"><span className="mtt-step-num">4</span><span className="mtt-step-text">Verify that the available MCP tools are returned successfully.</span></div>
+</div>
 
-### What the Tools Can Do
+<Callout type="note" title="">
+The generated access token is required to authenticate MCP requests. Use the same token when configuring your external AI client.
+</Callout>
 
-The platform exposes a broad set of tools that directly mirror REST capabilities. All
- connected AI clients obey your
- active token scopes and project limits. These tools are split across several functional
- categories:
+## Available MCP Tools
+
+MCP tools provide access to Think4Ever project capabilities. These tools mirror the platform's REST capabilities and follow the same token scopes and project-level restrictions.
+
+<div className="mtt-group">
 
 ### Project & Concept Management
 
-- list_projects, get_project, create_project, update_project
-- list_concepts, get_concept, create_concept, get_active_concept,
- get_concept_stats, get_concept_flow, list_concept_blocks, get_concept_block,
- add_concept_block, update_concept_block,
- delete_concept_block
-- list_tech_stack, set_tech_stack, list_technology_options
-- list_concept_changes, get_concept_change
+<span className="mtt-group-text">Manage projects, concepts, technology stacks, and concept-related information.</span>
 
-### Design, Requirements & Rules
+<div className="mtt-tools">
+  <div className="mtt-tool"><span className="mtt-code">list_projects</span><span className="mtt-tool-desc">Retrieve available projects.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_project</span><span className="mtt-tool-desc">Retrieve project details.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">create_project</span><span className="mtt-tool-desc">Create a new project.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">update_project</span><span className="mtt-tool-desc">Update an existing project.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">list_concepts</span><span className="mtt-tool-desc">Retrieve project concepts.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_concept</span><span className="mtt-tool-desc">Retrieve concept details.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">create_concept</span><span className="mtt-tool-desc">Create a concept.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_active_concept</span><span className="mtt-tool-desc">Retrieve the currently active concept.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_concept_stats</span><span className="mtt-tool-desc">Retrieve concept statistics.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_concept_flow</span><span className="mtt-tool-desc">Retrieve the concept flow.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">list_concept_blocks</span><span className="mtt-tool-desc">Retrieve concept blocks.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_concept_block</span><span className="mtt-tool-desc">Retrieve a specific concept block.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">add_concept_block</span><span className="mtt-tool-desc">Add a concept block.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">update_concept_block</span><span className="mtt-tool-desc">Update a concept block.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">delete_concept_block</span><span className="mtt-tool-desc">Delete a concept block.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_tech_stack</span><span className="mtt-tool-desc">Retrieve the technology stack configured for the project.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">set_tech_stack</span><span className="mtt-tool-desc">Set or update the project’s technology stack.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">list_technology_options</span><span className="mtt-tool-desc">Retrieve available technology options.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">list_concept_changes</span><span className="mtt-tool-desc">Retrieve concept change records.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_concept_change</span><span className="mtt-tool-desc">Retrieve details of a specific concept change.</span></div>
+</div>
 
-- list_ui_designs, get_ui_design, update_ui_design
-- list_code_summaries, get_code_summary, get_summary_job, rebuild_summaries
-- list_technical_requirements, get_technical_requirement, create_technical_requirement,
- update_technical_requirement,
- delete_technical_requirement
-- update_technical_requirement_content
+</div>
+
+<div className="mtt-group">
+
+### Design, Requirements & Code Summaries
+
+<span className="mtt-group-text">Access UI designs, technical requirements, and generated summaries.</span>
+
+<div className="mtt-tools">
+  <div className="mtt-tool"><span className="mtt-code">list_ui_designs</span><span className="mtt-tool-desc">Retrieve available UI designs.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_ui_design</span><span className="mtt-tool-desc">Retrieve a specific UI design.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">update_ui_design</span><span className="mtt-tool-desc">Update an existing UI design.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">list_code_summaries</span><span className="mtt-tool-desc">Retrieve available code summaries.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_code_summary</span><span className="mtt-tool-desc">Retrieve a specific code summary.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_summary_job</span><span className="mtt-tool-desc">Retrieve summary job information.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">rebuild_summaries</span><span className="mtt-tool-desc">Trigger the rebuilding of code summaries.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">list_node_summaries</span><span className="mtt-tool-desc">Retrieve the available node summaries.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_node_summary</span><span className="mtt-tool-desc">Retrieve details of a specific node summary.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">list_technical_requirements</span><span className="mtt-tool-desc">Retrieve technical requirements.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">get_technical_requirement</span><span className="mtt-tool-desc">Retrieve a specific technical requirement.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">create_technical_requirement</span><span className="mtt-tool-desc">Create a technical requirement.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">update_technical_requirement</span><span className="mtt-tool-desc">Update a technical requirement.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">delete_technical_requirement</span><span className="mtt-tool-desc">Delete a technical requirement.</span></div>
+  <div className="mtt-tool"><span className="mtt-code">update_technical_requirement_content</span><span className="mtt-tool-desc">Update the content of a technical requirement.</span></div>
+</div>
+
+</div>
+
+<div className="mtt-group">
 
 ### Tasks, Issues & Agents
 
-- list_tasks, get_task, create_task, submit_task, set_task_status
-- list_agent_types, list_models, list_folders, submit_agent_run
-- list_issues, get_issue, create_issue, update_issue, delete_issue, list_issue_comments,
- add_issue_comment
-- list_issue_trackers, list_issue_statuses, list_issue_priorities, list_issue_categories
+<span className="mtt-group-text">Manage project tasks, issues, agents, and related configurations.</span>
+
+<div className="mtt-chips">
+  <span className="mtt-code">list_tasks</span>
+  <span className="mtt-code">get_task</span>
+  <span className="mtt-code">create_task</span>
+  <span className="mtt-code">submit_task</span>
+  <span className="mtt-code">set_task_status</span>
+  <span className="mtt-code">list_agent_types</span>
+  <span className="mtt-code">list_models</span>
+  <span className="mtt-code">list_folders</span>
+  <span className="mtt-code">submit_agent_run</span>
+  <span className="mtt-code">list_issues</span>
+  <span className="mtt-code">get_issue</span>
+  <span className="mtt-code">create_issue</span>
+  <span className="mtt-code">update_issue</span>
+  <span className="mtt-code">delete_issue</span>
+  <span className="mtt-code">list_issue_comments</span>
+  <span className="mtt-code">add_issue_comment</span>
+  <span className="mtt-code">list_issue_trackers</span>
+  <span className="mtt-code">list_issue_statuses</span>
+  <span className="mtt-code">list_issue_priorities</span>
+  <span className="mtt-code">list_issue_categories</span>
+</div>
+
+</div>
+
+<div className="mtt-group">
 
 ### Workspace File Operations & Logs
 
-- list_folder_files, get_developer_logs, get_database_logs, get_project_action_history,
- get_file_tree
-- read_file, write_file, delete_file, search_files, search_in_files, replace_in_file
+<span className="mtt-group-text">Access project files, manage file contents, and retrieve workspace logs.</span>
 
-### Raw JSON-RPC
+<div className="mtt-chips">
+  <span className="mtt-code">list_folder_files</span>
+  <span className="mtt-code">get_developer_logs</span>
+  <span className="mtt-code">get_database_logs</span>
+  <span className="mtt-code">get_project_action_history</span>
+  <span className="mtt-code">get_file_tree</span>
+  <span className="mtt-code">read_file</span>
+  <span className="mtt-code">write_file</span>
+  <span className="mtt-code">delete_file</span>
+  <span className="mtt-code">search_files</span>
+  <span className="mtt-code">search_in_files</span>
+  <span className="mtt-code">replace_in_file</span>
+</div>
+
+</div>
+
+## Raw JSON-RPC Request
+
+You can also interact directly with the MCP endpoint using a JSON-RPC request. Example using cURL:
 
 ```bash
-curl -X POST https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp \
-  -H "Authorization: Bearer tf_YOUR_TOKEN" \
+curl -X POST https://YOUR_PROJECT_DOMAIN/mcp \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
+
+Replace `YOUR_PROJECT_DOMAIN` with your project's MCP endpoint and `YOUR_ACCESS_TOKEN` with your generated access token.
+
+The `tools/list` method returns the available MCP tools and their definitions, including their supported input parameters.
+
+## Important Notes
+
+- MCP tools require a valid access token.
+- Available tools are subject to token permissions and project-level limits.
+- The available tool definitions should be checked against the live MCP endpoint.
+- Tool names and input parameters must match the actual MCP implementation.
+
+</div>
