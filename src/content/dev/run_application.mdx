@@ -1,10 +1,69 @@
 # Run the Application
 
-You can give a prompt to run the application. The platform starts
- the services and deploys the application. Then it comes back with
- a series of prompts asking the customer for the next command to
- execute.
+Start your app from inside Think4Ever, then open it in your browser. You can use the **Run** button in the top bar or the “What’s next?” guide.
 
-![Run Application](/images/dev-doc/23-run-application-1.png)
+## Before you start
 
-![Run Application](/images/dev-doc/24-run-application-2.png)
+Your app needs to be built. In the examples, the chat shows **Build finished**, and the guide shows **Develop the app** as complete.
+
+## Option 1: Use the Run button
+
+1. Open your project.
+2. Click **Run** in the top bar.
+3. Choose the service in the list, such as **app**.
+4. If the app is not running, start it. When the dot is **green**, the service is running.
+5. Click **Open** to view your app in the browser.
+
+<DocImage src="/images/dev-doc/run-application-run-menu.webp" alt="The Run menu for a running service" intrinsicWidth={1833} intrinsicHeight={669} className="[&_img]:my-0" />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The Run menu for a running service</span>
+
+| Control | What it does |
+| :--- | :--- |
+| **Status dot** | Green shows that the service is running. |
+| **Service list** | Selects which service to control. |
+| **Stop** (square) | Stops the selected service. |
+| **Restart** (arrows) | Restarts the selected service. |
+| **Open** (globe) | Opens the running app. |
+| **Public** | Opens the public access option for sharing your app. |
+
+## Option 2: Use the What’s next guide
+
+1. Open the **What’s next?** box at the lower right of your project.
+2. Select **Run the app**.
+
+When the app has been built but is not running, the guide reads **The app is built but not running — start it.**
+
+<DocImage src="/images/dev-doc/run-application-guide-start.webp" alt="Run the app before the app is started" intrinsicWidth={728} intrinsicHeight={755} maxWidth="420px" className="mx-auto [&_img]:my-0" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Run the app before the app is started</span>
+
+Once the app is running, the step has a green check mark and reads **The app is running.**
+
+<DocImage src="/images/dev-doc/run-application-guide-running.webp" alt="Run the app after the app is running" intrinsicWidth={642} intrinsicHeight={728} maxWidth="370px" className="mx-auto [&_img]:my-0" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Run the app after the app is running</span>
+
+<DocImage src="/images/dev-doc/run-application-project.webp" alt="The Run button and the What’s next guide in a project" intrinsicWidth={2000} intrinsicHeight={985} className="[&_img]:my-0" />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The Run button and the What’s next guide in a project</span>
+
+## Check that it works
+
+- **Confirm the status:** Look for the green dot on **Run**.
+- **Open the app:** Click **Open**, then try your main pages and actions.
+- **After making changes:** Click **Restart**, wait for the green dot and test again.
+
+## If the app does not open
+
+- **Check the status:** Make sure the service is running, and try **Restart**.
+- **Read the logs:** Open **Tools → Terminal → Services** and look for the first error.
+- **Ask Think:** Describe what happens in the chat, for example “The app is not opening.”
+
+## Run with a prompt
+
+You can also ask in the chat, for example **“Run the application.”** The platform starts the services, deploys the app and suggests what to do next.
+
+<Callout type="warning" title="Sharing your app publicly">
+If public access is enabled, anyone with the public link may be able to open your app. Check what it contains before you share the link.
+</Callout>
