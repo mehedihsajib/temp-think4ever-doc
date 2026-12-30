@@ -1,24 +1,38 @@
 # Settings
 
-The Settings dashboard allows you to manage your personal profile attributes, view global system environment configurations, and audit your core account tier capacity restrictions.
+The Settings dashboard lets you manage your profile, view environment details and check the limits of your plan.
 
-![Settings](/images/portal/settings-overview.webp)
+<DocImage src="/images/portal/settings-overview.webp" alt="Settings card: Email, Timezone, Locale and Region, with Plan, Max Projects, Users and Price per credit" intrinsicWidth={1640} intrinsicHeight={552} className="[&_img]:my-0" />
 
 ## Profile Information Module
 
-This card displays your active identity details and localized server environment variables:
+This card displays your identity details and environment settings:
 
-- **Email:** The primary registered email address utilized for system access, critical billing alerts, and infrastructure alerts (e.g., alex@example.com).
-- **Name:** Your custom profile display name (defaults to an empty state — if not manually configured). populates with an interactive table tracking ticket IDs, categories, dates created, and live resolution statuses.
-- **Company:** The name of your corporate workspace or enterprise group (defaults to an empty state — if unconfigured).
-- **Phone:** Optional contact number for account communications or voice security verifications.
-- **Timezone:** The standardized baseline time zone used to synchronize your dashboard charts and usage logs (e.g., UTC).
-- **Locale:** The preferred default interface language setting for your user profile text (e.g., en for English).
-- **Region:** The backend geographic data center cluster hosting your active development server pipelines (e.g., ca-central-1).
+- **Email:** Your primary address for access, billing alerts and infrastructure alerts.
+- **Name:** Your display name. Empty until you set it.
+- **Company:** Your company or workspace name. Empty until you set it.
+- **Phone:** Optional number for account communications or voice verification.
+- **Timezone:** The time zone for dashboard charts and usage logs, such as UTC.
+- **Locale:** Your preferred interface language, such as en for English.
+- **Region:** The data center region hosting your development server.
 
 ## Plan Limits Module
 
-This card outlines the maximum execution ceilings dictated by your active subscription tier:
+This card shows the limits of your plan. Project limits are fixed, and every project in your workspace counts, whoever created it.
 
-- **Max Projects:** The hard threshold limit of separate, concurrent workspaces or active development branches allowed on your account (e.g., 5). If you hit this limit, you must delete an idle project or upgrade your tier before initializing a new build.
-- **Monthly Tokens:** The maximum allotment of processing credits included per calendar billing cycle (e.g., 5.0M tokens). Keep an eye on this baseline alongside your Usage & Analytics matrix to plan manual top-ups or tier modifications accordingly.
+| Limit | Think Free | Think New | Think Big | Think Blue |
+| :--- | :--- | :--- | :--- | :--- |
+| Max Projects | 1 | 10 | 25 | Custom |
+| Users | 1 | 1 (Administrator) | up to 25 (including Administrator) | Custom |
+| Credits | 500, one time | Bought in packs | Bought in packs, shared | Custom |
+
+<DocImage src="/images/portal/settings-plan-limits.webp" alt="Plan Limits card: Max Projects 10 (Think New), Users 1, Project Fee 90 credits a month each" intrinsicWidth={1640} intrinsicHeight={377} className="[&_img]:my-0" />
+
+## When You Reach Your Project Limit
+
+- **Delete a project:** It is archived for 6 months and no longer charged.
+- **Upgrade your plan:** Move from Think New to Think Big for up to 25 projects, or contact sales about Think Blue.
+
+<Callout type="important" title="Important">
+Think Free, Think New and Think Big have **no monthly subscription.** **Think New** and **Think Big** projects use *90 credits* per month each, while AI work consumes credits based on usage. Purchased credits roll over from month to month. **Think Blue** has custom pricing and subscription terms. See [Billing](/docs/portal/billing/) for your current credit balance.
+</Callout>
