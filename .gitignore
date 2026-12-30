@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# page dates from git history (scripts/page-dates.mjs)
+/src/generated/
+
 # production
 /build
 

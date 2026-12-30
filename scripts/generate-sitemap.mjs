@@ -7,13 +7,12 @@
 // and anything whose canonical points elsewhere (/docs/ itself -> /introduction/,
 // 404 pages, redirects).
 //
-// <lastmod>: the date of the last git commit that changed the page's own
-// source files (its .mdx file, plus images only that page uses). Commits that
-// touch most pages at once are skipped; see MASS_CHANGE_SHARE below.
+// <lastmod>: the page's "modified" date from src/generated/page-dates.json,
+// written by scripts/page-dates.mjs (see there). The page JSON-LD uses the
+// same file for dateModified, so the two always agree.
 //
-// No dependencies: Node built-ins and the git command line only.
+// No dependencies: Node built-ins only.
 
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -22,24 +21,9 @@ const OUT_DIR = path.join(ROOT, "out");
 const CONTENT_DIR = "src/content";
 const SITE = "https://think4ever.com/docs";
 
-// A commit that changes more than this share of all sitemap pages is a
-// site-wide edit (menu, header, footer, shared include, mass reformat), not a
-// content change, so it does not count as a page's last change.
-// 0.25 = more than a quarter of the pages (about 20 of 83). In this repo the
-// mechanical sweeps (initial page import, .png -> .webp image links, heading
-// markup) each touched 24-32 pages, while the largest real content edit (a
-// spelling pass) touched 18. "More than half" would miss every sweep.
-const MASS_CHANGE_SHARE = 0.25;
-
-// Pages that are not built from src/content/*.mdx: their own source files.
-// Shared layout files do not belong here.
-const EXTRA_SOURCES = {
-  "onboarding/": ["src/app/onboarding", "src/components/onboarding"],
-};
-
-function git(args) {
-  return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-}
+// Pages that are not built from src/content/*.mdx (their source files are
+// listed in EXTRA_SOURCES in scripts/page-dates.mjs).
+const EXTRA_SOURCES = ["onboarding/"];
 
 function fail(message) {
   console.error(`sitemap: ${message}`);
@@ -73,19 +57,13 @@ function pageInfo(relPath) {
   return { canonical, noindex, redirect, listed };
 }
 
-function sourcesFor(relPath) {
-  if (EXTRA_SOURCES[relPath]) return { main: EXTRA_SOURCES[relPath], images: [] };
+// The page's own source: an .mdx file, or one of EXTRA_SOURCES.
+function hasSource(relPath) {
+  if (EXTRA_SOURCES.includes(relPath)) return true;
   const slug = relPath.replace(/\/$/, "");
-  const candidates = [`${CONTENT_DIR}/${slug}.mdx`, `${CONTENT_DIR}/designer/${slug}.mdx`];
-  const mdx = candidates.find((file) => fs.existsSync(path.join(ROOT, file)));
-  if (!mdx) return null;
-  const text = fs.readFileSync(path.join(ROOT, mdx), "utf8");
-  const images = new Set();
-  for (const match of text.matchAll(/["(](\/images\/[^")\s#?]+)/g)) {
-    const file = `public${match[1]}`;
-    if (fs.existsSync(path.join(ROOT, file))) images.add(file);
-  }
-  return { main: [mdx], images: [...images] };
+  return [`${CONTENT_DIR}/${slug}.mdx`, `${CONTENT_DIR}/designer/${slug}.mdx`].some((file) =>
+    fs.existsSync(path.join(ROOT, file)),
+  );
 }
 
 const pages = [];
@@ -97,71 +75,22 @@ for (const relPath of builtPages(OUT_DIR).sort()) {
   if (info.canonical !== url) reason = info.canonical ? `canonical is ${info.canonical}` : "no canonical";
   else if (info.redirect) reason = "redirect";
   else if (info.noindex) reason = "noindex";
-  const sources = reason ? null : sourcesFor(relPath);
-  if (!reason && !sources) reason = "no source file found";
-  if (!reason && !EXTRA_SOURCES[relPath] && !info.listed) reason = "hidden from the sidebar";
+  if (!reason && !hasSource(relPath)) reason = "no source file found";
+  if (!reason && !EXTRA_SOURCES.includes(relPath) && !info.listed) reason = "hidden from the sidebar";
   if (reason) skipped.push(`${url} (${reason})`);
-  else pages.push({ url, relPath, ...sources });
+  else pages.push({ url, relPath });
 }
 if (pages.length === 0) fail("no pages found in out/. Run `next build` first.");
 
-// Images used by more than one page are shared, so they do not count.
-const imageUse = new Map();
-for (const page of pages) for (const img of page.images) imageUse.set(img, (imageUse.get(img) ?? 0) + 1);
-for (const page of pages) page.files = [...page.main, ...page.images.filter((img) => imageUse.get(img) === 1)];
+// ---------------------------------------------------------------- dates
 
-// ---------------------------------------------------------------- git dates
-
-try {
-  git(["rev-parse", "--git-dir"]);
-} catch {
-  fail("git history is needed for page dates, but this is not a git checkout.");
-}
-if (git(["rev-parse", "--is-shallow-repository"]).trim() === "true") {
-  fail("shallow git clone: page dates would be wrong. Fetch the full history (git fetch --unshallow).");
-}
-
-const pathspecs = [...new Set(pages.flatMap((page) => page.files))];
-const fileToPage = new Map();
-const isUnder = (file, spec) => file === spec || file.startsWith(`${spec}/`);
-function pageOf(file) {
-  if (fileToPage.has(file)) return fileToPage.get(file);
-  const page = pages.find((p) => p.files.some((spec) => isUnder(file, spec)));
-  fileToPage.set(file, page ?? null);
-  return page ?? null;
-}
-
-// Newest first. --no-renames: a renamed file counts as changed in that commit.
-const log = git(["log", "--no-renames", "--name-only", "--format=@@%H %cs", "HEAD", "--", ...pathspecs]);
-const commits = [];
-for (const block of log.split("@@").filter(Boolean)) {
-  const [head, ...files] = block.trim().split("\n");
-  const [hash, date] = head.split(" ");
-  commits.push({ hash, date, pages: new Set(files.map(pageOf).filter(Boolean)) });
-}
-
-const massLimit = pages.length * MASS_CHANGE_SHARE;
-const massCommits = commits.filter((commit) => commit.pages.size > massLimit);
-const headDate = git(["log", "-1", "--format=%cs", "HEAD"]).trim();
-
-const warnings = [];
+const datesFile = path.join(ROOT, "src/generated/page-dates.json");
+if (!fs.existsSync(datesFile)) fail("src/generated/page-dates.json is missing. Run `node scripts/page-dates.mjs` first.");
+const dates = JSON.parse(fs.readFileSync(datesFile, "utf8"));
 for (const page of pages) {
-  const touching = commits.filter((commit) => commit.pages.has(page));
-  const counted = touching.find((commit) => commit.pages.size <= massLimit);
-  if (counted) {
-    page.lastmod = counted.date;
-  } else if (touching.length) {
-    page.lastmod = touching[touching.length - 1].date;
-    warnings.push(`${page.url}: only changed in site-wide commits; using its first commit date ${page.lastmod}`);
-  } else {
-    page.lastmod = headDate;
-    warnings.push(`${page.url}: no git history (not committed yet?); using the latest commit date ${headDate}`);
-  }
-}
-
-const dirty = git(["status", "--porcelain", "--", ...pathspecs]).split("\n").filter(Boolean);
-if (dirty.length) {
-  warnings.push(`${dirty.length} page file(s) have uncommitted changes; their dates come from the last commit. Commit before deploying.`);
+  const key = page.relPath.replace(/\/$/, "");
+  if (!dates[key]) fail(`no date for ${page.url} in page-dates.json. Run \`node scripts/page-dates.mjs\` again.`);
+  page.lastmod = dates[key].modified;
 }
 
 // ---------------------------------------------------------------- write
@@ -178,6 +107,4 @@ const xml = [
 fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), xml, "utf8");
 
 console.log(`sitemap: wrote out/sitemap.xml with ${pages.length} pages.`);
-console.log(`sitemap: ignored ${massCommits.length} site-wide commit(s) (more than ${MASS_CHANGE_SHARE * 100}% of pages).`);
 if (process.env.SITEMAP_VERBOSE) for (const line of skipped) console.log(`sitemap: left out ${line}`);
-for (const line of warnings) console.warn(`sitemap: warning: ${line}`);

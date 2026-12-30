@@ -1,4 +1,28 @@
+import fs from "fs";
+import nodePath from "path";
 import { resolveBreadcrumbs, type BreadcrumbCrumb } from "@/lib/breadcrumbs";
+
+type PageDates = Record<string, { published: string; modified: string }>;
+
+/**
+ * First-published and last-changed dates per page, worked out from git history
+ * by scripts/page-dates.mjs before each build ("prebuild"). Keys are docs paths
+ * without slashes, e.g. "dev/terminal". If the file is missing (e.g. `next dev`
+ * without a build first), pages are built without dates.
+ */
+function loadPageDates(): PageDates {
+  const file = nodePath.join(process.cwd(), "src/generated/page-dates.json");
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+    if (process.env.NODE_ENV === "production") {
+      console.warn("structured-data: src/generated/page-dates.json not found; run `npm run build` (not `next build`) to add page dates.");
+    }
+    return {};
+  }
+}
+
+const PAGE_DATES = loadPageDates();
 
 const SITE_URL = "https://think4ever.com";
 const DOCS_URL = `${SITE_URL}/docs`;
@@ -39,6 +63,7 @@ interface DocsPageInfo {
  */
 export function docsPageJsonLd({ path, name, description, crumbs: customCrumbs }: DocsPageInfo) {
   const url = docsUrl(path);
+  const dates = PAGE_DATES[path.replace(/^\/+|\/+$/g, "")];
 
   const trail: { name: string; url: string }[] = [
     { name: "Think4Ever", url: `${SITE_URL}/` },
@@ -70,6 +95,7 @@ export function docsPageJsonLd({ path, name, description, crumbs: customCrumbs }
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         inLanguage: "en",
         image: OG_IMAGE_URL,
+        ...(dates && { datePublished: dates.published, dateModified: dates.modified }),
         author: ORGANIZATION,
         publisher: ORGANIZATION,
       },

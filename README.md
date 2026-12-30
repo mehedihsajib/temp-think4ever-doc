@@ -20,9 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Sitemap
+## Page dates and sitemap
 
-`npm run build` also writes `out/sitemap.xml` (served at https://think4ever.com/docs/sitemap.xml) via `scripts/generate-sitemap.mjs`. Each page's `<lastmod>` is the date of the last git commit that changed its own source file, skipping site-wide commits; build from a full (not shallow) git clone. Run `npm run sitemap` after `next build` to regenerate it alone.
+Before the build, `scripts/page-dates.mjs` works out two dates per page from git history and writes them to `src/generated/page-dates.json` (not committed):
+
+- **published**: the page's first commit, counting the old HTML page it replaced (from the redirects in `public/.htaccess`).
+- **modified**: the last commit that changed its own source file, skipping site-wide commits.
+
+They go into each page's JSON-LD (`datePublished`, `dateModified`; not shown on the page). After the build, `scripts/generate-sitemap.mjs` writes `out/sitemap.xml` (served at https://think4ever.com/docs/sitemap.xml) with `modified` as `<lastmod>`. Build with `npm run build` (not `next build` alone) from a full, not shallow, git clone. Run `npm run sitemap` after a build to regenerate the sitemap alone.
 
 ## Learn More
 
