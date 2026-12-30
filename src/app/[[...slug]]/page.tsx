@@ -334,7 +334,11 @@ export default async function DocsPage({ params }: DocsPageProps) {
 }
 
 // Pages that stay reachable by link but are kept out of search engines.
-const NOINDEX_PAGES = new Set(["ecosystem_integration", "portal/buy_more_credits"]);
+const NOINDEX_PAGES = new Set([
+  "ecosystem_integration",
+  "portal/buy_more_credits",
+  "dev/testing_application",
+]);
 
 export async function generateMetadata({
   params,

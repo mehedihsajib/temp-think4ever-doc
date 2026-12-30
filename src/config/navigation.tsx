@@ -920,11 +920,12 @@ export const devSidebarNav: SidebarGroup[] = [
         href: "/dev/run_application",
         icon: PlayCircle,
       },
-      {
-        title: "Testing the Application",
-        href: "/dev/testing_application",
-        icon: CheckCircle2,
-      },
+      // Removed at the content team's request; page is noindex (see NOINDEX_PAGES).
+      // {
+      //   title: "Testing the Application",
+      //   href: "/dev/testing_application",
+      //   icon: CheckCircle2,
+      // },
       {
         title: "Structure",
         href: "/dev/structure",
