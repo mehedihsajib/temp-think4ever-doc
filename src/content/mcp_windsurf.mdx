@@ -1,103 +1,79 @@
 # Windsurf
 
-Windsurf is an AI-powered Integrated Development Environment (IDE) created by Codeium. It is
- designed to act as an
- "AI-native" alternative to traditional editors like VS Code, built from the ground up to
- deeply integrate AI coding
- assistants into the development workflow.
+Windsurf is an AI-powered Integrated Development Environment (IDE) created by Codeium. It is designed as an “AI-native” alternative to traditional editors like VS Code, with AI coding assistants built deeply into the development workflow.
 
-Its standout feature is its AI agent, named
- **Cascade** , which can
- operate across two primary modes:
+## Windsurf Introduction
 
-- **Copilot Mode (Human-in-the-loop):** 
-Acts as an advanced autocomplete and inline coding assistant, completing lines or
- blocks of code as you type.
-- **Agent Mode (Autonomous):** 
-Can independently handle complex, multi-step, multi-file tasks. It can read across
- your codebase, plan architectural
- changes, execute edits across several files at once, handle terminal commands, and
- run tests to verify its own work.
-- **Agent Mode (Autonomous):** 
-Can independently handle complex, multi-step, multi-file tasks. It can read across
- your codebase, plan architectural
- changes, execute edits across several files at once, handle terminal commands, and
- run tests to verify its own work.
+Its standout feature is its AI agent, **Cascade**, which works in two primary modes:
 
-Windsurf natively
- supports the Model **Context Protocol (MCP)** via its configuration files,
- allowing its autonomous Cascade agent to directly read your product specifications, business
- rules, and API contracts straight from a centralized server (like
- Think4Ever) while it writes your code.
+- **Copilot Mode (Human-in-the-loop): Acts as an advanced autocomplete and inline coding assistant, completing lines or blocks of code as you type.**
+- **Agent Mode (Autonomous): Independently handles complex, multi-step, multi-file tasks. It can read across your codebase, plan architectural changes, edit several files at once, run terminal commands and run tests to verify its work.**
 
-![VS Code](/images/mcp/mcp_windsurf.webp)
+Windsurf supports the **Model Context Protocol (MCP)** through its configuration files. Cascade can read your product specifications, business rules and API contracts from a central server such as Think4Ever while it writes your code.
 
-Windsurf (Cascade) configures MCP servers using an mcp_config.json
- configuration file and natively supports remote
- servers via the serverUrl field. This enables deep, multi-file agent workflows fully
- anchored to your central product
- specifications.
+<DocImage src="/images/mcp/mcp_windsurf.webp" alt="The MCP — Windsurf page in Think4Ever" intrinsicWidth={1680} intrinsicHeight={823} />
 
-<SubHeading>Technical Integration</SubHeading>
+## Technical Integration
 
-Follow these configuration steps to register the Think4Ever MCP server within your Windsurf
- IDE environment.
+Windsurf configures MCP servers in an mcp_config.json file and supports remote servers through the **serverUrl** field.
 
-### Step 1
+## Step 1: Configure the MCP server
 
-Add to `~/.codeium/windsurf/mcp_config.json` (or via **Settings →
- Cascade → MCP servers** ):
+Set your Think4Ever access token as the **THINK4EVER_TOKEN** environment variable. Then add this to **~/.codeium/windsurf/mcp_config.json**, or open it from **Settings → Cascade → MCP servers**:
 
 ```json
 {
   "mcpServers": {
     "Think4Ever": {
       "serverUrl": "https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp",
-      "headers": { "Authorization": "Bearer tf_YOUR_TOKEN" }
+      "headers": {
+        "Authorization": "Bearer ${env:THINK4EVER_TOKEN}"
+      }
     }
   }
 }
 ```
 
-### Step 2
+<Callout type="warning" title="Security notice: protect your access token">
+**Do not commit or share an actual Think4Ever access token in your Windsurf configuration file. If you share your MCP configuration with your team:**
 
-Click **Refresh** in the Cascade MCP settings panel; the `Think4Ever` 
- tools become available to Cascade.
+1. Use **$&#123;env:THINK4EVER_TOKEN&#125;** instead of a literal access token.
+2. Each developer generates their own Think4Ever access token.
+3. Each developer sets THINK4EVER_TOKEN on their own machine.
+4. Never commit personal credentials to GitHub or other shared repositories.
 
-### Step 3
-
-In a Cascade conversation, reference `Think4Ever` explicitly the first time so it
- discovers the tools, then it will use them on its own.
-
-<Callout type="tip" title="Tip">
-Add a Windsurf rule in `.windsurf/rules` to keep your
- Cascade agent grounded during multi-file flows: “*Concept, requirements, tasks and
- issues are managed in the Think4Ever MCP server; keep them in sync with code
- changes.* ”
+**Share the configuration, not the credentials.**
 </Callout>
 
-<Callout type="warning" title="Note on Field Discrepancies">
-Field names differ slightly between clients (e.g., Windsurf uses
- `serverUrl` instead of `url` and does not require a `type` 
- declaration). However, the underlying core constants—the endpoint and the Bearer
- token—remain identical.
-</Callout>
+Windsurf must be able to see the variable when it starts. If the variable is not set, it resolves to an empty value and authentication fails.
 
-## Windsurf Cascade Use Cases & Sample Prompts
+## Step 2: Refresh MCP settings
 
-Cascade’s strength lies in its multi-step, multi-file autonomous flows. Connecting it to
- Think4Ever allows it to execute complex architectural changes while adhering strictly to
- your governed specs.
+Click **Refresh** in the Cascade MCP settings panel. The Think4Ever tools become available to Cascade.
 
-| Objective | Sample Prompt to Try |
+## Step 3: Start using Think4Ever tools
+
+In a Cascade conversation, mention **Think4Ever** explicitly the first time so Cascade discovers the tools. After that it uses them on its own.
+
+**Tip: Add a Windsurf rule in .windsurf/rules to keep Cascade grounded during multi-file work:** “Concept, requirements, tasks and issues are managed in the Think4Ever MCP server; keep them in sync with code changes.”
+
+## Note on field discrepancies
+
+Field names differ between clients. Windsurf uses **serverUrl** instead of url and does not require a type. The endpoint and Bearer token stay the same, but the syntax for environment variables can also differ.
+
+## Windsurf Cascade use cases
+
+Cascade’s strength is its multi-step, multi-file autonomous flows. Connected to Think4Ever, it can make complex architectural changes while following your governed specs.
+
+| Objective | Sample prompt to try |
 | :--- | :--- |
-| **Cascade from the Concept** | *"Read the Think4Ever concept's payments block and add the missing refund handling across the codebase, following the stored API contracts."* |
-| **Task-Scoped Cascade Runs** | *"Take Think4Ever task 54, implement it as a Cascade flow, and close it with a summary comment of what changed."* |
-| **Design-to-Code Passes** | *"Implement the 'Reports' UI design from Think4Ever end to end — the view, the route, and the API call from the stored contract."* |
-| **ERD-Aware Multi-File Changes** | *"Add the 'loyalty points' attribute the Think4Ever data model defines — migrate the schema, update the APIs per the stored contracts, and adjust the UI."* |
-| **Compliance Sweeps** | *"Check this module against the Think4Ever business rules and report each violation as a tracked issue — coverage tied to the spec, not to memory."* |
-| **Fix-and-File Loops** | *"Fix this bug; if you spot unrelated problems along the way, file Think4Ever issues for them instead of changing them."* |
-| **Role-Access Pass** | *"Walk every route in this app against the Think4Ever roleAccess definitions and add the missing permission checks."* |
-| **Drift Report** | *"Compare this repo to the Think4Ever concept and list undesigned code and unbuilt design, ranked by risk."* |
-| **Flow Coverage Before Release** | *"Verify this codebase covers every step of the Think4Ever checkout flow; file a Think4Ever issue for each missing branch."* |
-| **Spec Updates as You Ship** | *"Now that this feature is merged, update the Think4Ever concept block and requirement to describe the implemented behavior."* |
+| **Cascade from the concept** | “Read the Think4Ever concept’s payments block and add the missing refund handling across the codebase, following the stored API contracts.” |
+| **Task-scoped runs** | “Take Think4Ever task 54, implement it as a Cascade flow, and close it with a summary comment of what changed.” |
+| **Design-to-code passes** | “Implement the ‘Reports’ UI design from Think4Ever end to end: the view, the route, and the API call from the stored contract.” |
+| **ERD-aware multi-file changes** | “Add the ‘loyalty points’ attribute the Think4Ever data model defines: migrate the schema, update the APIs per the stored contracts, and adjust the UI.” |
+| **Compliance sweeps** | “Check this module against the Think4Ever business rules and report each violation as a tracked issue, with coverage tied to the spec, not to memory.” |
+| **Fix-and-file loops** | “Fix this bug; if you spot unrelated problems along the way, file Think4Ever issues for them instead of changing them.” |
+| **Role-access pass** | “Walk every route in this app against the Think4Ever roleAccess definitions and add the missing permission checks.” |
+| **Drift report** | “Compare this repo to the Think4Ever concept and list undesigned code and unbuilt design, ranked by risk.” |
+| **Flow coverage before release** | “Verify this codebase covers every step of the Think4Ever checkout flow; file a Think4Ever issue for each missing branch.” |
+| **Spec updates as you ship** | “Now that this feature is merged, update the Think4Ever concept block and requirement to describe the implemented behavior.” |
