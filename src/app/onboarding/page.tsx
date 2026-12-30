@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
+import { docsPageJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Think4Ever - Customer Onboarding",
@@ -28,6 +29,24 @@ export const metadata: Metadata = {
   },
 };
 
+// Same structured data (TechArticle + BreadcrumbList) as the MDX docs pages (QA L25).
+// It is an invisible <script>, so the page looks the same.
+const jsonLd = docsPageJsonLd({
+  path: "/onboarding",
+  name: "Customer Onboarding",
+  description: "Complete step-by-step customer onboarding guide for Think4Ever platform.",
+  // Onboarding is not in a sidebar, so the default trail would wrongly add "Think4Ever Designer".
+  crumbs: [{ label: "Customer Onboarding" }],
+});
+
 export default function OnboardingPage() {
-  return <OnboardingFlow />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+      <OnboardingFlow />
+    </>
+  );
 }

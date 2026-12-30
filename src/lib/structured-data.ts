@@ -1,4 +1,4 @@
-import { resolveBreadcrumbs } from "@/lib/breadcrumbs";
+import { resolveBreadcrumbs, type BreadcrumbCrumb } from "@/lib/breadcrumbs";
 
 const SITE_URL = "https://think4ever.com";
 const DOCS_URL = `${SITE_URL}/docs`;
@@ -27,6 +27,8 @@ interface DocsPageInfo {
   /** Page name, e.g. "Production Hardening". */
   name: string;
   description: string;
+  /** Use this trail instead of the sidebar one (for pages outside the sidebars). */
+  crumbs?: BreadcrumbCrumb[];
 }
 
 /**
@@ -35,13 +37,13 @@ interface DocsPageInfo {
  * (sidebar group names) are left out, because every level except the last
  * must link to a page.
  */
-export function docsPageJsonLd({ path, name, description }: DocsPageInfo) {
+export function docsPageJsonLd({ path, name, description, crumbs: customCrumbs }: DocsPageInfo) {
   const url = docsUrl(path);
 
   const trail: { name: string; url: string }[] = [
     { name: "Think4Ever", url: `${SITE_URL}/` },
   ];
-  const crumbs = resolveBreadcrumbs(path);
+  const crumbs = customCrumbs ?? resolveBreadcrumbs(path);
   crumbs.forEach((crumb, index) => {
     const isLast = index === crumbs.length - 1;
     if (isLast) {
