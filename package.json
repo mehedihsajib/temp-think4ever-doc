@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node -e \"require('fs').rmSync('out/pagefind',{recursive:true,force:true})\" && pagefind --site out --output-subdir pagefind",
+    "postbuild": "node -e \"require('fs').rmSync('out/pagefind',{recursive:true,force:true})\" && pagefind --site out --output-subdir pagefind && node scripts/generate-sitemap.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs",
     "search:dev": "pagefind --site out --output-path public/pagefind",
     "start": "next start",
     "lint": "eslint"

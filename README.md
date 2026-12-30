@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Sitemap
+
+`npm run build` also writes `out/sitemap.xml` (served at https://think4ever.com/docs/sitemap.xml) via `scripts/generate-sitemap.mjs`. Each page's `<lastmod>` is the date of the last git commit that changed its own source file, skipping site-wide commits; build from a full (not shallow) git clone. Run `npm run sitemap` after `next build` to regenerate it alone.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
