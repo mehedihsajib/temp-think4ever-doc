@@ -1,10 +1,106 @@
 # Terminal
 
-By clicking on Terminal button you can open the integrated
- terminal to run shell commands. This terminal is particularly
- useful for running Think4Ever specific CLI commands.
+The Terminal lets you run shell commands for your project and manage the services that keep your app running, all inside Think4Ever.
 
-You will be using this terminal to run command like start server,
- stop server, reset cache etc.
+## Open the Terminal
 
-![Terminal Tab](/images/dev-doc/17-termnial.png)
+1. Open your project.
+2. In the top bar, open the **Tools** menu.
+3. Select **Terminal**.
+
+<DocImage src="/images/dev-doc/terminal-tools-menu.webp" alt="Terminal in the Tools menu" intrinsicWidth={1511} intrinsicHeight={869} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">Terminal in the Tools menu</span>
+
+The Terminal has two tabs: **Commands** for running commands and **Services** for controlling your app.
+
+## Run a command
+
+1. Open the **Commands** tab.
+2. Type a command in **Type a command…**.
+3. Click the **Run** button (▶).
+4. Read the output and the exit status below it.
+
+<DocImage src="/images/dev-doc/terminal-commands.webp" alt="Command output in the Commands tab" intrinsicWidth={1524} intrinsicHeight={718} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">Command output in the Commands tab</span>
+
+Some examples that only read information:
+
+```bash
+ls
+node --version
+npm ls --depth=0
+```
+
+Read the whole output, not only the exit status. Above, **exit 0** appears although three project modules report **failed: Error**, because the script catches those errors. **Clear** empties the terminal view.
+
+## Manage your app in Services
+
+Open the **Services** tab. Each service shows its name, start command and status. This example has one service, **app**, which runs **node server.js**.
+
+<DocImage src="/images/dev-doc/terminal-services.webp" alt="A running service with its logs" intrinsicWidth={1494} intrinsicHeight={716} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">A running service with its logs</span>
+
+| Control | What it does |
+| :--- | :--- |
+| **Stop** | Stops a running service. |
+| **Restart** | Stops the service and starts it again. |
+| **Start** | Starts a stopped service. |
+| **Trash icon** | Delete service. |
+| **Refresh** (arrows) | Reloads the list of services or URLs. |
+| **Open app in browser** | Opens your app’s address. |
+| **Logs** | Shows messages from the selected service. |
+
+## Stop the app
+
+1. In **Services**, find the **app** card.
+2. Click **Stop**.
+
+<DocImage src="/images/dev-doc/terminal-stop.webp" alt="The Stop button on a running service" intrinsicWidth={1507} intrinsicHeight={742} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The Stop button on a running service</span>
+
+3. Check that the status changes to **STOPPED** and that a **Start** button appears.
+
+<DocImage src="/images/dev-doc/terminal-stopped.webp" alt="A stopped service" intrinsicWidth={1522} intrinsicHeight={730} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">A stopped service</span>
+
+While the service is stopped, your app cannot respond, even though **Open app in browser** is still shown. Earlier log lines also stay on screen, so rely on the status label to see whether the app is running.
+
+## Start the app again
+
+1. On the stopped **app** card, click **Start**.
+2. Wait for the status to show **RUNNING**. **Stop** and **Restart** return.
+3. Click **Open app in browser** and check that the page loads.
+
+<DocImage src="/images/dev-doc/terminal-running-again.webp" alt="The service running again" intrinsicWidth={1512} intrinsicHeight={718} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The service running again</span>
+
+## Restart a running app
+
+Use **Restart** to stop and start the app in one step, for example after changing code or environment settings.
+
+1. Click **Restart** on the running **app** card.
+2. Wait for **RUNNING**.
+3. Check the logs for **Cartify server listening on port 45015**, or the matching message for your app.
+4. Open the app and test what you changed.
+
+The port number depends on your project. In the example, the listening message appears twice, once in red. Look for an actual error message before treating red text as a failure.
+
+## Delete a service
+
+The trash icon removes a service. To pause your app, use **Stop** instead.
+
+<DocImage src="/images/dev-doc/terminal-delete.webp" alt="The Delete service button" intrinsicWidth={1507} intrinsicHeight={742} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The Delete service button</span>
+
+## Troubleshooting
+
+- **The app does not open:** Check that the status is **RUNNING**, then read the logs.
+- **It stops or fails after starting:** Look for the first error in the logs, fix it and click **Restart** or **Start**.
+- **The status looks out of date:** Click the refresh button beside **Services**.
