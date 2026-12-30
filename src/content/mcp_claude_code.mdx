@@ -1,54 +1,46 @@
 # Claude Code
 
-**Claude Code** natively supports remote HTTP MCP servers, allowing it to
- interface directly
- with your Think4Ever project
- architecture without requiring a local bridge.
+Claude Code natively supports remote HTTP MCP servers, so it can work directly with your Think4Ever project architecture without a local bridge.
 
-<SubHeading>Technical Integration</SubHeading>
+## Step 1: Add the server
 
-Follow these configuration steps to connect the platform context directly to Claude Code via
- your terminal or repository
- settings.
-
-### Add the Server via Terminal
-
-Run the following initialization command in your terminal to register the Think4Ever MCP
- server globally or locally:
-
-![Claude Code](/images/mcp/mcp-claude-code.webp)
-
-## Claude Code (CLI)
-
-Claude Code supports remote HTTP MCP servers natively — no bridge needed.
-
-### Step 1
-
-Add the server (run in your terminal):
+Run this command in your terminal:
 
 ```bash
 claude mcp add Think4Ever \
   --transport http https://cell-ssm-use1-0005.us.portal.think4ever.com/mcp \
-  --header "Authorization: Bearer tf_YOUR_TOKEN"
+  --header 'Authorization: Bearer ${THINK4EVER_TOKEN}' \
+  --scope project
 ```
 
-- **Global Access:** Append `--scope user` to make the Think4Ever tools available across all of your projects.
-- **Project Specific:** Append `--scope project` to write a shared `.mcp.json` file into your active repository root. Everyone with access to the repository can read this file, so pass the token as an environment variable instead of the real value: `--header 'Authorization: Bearer ${THINK4EVER_TOKEN}'` (single quotes keep it as written).
+Before running this command, set the **THINK4EVER_TOKEN** environment variable to your personal Think4Ever access token (see below). Each developer must use their own token. Do not paste an actual token into a command that may be saved in terminal history or shared with others.
 
-### Step 2
+- **Project (shown above): --scope project writes a shared .mcp.json file to your repository root.**
+- **All your projects: Use --scope user instead.**
 
-Verify:
+## Set your access token
+
+Create a token in Think4Ever under **API → Access Tokens**. Then add this line to your shell profile and open a new terminal:
+
+```bash
+export THINK4EVER_TOKEN="YOUR_PERSONAL_THINK4EVER_TOKEN"
+```
+
+Replace YOUR_PERSONAL_THINK4EVER_TOKEN with your own access token. Do not share this value or commit it to your repository. Configure the variable separately on every machine where you use Claude Code.
+
+On Windows PowerShell, use <strong className="[overflow-wrap:anywhere]">$env:THINK4EVER_TOKEN="YOUR_PERSONAL_THINK4EVER_TOKEN"</strong> for the current session, and enter the Step 1 command on one line without the backslashes.
+
+## Step 2: Verify the connection
 
 ```bash
 claude mcp list
-
 # then, inside Claude Code, run:
 /mcp
 ```
 
-### Step 3
+## Step 3: Project configuration
 
-Or commit a project config file `.mcp.json` at the repo root. It reads the token from the `THINK4EVER_TOKEN` environment variable, so the file itself holds no token:
+You can also commit a **.mcp.json** file at the repository root. It reads the token from the environment variable, so the file itself holds no token.
 
 ```json
 {
@@ -64,10 +56,19 @@ Or commit a project config file `.mcp.json` at the repo root. It reads the token
 }
 ```
 
-<Callout type="warning" title="Do not share your token">
-`.mcp.json` is shared with everyone who can see the repository, so never put a real token in it. Write `${THINK4EVER_TOKEN}` in its place, as shown above. Each person creates their own token in Think4Ever (API → **Access Tokens**) and sets it on their own machine, for example by adding `export THINK4EVER_TOKEN=tf_YOUR_TOKEN` to their shell profile.
+<Callout type="warning" title="Security warning: never share personal access tokens">
+The .mcp.json file is a project-level configuration file that may be committed to version control and shared with your team. To protect your credentials:
+
+1. Use **$&#123;THINK4EVER_TOKEN&#125;** in the shared .mcp.json configuration.
+2. Each developer creates their own token in Think4Ever under **API → Access Tokens**.
+3. Each developer sets THINK4EVER_TOKEN on their own machine.
+4. Never include an actual token in .mcp.json, source code, Git commits or shared messages.
+
+**Check before you commit: some Claude Code versions have replaced $&#123;...&#125; references with real values when running claude mcp add. Open .mcp.json and confirm it holds no real token.**
+
+**Share the MCP configuration, never the personal access token.**
 </Callout>
 
-<Callout type="tip" title="Tip">
-Mention the Think4Ever project by name (or ID) in your first prompt so the agent calls `list_projects` / `get_project` and anchors itself. You can also add a line to your `CLAUDE.md` like "Project specs live in Think4Ever project #163 — read the active concept before large changes."
-</Callout>
+## Tip
+
+Mention your Think4Ever project by name or ID in your first prompt so the agent calls **list_projects** or **get_project** to anchor itself. You can also add a line to your CLAUDE.md, such as “Project specs live in Think4Ever project #163. Read the active concept before large changes.”
