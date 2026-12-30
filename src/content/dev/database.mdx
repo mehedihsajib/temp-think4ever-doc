@@ -1,9 +1,72 @@
 # Database
 
-By clicking 'Database' button from top right corner you can see all the database tables.
+The Database panel lets you look inside your project’s database without leaving Think4Ever. Browse tables, run SQL queries, read the results and export data.
 
-![Database](/images/dev-doc/11-goto-database-2.png)
+## Open the database
 
-Then you will see all the database tables. You can see the table structure, columns, and data.
+1. Open your project.
+2. In the top bar, open the **Tools** menu.
+3. Select **Database**.
 
-![Database](/images/dev-doc/11-database-1.png)
+<DocImage src="/images/dev-doc/database-tools-menu.webp" alt="Database in the Tools menu" intrinsicWidth={1511} intrinsicHeight={869} maxWidth="640px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Database in the Tools menu</span>
+
+## The Database panel
+
+The title shows the name of the connected database, such as **p117_cartify**.
+
+<DocImage src="/images/dev-doc/database-panel.webp" alt="The Database panel with a table selected and its query results" intrinsicWidth={1522} intrinsicHeight={744} maxWidth="680px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">The Database panel with a table selected and its query results</span>
+
+| Area | What it does |
+| :--- | :--- |
+| **Tables** | Lists the tables in the database with a row count for each. |
+| **Refresh (arrows)** | Reloads the table list. |
+| **Think Activity** | Shows the SQL that the AI runs. |
+| **Trash icon** | Sits beside Think Activity, for clearing the activity shown there. |
+| **SQL Query** | The box where a query is shown or typed. |
+| **Run** | Runs the query. |
+| **Results** | Shows the returned rows, the row count and the time taken. |
+| **Export** | Exports data from the panel. |
+| **Close (×)** | Closes the panel. |
+
+## Browse a table
+
+Select a table in the list. The example shows **_tf_collections** selected, with this query:
+
+```sql
+SELECT * FROM `_tf_collections` LIMIT 50;
+```
+
+The table has 51 rows, but the results show 50 because **LIMIT 50** caps them. Columns include **ID**, **AUTOMATION_ID** and **NAME**. Scroll to see more columns and rows.
+
+## Run your own query
+
+Type a query in **SQL Query**, then click **Run**. These examples only read data. Replace the table names with your own.
+
+### See recent orders
+
+```sql
+SELECT * FROM `orders` ORDER BY id DESC LIMIT 10;
+```
+
+### Count the rows in a table
+
+```sql
+SELECT COUNT(*) FROM `order_items`;
+```
+
+### Check a table’s columns
+
+```sql
+DESCRIBE `categories`;
+```
+
+## Work safely
+
+- **Read before you change: Run a SELECT first to check which rows a condition matches.**
+- **Avoid accidental changes: Statements such as UPDATE, DELETE or DROP can alter or remove data.**
+- **Leave system tables alone: Tables beginning with \_tf\_ appear to belong to the platform, so do not edit them.**
+- **Protect personal data: Exported files and screenshots may contain customer information. Share them with care.**
