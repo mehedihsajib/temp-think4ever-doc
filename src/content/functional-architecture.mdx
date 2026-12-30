@@ -1,17 +1,115 @@
 # Functional Architecture
 
-The **Functional Architecture** screen provides an
- interactive, visual map displaying all concept screens, system
- modules, and user flows across the platform.
+The Functional Architecture screen is an interactive visual map of your project’s concept screens and flows. Screens are grouped into modules, so you can see the whole application at a glance.
 
-![Functional Architecture Interactive Visual Map](/images/portal/functional-architecture/functional-architecture-1.webp)
+## Open the map
 
-- **Visual Mapping Canvas:** Groups application
- screens into functional modules (e.g.,
- *Customer Shopping, Account & Auth, Rider App, Store
- Partner, Admin Platform, Expense Management* ).
-- **Canvas Controls:** Top-right toolbar allows
- zoom adjustments (zoom in/out, percentage indicator),
- full-screen expansion, reset view, and a
- **Rebuild** option to regenerate the architecture
- layout.
+In your project, select **Functional Architecture** in the second navigation bar.
+
+<DocImage src="/images/portal/functional-architecture/functional-architecture-open.webp" alt="A Think4Ever project with Functional Architecture in the second navigation bar" intrinsicWidth={1680} intrinsicHeight={817} />
+
+<DocImage src="/images/portal/functional-architecture/functional-architecture-1.webp" alt="The Functional Architecture screen" intrinsicWidth={1680} intrinsicHeight={727} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The Functional Architecture screen</span>
+
+## Read the map
+
+- **Title banner:** The product name and its main parts, such as Customer App, Rider App, Store Partner, Admin Console and Expense Management.
+- **Modules:** Each column section has a heading and its own color, which groups related screens.
+- **Screen cards:** Each card shows a screen name and its main elements or actions. For example, **Checkout** lists Address, Delivery Slot, Payment, Tip for Rider and Place Order.
+
+## Move around the map
+
+Scroll to zoom and drag to move. You can also use the toolbar at the top right.
+
+<DocImage src="/images/portal/functional-architecture/functional-architecture-toolbar.webp" alt="Canvas toolbar" intrinsicWidth={867} intrinsicHeight={87} maxWidth="480px" className="mx-auto [&_img]:my-0" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Canvas toolbar</span>
+
+| Control | What to use it for |
+| :--- | :--- |
+| **− and +** | Zoom out and zoom in. The current zoom level, such as 81%, is shown between them. |
+| **Full screen** (corner brackets) | Give the map more room. |
+| **Search** (magnifying glass) | Look for a screen on a large map. |
+| **Open** (arrow out of a box) | Open the map in a separate view. |
+| **PDF** | Get a PDF copy of the map to share or print. |
+| **Rebuild** | Generate the architecture map again. |
+
+## Rebuild the architecture
+
+Rebuild the map after your concept changes, so it shows the current screens.
+
+1. Click **Rebuild**.
+2. A message confirms that the build has started, and the button changes to **Processing…**.
+
+<DocImage src="/images/portal/functional-architecture/functional-architecture-build-started.webp" alt="Build confirmation message" intrinsicWidth={1173} intrinsicHeight={88} maxWidth="600px" className="mx-auto [&_img]:my-0" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Build confirmation message</span>
+
+<DocImage src="/images/portal/functional-architecture/functional-architecture-processing.webp" alt="The toolbar while the build is running" intrinsicWidth={946} intrinsicHeight={86} maxWidth="480px" className="mx-auto [&_img]:my-0" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">The toolbar while the build is running</span>
+
+3. Wait for the build to finish. The page refreshes when the new map is ready.
+
+## Explore the modules
+
+The sample map is organized as follows. Your modules and screens depend on your own project.
+
+## Customer Shopping and Orders & Checkout
+
+<DocImage src="/images/portal/functional-architecture/functional-architecture-customer.webp" alt="Shopping and checkout screens" intrinsicWidth={740} intrinsicHeight={966} maxWidth="420px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Shopping and checkout screens</span>
+
+| Area | Screens |
+| :--- | :--- |
+| **Browse stores** | Mobile Home, Store Directory, Store Detail |
+| **Choose products** | Product Listing, Product Detail, Shade Finder, Bundle Detail |
+| **Buy** | Shopping Bag, Checkout, Order Confirm |
+| **After purchase** | Order Tracking, Order History, Order Detail |
+
+## Account & Auth and Support
+
+<DocImage src="/images/portal/functional-architecture/functional-architecture-account.webp" alt="Account and support screens" intrinsicWidth={740} intrinsicHeight={1031} maxWidth="420px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Account and support screens</span>
+
+| Area | Screens |
+| :--- | :--- |
+| **Sign-in and recovery** | Sign In, Create Account, Verify Email, Forgot Password, Reset Password |
+| **Personal area** | My Account, Wishlist, Beauty Profile, Notifications, Settings |
+| **Support and system** | Search Results, Help & Support, Legal, Error Page, Maintenance, Address Mgmt |
+
+## Rider App and Store Partner
+
+<DocImage src="/images/portal/functional-architecture/functional-architecture-rider-store.webp" alt="Rider and store partner screens" intrinsicWidth={740} intrinsicHeight={1031} maxWidth="420px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Rider and store partner screens</span>
+
+| Area | Screens |
+| :--- | :--- |
+| **Rider work** | Rider Login, Rider Dashboard, Delivery Request, Active Delivery |
+| **Rider records** | Rider Earnings, Trip History, Rider Profile |
+| **Store operations** | Partner Login, Partner Dashboard, Order Mgmt, Inventory, Catalog Mgr |
+| **Store business** | Store Payouts, Store Analytics, Store Settings |
+
+## Admin Platform and Expense Management
+
+<DocImage src="/images/portal/functional-architecture/functional-architecture-admin.webp" alt="Admin screens" intrinsicWidth={740} intrinsicHeight={1031} maxWidth="420px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Admin screens</span>
+
+| Area | Screens |
+| :--- | :--- |
+| **Daily operations** | Admin Dashboard, Admin Stores, Admin Users, Admin Orders, Admin Disputes, CS Console |
+| **Content and growth** | Admin Catalog, Admin Promos, Admin CMS, Admin Analytics |
+| **Control and finance** | Audit Log, Delivery Zones, Finance / Ledger, Admin Config |
+| **Expenses** | Expense Dashboard, Submit Expense, My Expenses |
+
+## Use the map to review your design
+
+- **Check coverage:** Confirm that each user group has the screens it needs, from sign-in to its main tasks.
+- **Find gaps:** Look for missing steps, such as a way to recover a password or follow an order.
+- **Spot overlaps:** Compare modules for screens that do the same job.
+- **Align your team:** Use the map to agree on scope before development starts.
