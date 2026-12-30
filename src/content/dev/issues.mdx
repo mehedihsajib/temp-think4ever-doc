@@ -1,12 +1,119 @@
 # Issues
 
-By clicking 'Issues' button you can open the issue popup from
- where you can create and track issues.
+The Issues window is where you create, track and fix the problems found in your project. You can raise issues yourself, and others arrive from the platform or from code quality scans.
 
-![Goto Issue](/images/dev-doc/14-goto-issue.png)
+## Open Issues
 
-From this issue tab you can create new issues or track existing
- issues. How many open issues are there in total, how many are
- closed and total issues are displayed in the header.
+1. In your project, open the **Insights** menu.
+2. Select **Issues**.
 
-![Issues](/images/dev-doc/15-issue-list.png)
+<DocImage src="/images/dev-doc/issues-open-menu.webp" alt="The Insights menu with Issues selected" intrinsicWidth={1680} intrinsicHeight={827} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The Insights menu with Issues selected</span>
+
+## Review the issue list
+
+<DocImage src="/images/dev-doc/issues-list.webp" alt="The Issues window showing open issues" intrinsicWidth={1680} intrinsicHeight={1363} maxWidth="640px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">The Issues window showing open issues</span>
+
+The tabs at the top count issues by status: **Open**, **Fixed**, **Won’t Fix** and **All**. Each entry shows its title, date, source and status.
+
+| Item | What it does or means |
+| :--- | :--- |
+| **+ New Issue** | Creates an issue. |
+| **Refresh** (arrows) | Reloads the list. |
+| **Person icon** | The issue is attributed to a user. |
+| **Robot icon** | The issue was raised automatically. |
+| **BUILD and USER** | Labels shown on some issues. A manually submitted issue shows **USER**. |
+
+## Create an issue
+
+1. In the Issues window, click **+ New Issue**.
+2. Enter a short, clear title in **Issue title**.
+3. Choose a severity: **Critical**, **Error**, **Warning** or **Info**.
+4. Add details in **Description** (optional), such as what you did, what you expected and what happened.
+5. Click **Submit**, to add the issue or **Cancel** to close the form without creating the issue.
+
+<DocImage src="/images/dev-doc/issues-new-form.webp" alt="The new issue form with the severity list open" intrinsicWidth={1680} intrinsicHeight={1263} maxWidth="640px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">The new issue form with the severity list open</span>
+
+A message reads **Issue submitted**. The new issue appears at the top of the list as **open**, labeled **USER**, and the counts update.
+
+<DocImage src="/images/dev-doc/issues-submitted.webp" alt="The submitted issue “Unable to launch the app” at the top of the list" intrinsicWidth={1680} intrinsicHeight={798} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The submitted issue “Unable to launch the app” at the top of the list</span>
+
+## View issue details
+
+Click an issue to expand it. A code quality issue can show the file and line, the source scan, type, severity, rule and estimated effort.
+
+<DocImage src="/images/dev-doc/issues-details.webp" alt="Details of a critical code smell imported from a SonarQube scan" intrinsicWidth={1680} intrinsicHeight={1363} maxWidth="640px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Details of a critical code smell imported from a SonarQube scan</span>
+
+| Action | What it does |
+| :--- | :--- |
+| **Start Fix** | Asks Think to work on the issue. |
+| **Mark Fixed** | Marks the issue as fixed yourself. |
+| **Won’t Fix** | Records that the issue will not be fixed. |
+| **Trash icon** | Deletes the issue. |
+
+## Fix an issue
+
+### 1. Start the fix
+
+Click **Start Fix**. A message confirms that the issue is **in progress**, and the entry shows the number of attempts.
+
+<DocImage src="/images/dev-doc/issues-in-progress.webp" alt="The issue changes to in progress" intrinsicWidth={1680} intrinsicHeight={899} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">The issue changes to in progress</span>
+
+### 2. Review the plan
+
+Think lists the planned changes. **Nothing changes until you confirm.** In this example, it plans to update one controller, run a validation check and then mark the issue as fixed.
+
+<DocImage src="/images/dev-doc/issues-plan.webp" alt="Planned changes waiting for approval" intrinsicWidth={1118} intrinsicHeight={1409} maxWidth="500px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Planned changes waiting for approval</span>
+
+You can add an optional note. Then click **Confirm & Apply** to go ahead, or **Reject** to stop.
+
+### 3. Let Think apply the changes
+
+A message reads **Changes confirmed — AI is proceeding**.
+
+<DocImage src="/images/dev-doc/issues-changes-confirmed.webp" alt="Changes confirmed" intrinsicWidth={1680} intrinsicHeight={899} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">Changes confirmed</span>
+
+### 4. Follow the checks
+
+The Terminal shows the commands being run. While a command is working, it is marked **running**.
+
+<DocImage src="/images/dev-doc/issues-terminal-check.webp" alt="A validation check running in the Terminal" intrinsicWidth={1680} intrinsicHeight={958} />
+
+<span className="block -mt-1 mb-6 text-sm text-muted-foreground">A validation check running in the Terminal</span>
+
+### 5. Confirm the result
+
+Open the **Fixed** tab to see resolved issues. In this example, the refactoring issue and one service warning show as **fixed**.
+
+<DocImage src="/images/dev-doc/issues-fixed.webp" alt="Fixed issues" intrinsicWidth={1680} intrinsicHeight={537} maxWidth="640px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Fixed issues</span>
+
+## Read diagnostic output
+
+Check the output itself, not only the exit code. Below, three packages load, but **./config/env**, **./config/db** and **./routes** fail. The command still ends with **exit 0** because the script catches each error.
+
+<DocImage src="/images/dev-doc/issues-diagnostics.webp" alt="Startup diagnostics in the Terminal" intrinsicWidth={1502} intrinsicHeight={746} maxWidth="580px" className="mx-auto" />
+
+<span className="block -mt-1 mb-6 text-center text-sm text-muted-foreground">Startup diagnostics in the Terminal</span>
+
+## Tips
+
+- **Repeated issues:** Several entries can show the same message. Fix the cause, then check each entry, because fixing one may not close the others.
+- **Review before applying:** Read the planned files and checks before you confirm.
+- **Test the app:** After a fix, run the app and try the affected feature.
