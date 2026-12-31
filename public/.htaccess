@@ -20,7 +20,7 @@
   Redirect 301 /docs/manual_database.html https://think4ever.com/docs/dev/database/
   Redirect 301 /docs/manual_design_docs.html https://think4ever.com/docs/ui_design/
   Redirect 301 /docs/manual_design_from_intent.html https://think4ever.com/docs/design_from_intent/
-  Redirect 301 /docs/manual_ecosystem_integration.html https://think4ever.com/docs/ecosystem_integration/
+  Redirect 301 /docs/manual_ecosystem_integration.html https://think4ever.com/docs/introduction/
   Redirect 301 /docs/manual_environment_config.html https://think4ever.com/docs/environment_config/
   Redirect 301 /docs/manual_events_jobs.html https://think4ever.com/docs/events_jobs/
   Redirect 301 /docs/manual_feedback.html https://think4ever.com/docs/feedback/
@@ -81,7 +81,7 @@
   Redirect 301 /docs/dev/terminal.html https://think4ever.com/docs/dev/terminal/
   Redirect 301 /docs/dev/testing_application.html https://think4ever.com/docs/dev/testing_application/
   Redirect 301 /docs/dev/vs_code_integration.html https://think4ever.com/docs/dev/vs_code_integration/
-  Redirect 301 /docs/ecosystem_integration.html https://think4ever.com/docs/ecosystem_integration/
+  Redirect 301 /docs/ecosystem_integration.html https://think4ever.com/docs/introduction/
   Redirect 301 /docs/environment_config.html https://think4ever.com/docs/environment_config/
   Redirect 301 /docs/events_jobs.html https://think4ever.com/docs/events_jobs/
   Redirect 301 /docs/feedback.html https://think4ever.com/docs/feedback/
@@ -140,4 +140,13 @@
   Redirect 301 /docs/ui_design.html https://think4ever.com/docs/ui_design/
   Redirect 301 /docs/version_control.html https://think4ever.com/docs/version_control/
   Redirect 301 /docs/view-and-share.html https://think4ever.com/docs/view-and-share/
+</IfModule>
+
+# Removed page (QA H14): Third-party Ecosystem Integration was deleted from the
+# docs. Its address, and any copy of it still on the server, goes to the docs
+# home page, because /whats-new/ still links to it. RedirectMatch (mod_alias)
+# so a leftover file such as /docs/ecosystem_integration/index.txt cannot be
+# opened either, and nothing is appended to the target address.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/docs/ecosystem_integration(/.*)?$ https://think4ever.com/docs/introduction/
 </IfModule>

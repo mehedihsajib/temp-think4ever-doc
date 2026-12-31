@@ -637,12 +637,6 @@ export const docsSidebarNav: SidebarGroup[] = [
         href: "/sidekick",
         icon: Bot,
       },
-      // Hidden from the menus for now; the page itself stays at /ecosystem_integration/.
-      // {
-      //   title: "Third-party Ecosystem Integration",
-      //   href: "/ecosystem_integration",
-      //   icon: Plug,
-      // },
     ],
   },
   {
